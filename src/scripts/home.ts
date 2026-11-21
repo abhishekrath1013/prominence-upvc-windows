@@ -59,7 +59,6 @@ function init() {
   gsap.set(hm('hero-fade'), { opacity: 0, y: 34 });
   gsap.set(hm('hero-proof'), { opacity: 0, y: 40 });
   gsap.set(hm('hero-bg'), { scale: 1.12 });
-  gsap.set(hm('hero-arch'), { opacity: 0, scaleY: 0.82 });
   gsap.set(hm('hero-srk'), { opacity: 0, yPercent: 7, scale: 1.04 });
   gsap.set('.hh .pn-nav', { opacity: 0, y: -18 });
 
@@ -104,7 +103,6 @@ function init() {
         (tl) => {
           tl.to(hm('hero-bg'), { scale: 1, duration: 3, ease: 'power3.out' }, 0)
             .to('.hh .pn-nav', { opacity: 1, y: 0, duration: 1.4 }, 0.3)
-            .to(hm('hero-arch'), { opacity: 1, scaleY: 1, duration: 1.8, ease: 'expo.out' }, 0.2)
             .to(hm('hero-srk'), { opacity: 1, yPercent: 0, scale: 1, duration: 2.2, ease: EASE_SOFT }, 0.5)
             .to(hm('hero-line'), { yPercent: 0, duration: 1.6, stagger: 0.14 }, 0.45)
             .to(hm('hero-fade'), { opacity: 1, y: 0, duration: 1.3, stagger: 0.14, ease: EASE_SOFT }, 0.9)

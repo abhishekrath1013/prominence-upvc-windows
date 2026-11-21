@@ -12,9 +12,8 @@ import { contact } from './brand';
 /* ------------------------------------------------------------------ 1 · hero */
 export const hero = {
   eyebrow: 'Prominance uPVC window systems',
-  // split around the ambassador: the left half reads "Built to outlast", the right half "the weather."
-  titleLeft: ['Built to', 'outlast'],
-  titleRight: ['the', 'weather.'],
+  // two display lines: the first navy, the second brand blue
+  title: ['Built to outlast', 'the weather'],
   // doc: the page's single H1 and the 46-word direct-answer block. Both are spoken/crawled text; the display headline above
   // is what people see.
   seoH1: 'Built to outlast the weather: lead-free uPVC windows and doors made in India',
@@ -25,14 +24,13 @@ export const hero = {
   primary: { label: 'Request your quote', href: '/quote/' },
   secondary: { label: 'Explore products', href: '/products/' },
   trust: 'Tested by SKZ Germany · BSI UK · SGS · CIPET',
-  // doc: Segment 2, "Supporting proof strip" (approved figures)
+  // doc: Segment 2, "Supporting proof strip" (approved figures), set out as in the hero banner design
   proof: [
-    { value: '25,000+', label: 'Hours of Weatherability Testing' },
-    { value: '100%', label: 'Lead Free Profiles' },
-    { value: '2.3–2.5', label: 'mm Profile Wall Thickness' }, // CONFIRM: from the existing site, not the brochure
+    { icon: 'weather', value: '25k', sup: '+', unit: 'hrs', label: 'Weatherability Testing' },
+    { icon: 'leaf', value: '100%', label: 'Lead Free Profiles' },
+    { icon: 'thickness', value: '2.3 – 2.5', unit: 'mm', label: 'Profile wall thickness' }, // CONFIRM: from the existing site, not the brochure
   ],
 };
-
 /* ------------------------------------------------ 2 · Let Life In (APPROVED) */
 export const comfort = {
   title: ['Let Life In.', 'Keep the', 'Worries Out.'],
@@ -92,6 +90,8 @@ export const frameList = [
     facts: ['Single, double or triple glazing', 'Multi-point locking, 2–3 points', 'Twin gasket sealing'],
     href: '/windows/casement/',
     img: 'inventa-casement',
+    product: 'inventa-casement-life',
+    productAlt: 'Inventa casement windows in a bright living room, one sash open onto a balcony',
     alt: 'Corner section of an Inventa casement window frame showing steel-reinforced chambers and glazing',
   },
   {
@@ -103,6 +103,8 @@ export const frameList = [
     facts: ['Single or double glazing', 'Opens 100%', 'Small-to-medium openings'],
     href: '/windows/casement/',
     img: 'optima-casement',
+    product: 'optima-casement-life',
+    productAlt: 'Optima casement window with the sash open in a living room',
     alt: 'Corner section of an Optima casement window frame',
   },
   {
@@ -114,6 +116,8 @@ export const frameList = [
     facts: ['Single, double or triple glazing', 'Up to 66% opening', '2-track or 3-track'],
     href: '/windows/sliding/',
     img: 'inventa-sliding',
+    product: 'inventa-sliding-life',
+    productAlt: 'Inventa sliding window in a home with a garden view',
     alt: 'Cross-section of an Inventa sliding window frame with three glazing tracks',
   },
   {
@@ -125,6 +129,8 @@ export const frameList = [
     facts: ['Single or double glazing', 'No swing space needed', '2-track or 3-track'],
     href: '/windows/sliding/',
     img: 'optima-sliding',
+    product: 'optima-sliding-life',
+    productAlt: 'Optima sliding window set in a plastered wall',
     alt: 'Corner section of an Optima sliding window frame',
   },
   {
@@ -136,6 +142,8 @@ export const frameList = [
     facts: ['Tilts for ventilation', 'Turns 100% open', 'Single, double or triple glazing'],
     href: '/windows/tilt-turn/',
     img: 'tilt-turn-3g',
+    product: 'tilt-turn-life',
+    productAlt: 'Tilt-and-turn windows in a kitchen, one sash tilted open',
     alt: 'Corner section of a tilt-and-turn window frame with triple glazing',
   },
   {
@@ -147,6 +155,8 @@ export const frameList = [
     facts: ['Toughened or laminated glass', 'Up to 1200 mm per leaf', 'Dust-resistant sealing'],
     href: '/doors/casement/',
     img: 'door-casement',
+    product: 'door-casement-life',
+    productAlt: 'Casement door opening onto a room beside a sliding window',
     alt: 'Cross-section of a uPVC casement door profile with steel reinforcement',
   },
   {
@@ -158,7 +168,22 @@ export const frameList = [
     facts: ['3-track, 3 or 6 shutters', 'Toughened or laminated glass', 'Wall-sized openings'],
     href: '/doors/sliding/',
     img: 'door-sliding',
+    product: 'door-sliding-life',
+    productAlt: 'Sliding door with wide glass panels looking onto a garden',
     alt: 'Cross-section of a uPVC sliding door profile',
+  },
+  {
+    key: 'door-slide-fold',
+    name: 'Slide & Fold Door',
+    kind: 'Door',
+    tagline: 'Full-width opening',
+    text: 'A bi-fold system where each leaf folds and slides back concertina-style, opening the entire width of the wall.',
+    facts: ['100% opening', 'Casement-grade weather sealing', 'Toughened or laminated glass'],
+    href: '/doors/slide-fold/',
+    img: 'slide-fold',
+    product: 'bifold-life',
+    productAlt: 'Slide-and-fold door opened across a wide wall onto a terrace',
+    alt: 'Line drawing of slide-and-fold door configurations, from closed to fully folded back',
   },
   {
     key: 'low-threshold',

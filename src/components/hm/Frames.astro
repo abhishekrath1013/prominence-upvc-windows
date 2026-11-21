@@ -6,7 +6,12 @@ import { Image } from 'astro:assets';
 import { frames, frameList } from '../../data/home';
 
 const imgs = import.meta.glob('../../assets/images/brochure/profiles/*.png', { eager: true, import: 'default' }) as Record<string, any>;
-const img = (n: string) => imgs[`../../assets/images/brochure/profiles/${n}.png`];
+const photos = import.meta.glob('../../assets/images/brochure/photos/*.jpg', { eager: true, import: 'default' }) as Record<string, any>;
+// the slide-and-fold door has no corner section in the brochure: it shows the brochure's configuration drawing instead
+import foldDrawing from '../../assets/images/real/products/doors/inventa-slide-fold.jpg';
+const drawings: Record<string, any> = { 'slide-fold': foldDrawing };
+const img = (n: string) => drawings[n] ?? imgs[`../../assets/images/brochure/profiles/${n}.png`];
+const photo = (n: string) => photos[`../../assets/images/brochure/photos/${n}.jpg`];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -44,8 +49,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="fr__figs">
           {
             frameList.map((f, i) => (
-              <figure class={`fr__fig${i === 0 ? ' is-on' : ''}`} data-fr-fig={i}>
-                <Image src={img(f.img)} alt={f.alt} widths={[420, 640]} sizes="(max-width: 960px) 80vw, 34vw" loading={i === 0 ? 'eager' : 'lazy'} />
+              <figure class={`fr__fig${i === 0 ? ' is-on' : ''}${'product' in f ? ' has-prod' : ''}`} data-fr-fig={i}>
+                {'product' in f && (
+                  <div class="fr__prod">
+                    <Image src={photo(f.product)} alt={f.productAlt} widths={[420, 640]} sizes="(max-width: 960px) 90vw, 14vw" loading={i === 0 ? 'eager' : 'lazy'} />
+                    <span>The product</span>
+                  </div>
+                )}
+                <div class="fr__sec">
+                  <Image src={img(f.img)} alt={f.alt} class={f.img in drawings ? 'is-drawing' : undefined} widths={[420, 640]} sizes="(max-width: 960px) 80vw, 26vw" loading={i === 0 ? 'eager' : 'lazy'} />
+                </div>
               </figure>
             ))
           }
@@ -216,7 +229,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .fr__ghost {
     position: absolute;
-    left: 2rem;
+    right: 2rem;
     bottom: -1.2rem;
     font-family: var(--font-display);
     font-weight: 700;
@@ -228,23 +241,61 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .fr__figs {
     position: absolute;
-    inset: clamp(1.5rem, 3vw, 2.5rem);
+    inset: 0;
   }
+  /* each slide: the real product photograph on the left, the frame's corner section on the right */
   .fr__fig {
     position: absolute;
     inset: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     opacity: 0;
-    transform: translateY(18px) scale(0.96);
-    transition: opacity 0.6s ease, transform 0.9s var(--ease-smooth);
+    transition: opacity 0.6s ease;
     pointer-events: none;
+  }
+  .fr__fig.has-prod {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   }
   .fr__fig.is-on {
     opacity: 1;
-    transform: none;
     pointer-events: auto;
   }
-  .fr__fig img {
+  .fr__prod {
+    position: relative;
+    overflow: hidden;
+  }
+  .fr__prod img {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    object-fit: cover !important;
+  }
+  .fr__prod span {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.88);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand-navy);
+  }
+  .fr__sec {
+    position: relative;
+    margin: clamp(1.5rem, 3vw, 2.5rem);
+    transform: translateY(18px) scale(0.96);
+    transition: transform 0.9s var(--ease-smooth);
+  }
+  .fr__fig.is-on .fr__sec {
+    transform: none;
+  }
+  .fr__sec img {
     position: absolute;
     inset: 0;
     width: 100% !important;
@@ -252,6 +303,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     max-width: none;
     object-fit: contain !important;
     filter: drop-shadow(0 30px 28px rgb(13 31 45 / 0.25));
+  }
+  /* a line drawing on a white page: let the card show through instead of a white box */
+  .fr__sec img.is-drawing {
+    mix-blend-mode: multiply;
+    filter: none;
   }
   .fr__nav {
     position: absolute;
@@ -374,7 +430,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       padding-bottom: 3.5rem;
     }
     .fr__card {
-      height: min(70svh, 440px);
+      height: min(78svh, 520px);
+    }
+    .fr__fig.has-prod {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr);
     }
     .fr__cap h3 span {
       display: block;

@@ -5,10 +5,13 @@
 // the proof detail. Every description is also plain text in the page.
 import { Image } from 'astro:assets';
 import windowImg from '../../assets/home/window-full.png';
+import drainageCap from '../../assets/home/drainage-cap.png';
 import { anatomy, components } from '../../data/home';
 
 const imgs = import.meta.glob('../../assets/images/real/diagrams/*.jpg', { eager: true, import: 'default' }) as Record<string, any>;
-const img = (n: string) => imgs[`../../assets/images/real/diagrams/${n}.jpg`];
+// the drainage close-up is the supplied cut-out of the drainage cap, so it sits contained on a pale disc instead of filling it
+const cutouts: Record<string, any> = { 'drain-holes': drainageCap };
+const img = (n: string) => cutouts[n] ?? imgs[`../../assets/images/real/diagrams/${n}.jpg`];
 const pad = (n: number) => String(n).padStart(2, '0');
 // pin positions as % of the full-window photograph: profile (left jamb), steel (top rail), lock (handles),
 // gasket (glass edge), drain (bottom rail / sill), weld (top-left corner)
@@ -102,7 +105,7 @@ const pins = [
                 <p class="cx__desc">{c.blurb}</p>
                 <p class="cx__proof"><span>Proof</span>{c.detail}</p>
               </div>
-              <div class="cx__photo">
+              <div class={`cx__photo${cutouts[c.image] ? ' cx__photo--cut' : ''}`}>
                 <Image src={img(c.image)} alt={c.alt} widths={[420, 640]} sizes="(max-width: 1023px) 70vw, 30vw" loading="lazy" />
               </div>
             </article>
@@ -508,6 +511,19 @@ const pins = [
     object-fit: cover;
     border-radius: 999px;
     box-shadow: 0 30px 50px -30px rgb(13 31 45 / 0.4);
+  }
+  .cx__photo--cut {
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: radial-gradient(circle at 50% 38%, #fff 0%, #e9f1f6 70%, #dbe7ef 100%);
+    box-shadow: 0 30px 50px -30px rgb(13 31 45 / 0.4), inset 0 0 0 1px rgb(13 31 45 / 0.06);
+  }
+  .cx__photo--cut img {
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 14%;
+    filter: drop-shadow(0 18px 16px rgb(13 31 45 / 0.28));
   }
   .cx__chips {
     padding-top: clamp(0.8rem, 2svh, 1.4rem);
