@@ -9,12 +9,15 @@ import { warranty } from '../../data/home';
 
   <div class="hw__stage">
     <div class="hw__graphic" role="img" aria-label="20-year warranty">
-      <div class="hw__row">
-        <span class="hw__n" data-hm="hw-n">{warranty.big.n}</span>
-        <span class="hw__dash" data-hm="hw-dash"></span>
-        <span class="hw__unit" data-hm="hw-unit">{warranty.big.unit}</span>
+      <!-- the word is spread letter by letter across exactly the width of the figures above it -->
+      <div class="hw__lock">
+        <div class="hw__row">
+          <span class="hw__n" data-hm="hw-n">{warranty.big.n}</span>
+          <span class="hw__dash" data-hm="hw-dash"></span>
+          <span class="hw__unit" data-hm="hw-unit">{warranty.big.unit}</span>
+        </div>
+        <span class="hw__word" data-hm="hw-word" aria-hidden="true">{[...warranty.big.word].map((ch) => <i>{ch}</i>)}</span>
       </div>
-      <span class="hw__word" data-hm="hw-word">{warranty.big.word}</span>
     </div>
 
     <div class="hw__copy">
@@ -61,6 +64,11 @@ import { warranty } from '../../data/home';
     line-height: 1;
     user-select: none;
   }
+  /* shrink-wraps the figures, so the word below can be stretched to exactly their width */
+  .hw__lock {
+    display: inline-block;
+    vertical-align: top;
+  }
   .hw__row {
     display: block;
     font-size: 40cqw;
@@ -90,13 +98,17 @@ import { warranty } from '../../data/home';
     color: var(--color-brand-blue);
   }
   .hw__word {
-    display: block;
-    margin-top: 1.5cqw;
-    padding-left: 0.6cqw;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2cqw;
+    margin-left: 2.4cqw; /* the "2" has side-bearing; the W starts under the visible edge of the digits */
     font-weight: 600;
-    font-size: 8.4cqw;
-    letter-spacing: 0.62em;
+    font-size: 8.6cqw;
+    line-height: 1;
     white-space: nowrap;
+  }
+  .hw__word i {
+    font-style: normal;
   }
   .hw__copy p {
     text-wrap: pretty;

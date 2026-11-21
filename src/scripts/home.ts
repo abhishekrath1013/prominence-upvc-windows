@@ -79,7 +79,7 @@ function init() {
   gsap.set(hm('hw-n'), { opacity: 0, yPercent: 40 });
   gsap.set(hm('hw-dash'), { scaleX: 0, transformOrigin: '0% 50%' });
   gsap.set(hm('hw-unit'), { opacity: 0, xPercent: -10 });
-  gsap.set(hm('hw-word'), { opacity: 0, letterSpacing: '1.1em' });
+  gsap.set("[data-hm='hw-word'] i", { opacity: 0, yPercent: 60 });
   gsap.set(hm('hw-copy'), { opacity: 0, y: 30 });
 
   gsap.set(hm('hl-line'), { yPercent: 118 });
@@ -142,7 +142,7 @@ function init() {
       tl.to(hm('hw-n'), { opacity: 1, yPercent: 0, duration: 1.7 }, 0.1)
         .to(hm('hw-dash'), { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, 0.65)
         .to(hm('hw-unit'), { opacity: 1, xPercent: 0, duration: 1.7 }, 0.35)
-        .to(hm('hw-word'), { opacity: 1, letterSpacing: '0.62em', duration: 2.2, ease: 'power3.out' }, 0.6)
+        .to("[data-hm='hw-word'] i", { opacity: 1, yPercent: 0, duration: 1.2, stagger: 0.07, ease: 'power3.out' }, 0.6)
         .to(hm('hw-copy'), { opacity: 1, y: 0, duration: 1.3, stagger: 0.14, ease: EASE_SOFT }, 0.75);
     },
     'top 62%'
