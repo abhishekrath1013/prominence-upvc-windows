@@ -66,9 +66,7 @@ function init() {
   gsap.set(hm('uq-card'), { opacity: 0, y: 60, scale: 0.97 });
   gsap.set(hm('uq-bg'), { scale: 1.16 });
 
-  // glides in from the right on desktop, from below on phones (a sideways offset would widen the page)
-  const wide = matchMedia('(min-width: 961px)').matches;
-  gsap.set('.fr__stage', { opacity: 0, x: wide ? 70 : 0, y: wide ? 0 : 50, scale: 0.96 });
+  gsap.set('.fr__card', { opacity: 0, y: 44 });
   gsap.set('[data-reveal]', { opacity: 0, y: 30 });
 
   gsap.set(hm('hp-line'), { yPercent: 118 });
@@ -121,11 +119,16 @@ function init() {
       .to(hm('uq-card'), { opacity: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.14, ease: EASE_SOFT }, 0.3);
   });
 
-  /* ---------------- frames: the stage glides in; panel copy uses [data-reveal] ---------------- */
+  /* ---------------- frames: the heading uses [data-reveal]; the section is several screens tall, so each row of cards
+     rises as it arrives, once ---------------- */
   reveal($$('.fr')[0], (tl) => {
-    tl.to('.fr__stage', { opacity: 1, x: 0, y: 0, scale: 1, duration: 1.8, ease: EASE_SOFT }, 0.2)
-      .to('[data-reveal]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.09, ease: EASE_SOFT }, 0);
-  }, 'top 62%');
+    tl.to('[data-reveal]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.09, ease: EASE_SOFT }, 0);
+  }, 'top 62%', 'bottom top');
+  ScrollTrigger.batch('.fr__card', {
+    start: 'top 90%',
+    once: true,
+    onEnter: (cards) => gsap.to(cards, { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, ease: EASE_SOFT, overwrite: true }),
+  });
 
   /* ---------------- statement + factory ---------------- */
   reveal($$('.hp')[0], (tl) => {

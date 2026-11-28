@@ -1,18 +1,15 @@
 ---
-// Hero — laid out from the client's hero banner design: a grey plaster wall with a real uPVC window (city view through the
-// glass) and a wooden floor, the brand ambassador standing at the right pointing back at the copy, and on the left the
-// headline, one sentence, two buttons and three proof figures with round icons. The top bar sits inside the hero.
+// Hero — laid out from the client's landing-page design: a grey plaster wall and wooden floor, a real uPVC window (city view
+// through the glass) on the left, the headline, one sentence, one button and three proof figures in the middle, and the
+// brand ambassador standing at the right. The top bar sits inside the hero.
 import { Image } from 'astro:assets';
-import room from '../../assets/home/hero-room.jpg';
-import srk from '../../assets/home/srk-point.webp';
+import wall from '../../assets/home/hero-wall.jpg';
+import srk from '../../assets/home/srk-ok.webp';
 import SiteNav from '../layout/SiteNav.astro';
 import { hero } from '../../data/home';
 ---
 
 <section class="hh" data-panel aria-labelledby="hh-title">
-  <Image src={room} alt="" class="hh__bg" data-hm="hero-bg" widths={[1200, 1665]} sizes="100vw" loading="eager" fetchpriority="high" />
-  <div class="hh__veil" aria-hidden="true"></div>
-
   <SiteNav variant="home" />
 
   <div class="hh__grid">
@@ -24,8 +21,7 @@ import { hero } from '../../data/home';
 
       <p class="hh__sub" data-hm="hero-fade">{hero.sub}</p>
       <div class="hh__cta" data-hm="hero-fade">
-        <a href={hero.primary.href} class="hh__btn">{hero.primary.label}</a>
-        <a href={hero.secondary.href} class="hh__btn hh__btn--ghost">{hero.secondary.label}</a>
+        <a href={hero.cta.href} class="hh__btn">{hero.cta.label}</a>
       </div>
 
       <ul class="hh__proof" data-hm="hero-proof" aria-label="Proof points">
@@ -60,7 +56,7 @@ import { hero } from '../../data/home';
                 <b>
                   {p.value}
                   {'sup' in p && <sup>{p.sup}</sup>}
-                  {'unit' in p && <small>{p.unit}</small>}
+                  {'unit' in p && (p.icon === 'weather' ? p.unit : <small>{p.unit}</small>)}
                 </b>
                 <span>{p.label}</span>
               </span>
@@ -70,167 +66,156 @@ import { hero } from '../../data/home';
       </ul>
     </div>
 
-    <Image src={srk} alt="Brand ambassador Shah Rukh Khan pointing towards the Prominance headline" class="hh__srk" data-hm="hero-srk" widths={[560, 1130]} sizes="(max-width: 900px) 70vw, 40vw" loading="eager" />
+    <div class="hh__scene">
+      <Image src={wall} alt="A white uPVC casement window in a plaster wall, with a city view through the glass" class="hh__bg" data-hm="hero-bg" widths={[1600, 2200, 2927]} sizes="(max-width: 900px) 330vw, 225vw" loading="eager" fetchpriority="high" />
+      <Image src={srk} alt="Brand ambassador Shah Rukh Khan making an OK gesture" class="hh__srk" data-hm="hero-srk" widths={[640, 1024]} sizes="(max-width: 900px) 70vw, 46vw" loading="eager" />
+    </div>
   </div>
 </section>
 
 <style is:global>
-  /* everything is sized from --s, the smaller of 1vw and 1.55svh, so the whole composition scales as one piece and fits the screen */
+  /* The design is a 1440 × 1037 board. --u is one design pixel: the board is centred and pinned to the floor line, so the
+     window, copy and ambassador keep their places against each other at any screen size. */
   .hh {
-    --s: min(1vw, 1.55svh);
+    --u: min(calc(100vw / 1440), calc(100svh / 1000));
+    /* the sentence never drops below a readable size; on small screens that makes it wider than the design draws it, so the
+       ambassador steps right by the difference and the raised hand stays clear of the words */
+    --sub: max(12px, calc(15.4 * var(--u)));
+    --shift: max(0px, calc((27 * var(--sub) - 420 * var(--u)) * 1.7));
     position: relative;
     isolation: isolate;
     overflow: hidden;
     height: 100svh;
     min-height: 640px;
-    background: #b9bcbc;
+    background: #b9b9b4;
     color: var(--color-brand-navy);
-  }
-  /* the room is drawn a little wider than the screen and pinned to the right, which slides the window clear of the copy */
-  .hh__bg {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: -2;
-    width: 106%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: 100% 62%;
-  }
-  /* a soft pale wash behind the copy so the navy text reads on the darker left of the wall */
-  .hh__veil {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(90deg, rgb(244 246 247 / 0.55) 0%, rgb(244 246 247 / 0.28) 38%, transparent 62%);
   }
   .hh__grid {
     position: absolute;
     inset: 0;
   }
+  .hh__scene {
+    display: contents;
+  }
+  /* the wall photograph carries extra plaster and floor round the design's crop, so it also fills wide and tall screens */
+  .hh__bg {
+    position: absolute;
+    z-index: -1;
+    left: calc(50% - 1657 * var(--u));
+    bottom: calc(-61.6 * var(--u));
+    width: calc(3208 * var(--u));
+    height: auto;
+    max-width: none;
+    transform-origin: 34% 70%;
+  }
 
-  /* ---------- left: copy ---------- */
+  /* ---------- middle: copy ---------- */
   .hh__copy {
     position: absolute;
     z-index: 2;
-    left: max(2.5rem, 4.6vw);
-    top: 0;
-    bottom: 0;
-    width: calc(var(--s) * 42);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: calc(var(--s) * 4);
+    left: calc(50% - 40 * var(--u));
+    /* the headline sits at the design's height above the floor, but never under the top bar */
+    top: max(96px, calc(100% - 897 * var(--u)));
+    width: calc(540 * var(--u));
   }
   .hh h1 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: calc(var(--s) * 4.95);
-    line-height: 1.02;
+    font-size: calc(72 * var(--u));
+    line-height: 0.94;
     letter-spacing: -0.035em;
+    white-space: nowrap;
     color: var(--color-brand-navy);
   }
   .hh h1 .ln:last-child {
     color: var(--color-brand-blue);
   }
   .hh__sub {
-    margin-top: calc(var(--s) * 1.6);
-    max-width: calc(var(--s) * 36);
-    font-size: calc(var(--s) * 1.3);
-    line-height: 1.6;
+    margin-top: calc(24 * var(--u));
+    width: calc(27 * var(--sub));
+    font-size: var(--sub);
+    line-height: 1.62;
     color: rgb(11 43 64 / 0.82);
   }
   .hh__cta {
-    margin-top: calc(var(--s) * 1.9);
-    display: flex;
-    flex-wrap: wrap;
-    gap: calc(var(--s) * 0.8);
+    margin-top: calc(26 * var(--u));
   }
   .hh__btn {
-    display: inline-grid;
+    display: grid;
     place-items: center;
-    padding: calc(var(--s) * 1.15) calc(var(--s) * 1.9);
-    border: 1px solid var(--color-brand-navy);
-    border-radius: 5px;
-    background: linear-gradient(180deg, #123a55 0%, #0b2b40 100%);
+    width: calc(320 * var(--u));
+    min-width: 14rem;
+    height: max(44px, calc(58 * var(--u)));
+    border-radius: 6px;
+    background: radial-gradient(ellipse 70% 140% at 42% 0%, #1d6a91 0%, #223c58 70%);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: calc(var(--s) * 0.98);
-    letter-spacing: 0.08em;
+    font-size: max(11px, calc(14 * var(--u)));
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #fff;
     box-shadow: 0 14px 30px -16px rgb(11 43 64 / 0.7);
-    transition: filter 0.3s ease, transform 0.3s var(--ease-smooth), background-color 0.3s ease;
+    transition: filter 0.3s ease, transform 0.3s var(--ease-smooth);
   }
   .hh__btn:hover {
     filter: brightness(1.15);
     transform: translateY(-2px);
   }
-  .hh__btn--ghost {
-    border-color: rgb(11 43 64 / 0.18);
-    background: rgb(255 255 255 / 0.9);
-    color: var(--color-brand-blue);
-    box-shadow: none;
-  }
-  .hh__btn--ghost:hover {
-    background: #fff;
-    filter: none;
-  }
 
   /* three proof figures, each with a white round icon */
   .hh__proof {
-    margin: calc(var(--s) * 3.2) 0 0;
+    margin: calc(64 * var(--u)) 0 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: calc(var(--s) * 1.7);
+    gap: calc(42 * var(--u));
   }
   .hh__proof li {
     display: flex;
     align-items: center;
-    gap: calc(var(--s) * 1.5);
+    gap: calc(17 * var(--u));
   }
   .hh__ico {
     flex: none;
     display: grid;
     place-items: center;
-    width: calc(var(--s) * 5.2);
-    height: calc(var(--s) * 5.2);
+    width: calc(68 * var(--u));
+    height: calc(68 * var(--u));
     border-radius: 999px;
     background: #fff;
     box-shadow: 0 10px 24px -14px rgb(13 31 45 / 0.45);
     color: var(--color-brand-green);
   }
   .hh__ico svg {
-    width: 56%;
-    height: 56%;
+    width: 60%;
+    height: 60%;
   }
   .hh__fig b {
     display: block;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: calc(var(--s) * 2.9);
-    line-height: 1.05;
+    font-size: calc(33 * var(--u));
+    line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--color-brand-blue);
   }
   .hh__fig sup {
-    margin-left: 0.04em;
+    position: relative;
+    top: -0.42em;
+    margin-inline: 0.04em 0.1em;
     font-size: 0.55em;
-    vertical-align: 0.65em;
     line-height: 0;
+    vertical-align: baseline;
   }
   .hh__fig small {
-    margin-left: 0.12em;
+    margin-left: 0.08em;
     font-size: 0.55em;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
   .hh__fig > span {
     display: block;
-    margin-top: calc(var(--s) * 0.25);
-    font-size: calc(var(--s) * 1.1);
+    font-size: max(12px, calc(14.5 * var(--u)));
     font-weight: 500;
     color: rgb(11 43 64 / 0.72);
   }
@@ -239,21 +224,41 @@ import { hero } from '../../data/home';
   .hh__srk {
     position: absolute;
     z-index: 1;
-    right: 0.5vw;
-    bottom: 0;
-    width: auto;
-    height: min(88svh, 60vw);
+    left: calc(50% + 191 * var(--u) + var(--shift));
+    bottom: calc(-179 * var(--u));
+    width: calc(648 * var(--u));
+    height: auto;
     max-width: none;
-    filter: drop-shadow(0 24px 30px rgb(13 31 45 / 0.28));
+    filter: drop-shadow(0 24px 30px rgb(13 31 45 / 0.22));
     transform-origin: 50% 100%;
   }
 
-  /* ---------- phone / tablet: copy, then the room with the ambassador, then the figures ---------- */
-  @media (max-width: 900px) {
+  /* the design's top bar over the hero: white links on the darker side of the wall, a slate-blue quote button */
+  @media (min-width: 901px) and (orientation: landscape), (min-width: 1101px) {
+    .hh .pn-nav__links {
+      color: #fff;
+      text-shadow: 0 1px 8px rgb(13 31 45 / 0.55);
+    }
+    .hh .pn-nav__quote {
+      border-color: rgb(55 74 130 / 0.65);
+      border-radius: 4px;
+      font-weight: 700;
+      color: #3b4d86;
+    }
+    .hh .pn-nav__quote:hover {
+      border-color: var(--color-brand-blue);
+      color: #fff;
+    }
+  }
+
+  /* ---------- phone / upright tablet: copy, then the window with the ambassador, then the figures ---------- */
+  @media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
     .hh {
-      --s: min(2.6vw, 1.6svh);
+      /* one design pixel of the scene: 860 of the board's width fills the screen, up to tablet size */
+      --v: min(calc(100vw / 860), 0.72px);
       height: auto;
       min-height: 0;
+      background: #e6e6e2;
     }
     .hh__grid {
       position: relative;
@@ -262,7 +267,7 @@ import { hero } from '../../data/home';
       flex-direction: column;
       padding-top: 88px;
     }
-    /* the copy block dissolves so its pieces can be ordered around the ambassador */
+    /* the copy block dissolves so its pieces can be ordered around the scene */
     .hh__copy {
       display: contents;
     }
@@ -273,31 +278,63 @@ import { hero } from '../../data/home';
       margin-inline: clamp(1.25rem, 5vw, 2.5rem);
     }
     .hh h1 {
-      font-size: clamp(2.5rem, 11.5vw, 4.4rem);
+      font-size: clamp(2.2rem, 10.2vw, 4.4rem);
+      line-height: 1.02;
     }
     .hh__sub {
+      margin-top: 1rem;
+      width: auto;
       max-width: 34rem;
       font-size: 1rem;
     }
+    .hh__cta {
+      margin-top: 1.25rem;
+    }
     .hh__btn {
-      padding: 0.95rem 1.4rem;
-      font-size: 0.74rem;
+      display: inline-grid;
+      width: auto;
+      height: 3.25rem;
+      padding-inline: 2rem;
+      font-size: 0.76rem;
+    }
+    .hh__scene {
+      order: 2;
+      position: relative;
+      display: block;
+      overflow: hidden;
+      height: calc(960 * var(--v));
+    }
+    .hh__bg {
+      z-index: 0;
+      left: calc(50% - 1377 * var(--v));
+      bottom: calc(-61.6 * var(--v));
+      width: calc(3208 * var(--v));
+      transform-origin: 43% 70%;
+    }
+    /* the photograph's wall fades into the copy's background */
+    .hh__scene::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 auto;
+      height: calc(70 * var(--v));
+      background: linear-gradient(180deg, #e6e6e2, rgb(230 230 226 / 0));
     }
     .hh__srk {
-      position: relative;
-      order: 2;
-      right: auto;
-      align-self: flex-end;
-      margin: -2.5rem 2vw 0 0;
-      height: auto;
-      width: min(78vw, 480px);
+      z-index: 2;
+      left: calc(50% - 70 * var(--v));
+      bottom: calc(-110 * var(--v));
+      width: calc(560 * var(--v));
     }
     .hh__proof {
       order: 3;
       margin: 0;
-      padding: 0 clamp(1.25rem, 5vw, 2.5rem) 2.25rem;
+      padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 2.25rem;
       gap: 1rem;
-      background: linear-gradient(180deg, rgb(244 246 247 / 0.9), #f4f6f7);
+      background: #f4f6f7;
+    }
+    .hh__proof li {
+      gap: 1rem;
     }
     .hh__ico {
       width: 3.4rem;
