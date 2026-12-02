@@ -82,6 +82,9 @@ import { hero } from '../../data/home';
        ambassador steps right by the difference and the raised hand stays clear of the words */
     --sub: max(12px, calc(15.4 * var(--u)));
     --shift: max(0px, calc((27 * var(--sub) - 420 * var(--u)) * 1.7));
+    /* on a screen wider than the board (height is the limit) the leftover width is shared out: the window moves out to the left
+       edge, the ambassador to the right, and the copy sits between them, so no empty bands are left at either side */
+    --ex: max(0px, calc(50vw - 720 * var(--u)));
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -101,7 +104,7 @@ import { hero } from '../../data/home';
   .hh__bg {
     position: absolute;
     z-index: -1;
-    left: calc(50% - 1657 * var(--u));
+    left: calc(50% - 1657 * var(--u) - 0.81 * var(--ex));
     bottom: calc(-61.6 * var(--u));
     width: calc(3208 * var(--u));
     height: auto;
@@ -113,7 +116,7 @@ import { hero } from '../../data/home';
   .hh__copy {
     position: absolute;
     z-index: 2;
-    left: calc(50% - 40 * var(--u));
+    left: calc(50% - 40 * var(--u) - 0.57 * var(--ex));
     /* the headline sits at the design's height above the floor, but never under the top bar */
     top: max(96px, calc(100% - 897 * var(--u)));
     width: calc(540 * var(--u));
@@ -224,7 +227,7 @@ import { hero } from '../../data/home';
   .hh__srk {
     position: absolute;
     z-index: 1;
-    left: calc(50% + 191 * var(--u) + var(--shift));
+    left: calc(50% + 191 * var(--u) + var(--shift) + 0.5 * var(--ex));
     bottom: calc(-179 * var(--u));
     width: calc(648 * var(--u));
     height: auto;

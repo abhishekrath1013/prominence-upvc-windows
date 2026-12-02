@@ -3,7 +3,7 @@
 // enquiry card on the right. Design coordinates are a 1326px stage scaled to the viewport (--z); below 1100px it stacks.
 // Only the copy and contacts differ (src/data/home.ts, src/data/brand.ts).
 import { Image } from "astro:assets";
-import ambassador from "../../assets/home/ambassador.png";
+import ambassador from "../../assets/home/srk-cta.webp";
 import { cta } from "../../data/home";
 import { contact } from "../../data/brand";
 ---
@@ -14,10 +14,10 @@ import { contact } from "../../data/brand";
       class="cta__man"
       src={ambassador}
       alt=""
-      width={1027}
-      height={1532}
-      widths={[480, 800, 1027]}
-      sizes="(max-width: 1100px) 0px, 560px"
+      width={688}
+      height={1900}
+      widths={[360, 540, 688]}
+      sizes="(max-width: 1100px) 0px, 340px"
       loading="lazy"
       decoding="async"
     />
@@ -60,24 +60,24 @@ import { contact } from "../../data/brand";
     position: relative;
     z-index: 2;
     color: #fff;
-    height: calc(914px * var(--z, 1));
+    height: calc(830px * var(--z, 1));
     background: linear-gradient(180deg, #5c5e6d 0%, #5c5e6d 34%, #2f2f37 64%, #1e1e20 88%, #191919 100%);
-    clip-path: inset(-300px 0 0 0); /* the character can rise above the section but is cut at the bottom */
+    clip-path: inset(-300px 0 0 0); /* the character is cut at the bottom edge, so the footer starts right under his legs */
   }
   .cta__stage {
     position: relative;
     width: 1326px;
-    height: 914px;
+    height: 830px;
     margin: 0 auto;
     zoom: var(--z, 1);
   }
   .cta__man {
     position: absolute;
-    left: 225px;
-    top: -24px;
+    left: 392px;
+    top: -4px;
     width: auto;
     max-width: none;
-    height: 931px;
+    height: 880px; /* the photograph stops at the calves and the section edge cuts it, so he stands in the footer line */
     pointer-events: none;
     z-index: 3;
   }
