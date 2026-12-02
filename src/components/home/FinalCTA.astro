@@ -1,21 +1,119 @@
 ---
+// The closing call to action of every inner page: the home page's contact section in short form. The same slate gradient, the
+// ambassador standing on the hairline above the footer, the same buttons.
+import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
+import present from '../../assets/srk/present.webp';
 import { contact } from '../../data/brand';
 ---
 
-<section class="bg-gradient-to-br from-primary-700 to-primary-900 py-20 text-white sm:py-28">
-  <div class="container-prom reveal flex flex-col items-center gap-6 text-center">
-    <h2 class="max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-      Ready to see what Prominance windows would cost for your home?
-    </h2>
-    <p class="max-w-lg text-lg text-white/80">
-      Tell us a little about your project — it takes under two minutes, no site visit required to start.
-    </p>
-    <div class="flex flex-wrap justify-center gap-3">
-      <Button href="/quote/" variant="white" size="lg">Get a Quote</Button>
-      <Button href={contact.tollFreeHref} variant="ghost" size="lg" class="border-white text-white hover:bg-white/10">
-        Talk to an Expert
-      </Button>
+<section class="fc on-dark" aria-labelledby="fc-title">
+  <div class="fc__inner">
+    <div class="fc__copy reveal">
+      <p class="fc__eyebrow">Let’s build something better</p>
+      <h2 id="fc-title" class="fc__title">Ready to see what Prominance windows would cost for your home?</h2>
+      <p class="fc__sub">Tell us a little about your project. It takes under two minutes, and no site visit is needed to start.</p>
+      <div class="fc__cta">
+        <Button href="/quote/" variant="white" size="lg">Get a Quote</Button>
+        <Button href={contact.tollFreeHref} variant="outline-light" size="lg">Talk to an Expert</Button>
+      </div>
+      <p class="fc__phone">Prefer to talk? <a href={contact.tollFreeHref}>{contact.tollFree}</a></p>
+    </div>
+    <div class="fc__man" aria-hidden="true">
+      <Image src={present} alt="" widths={[520, 820]} sizes="(max-width: 900px) 70vw, 420px" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
+
+<style is:global>
+  .fc {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #5c5e6d 0%, #4a4b58 30%, #2f2f37 64%, #1e1e20 90%, #191919 100%);
+    border-bottom: 1px solid rgb(255 255 255 / 0.3);
+    color: #fff;
+  }
+  .fc__inner {
+    position: relative;
+    max-width: 1326px;
+    min-height: 31rem;
+    margin-inline: auto;
+    padding: clamp(4rem, 9vw, 6.5rem) clamp(1.25rem, 5vw, 5rem) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2rem;
+    align-items: stretch;
+  }
+  .fc__copy {
+    align-self: center;
+    padding-bottom: clamp(4rem, 9vw, 6.5rem);
+    max-width: 40rem;
+  }
+  .fc__eyebrow {
+    margin: 0 0 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .fc .fc__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: #e6e7ea;
+  }
+  .fc__sub {
+    margin: 1.4rem 0 0;
+    max-width: 30rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .fc__cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .fc__phone {
+    margin: 1.6rem 0 0;
+    font-size: 0.9rem;
+    color: rgb(255 255 255 / 0.55);
+  }
+  .fc__phone a {
+    color: #fff;
+    font-weight: 600;
+  }
+  .fc__man {
+    position: relative;
+    align-self: end;
+    display: flex;
+    justify-content: center;
+  }
+  /* the ambassador stands on the hairline: the section edge cuts him at the waist */
+  .fc__man img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: clamp(25rem, 40vw, 35rem);
+    margin-bottom: -4.5rem;
+    filter: drop-shadow(0 20px 30px rgb(0 0 0 / 0.35));
+  }
+  @media (max-width: 900px) {
+    .fc__inner {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .fc__copy {
+      padding-bottom: 1.5rem;
+    }
+    .fc__man img {
+      height: 22rem;
+      margin-bottom: -3rem;
+    }
+  }
+</style>

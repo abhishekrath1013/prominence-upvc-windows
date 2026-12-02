@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import PageHero from '../../../components/page/PageHero.astro';
 import FinalCTA from '../../../components/home/FinalCTA.astro';
 
 const faqs = await getCollection('faqs');
@@ -39,15 +39,12 @@ const faqSchema = {
   structuredData={faqSchema}
   description="Answers to common questions about uPVC windows and doors — safety, soundproofing, maintenance, cost and more."
 >
-  <section class="bg-surface-alt py-16 sm:py-24">
-    <div class="container-prom flex flex-col gap-6">
-      <SectionHeading
-        eyebrow="Resources"
-        heading="Frequently asked questions."
-        description="Straight answers about uPVC windows and doors — no sales pitch."
-      />
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Resources"
+    title={['Frequently', 'asked questions.']}
+    sub="Straight answers about uPVC windows and doors. No sales pitch."
+    compact
+  />
 
   <section class="py-16 sm:py-20">
     <div class="container-prom grid grid-cols-1 gap-14 lg:grid-cols-[220px_1fr]">
@@ -60,10 +57,10 @@ const faqSchema = {
       <div class="flex flex-col gap-14">
         {grouped.map((g) => (
           <div id={g.key} class="reveal scroll-mt-28 flex flex-col gap-5">
-            <h2 class="text-xl font-extrabold text-ink">{g.label}</h2>
+            <h2 class="!text-[1.6rem]">{g.label}</h2>
             <div class="flex flex-col gap-2">
               {g.items.map((f) => (
-                <a href={`/resources/faqs/${f.id.replace(/\.md$/, '')}/`} class="flex items-center justify-between gap-4 rounded-xl border border-border bg-white px-5 py-4 transition-colors hover:border-primary-300">
+                <a href={`/resources/faqs/${f.id.replace(/\.md$/, '')}/`} class="flex items-center justify-between gap-4 rounded-lg border border-border bg-white px-5 py-4 transition-all hover:border-primary-300 hover:shadow-[var(--shadow-card)]">
                   <span class="text-[15px] font-semibold text-ink">{f.data.question}</span>
                   <svg class="h-4 w-4 shrink-0 text-primary-700" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>

@@ -3,9 +3,15 @@
 // plus the doc's "where will it go?" guide. Copy: docs/Prominance-Website-Content.docx §4.1 (Segment 4, approved cards) and §4.2/4.6.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const photos = import.meta.glob('../../assets/images/brochure/photos/*-life.jpg', { eager: true, import: 'default' }) as Record<string, any>;
-const photo = (n: string) => photos[`../../assets/images/brochure/photos/${n}-life.jpg`];
+import PageHero from '../../components/page/PageHero.astro';
+import FinalCTA from '../../components/home/FinalCTA.astro';
+import present from '../../assets/srk/present.webp';
+import archedWindows from '../../assets/images/studio/step-arched-windows.jpg';
+import livingSliding from '../../assets/images/studio/slide-living-sliding.jpg';
+import bedroomWindow from '../../assets/images/studio/tilt-bedroom-window.jpg';
+import glassDoor from '../../assets/images/studio/step-glass-door.jpg';
+import gardenDoor from '../../assets/images/studio/slide-garden-door.jpg';
+import poolFold from '../../assets/images/stock/villa-glass-pool-indoor-outdoor.jpg';
 
 // card copy for the three windows and the door family is the client-approved Segment 4 wording
 const cards = [
@@ -17,8 +23,8 @@ const cards = [
     tech: 'Optima and Inventa series',
     cta: 'Explore Casement Windows',
     href: '/windows/casement/',
-    img: photo('inventa-casement'),
-    alt: 'Living room with a white uPVC casement window',
+    img: archedWindows,
+    alt: 'A bright room with white uPVC casement windows and an arched fanlight',
   },
   {
     key: 'sliding',
@@ -28,8 +34,8 @@ const cards = [
     tech: 'Optima and Inventa series',
     cta: 'Explore Sliding Windows',
     href: '/windows/sliding/',
-    img: photo('inventa-sliding'),
-    alt: 'Room with a wide uPVC sliding window',
+    img: livingSliding,
+    alt: 'A double-height living room opening to the garden through large sliding glass',
   },
   {
     key: 'tilt',
@@ -39,8 +45,8 @@ const cards = [
     tech: 'Inventa Z-sash',
     cta: 'Explore Tilt & Turn Windows',
     href: '/windows/tilt-turn/',
-    img: photo('tilt-turn'),
-    alt: 'Bedroom with a tilt-and-turn uPVC window',
+    img: bedroomWindow,
+    alt: 'A bedroom with tall tilt-and-turn windows and drawn curtains',
   },
   {
     key: 'door-casement',
@@ -50,8 +56,8 @@ const cards = [
     tech: 'Inventa · up to 1200 mm per leaf',
     cta: 'Explore Casement Doors',
     href: '/doors/casement/',
-    img: photo('door-casement'),
-    alt: 'Balcony with a uPVC casement door',
+    img: glassDoor,
+    alt: 'A uPVC casement door opening to a balcony between full-length curtains',
   },
   {
     key: 'door-sliding',
@@ -61,8 +67,8 @@ const cards = [
     tech: 'Inventa · 3-track, 3 or 6 shutters',
     cta: 'Explore Sliding Doors',
     href: '/doors/sliding/',
-    img: photo('door-sliding'),
-    alt: 'Living room opening to a garden through uPVC sliding doors',
+    img: gardenDoor,
+    alt: 'A sitting room opening to a flowering garden through uPVC sliding doors',
   },
   {
     key: 'door-fold',
@@ -72,8 +78,8 @@ const cards = [
     tech: 'Inventa · 100% opening',
     cta: 'Explore Slide & Fold Doors',
     href: '/doors/slide-fold/',
-    img: photo('bifold'),
-    alt: 'Slide-and-fold uPVC doors opening a room onto a terrace',
+    img: poolFold,
+    alt: 'A villa living room opening onto the pool deck through slide-and-fold doors',
   },
 ];
 
@@ -92,20 +98,18 @@ const groups = ['Windows', 'Doors'];
   title="uPVC Windows and Doors: Casement, Sliding, Tilt & Turn | Prominance"
   description="Prominance makes four kinds of opening: sliding windows, casement windows, tilt-and-turn windows and door systems, each in the Optima or Inventa series."
 >
-  <section class="pr-hero">
-    <div class="pr-wrap">
-      <p class="pr-eyebrow">Products</p>
-      <h1 class="pr-title">A window for every way of living.</h1>
-      <p class="pr-lede">
-        From contemporary apartments to spacious independent homes, Prominance offers thoughtfully designed windows and doors to suit different spaces, opening requirements and architectural preferences.
-      </p>
-      <p class="sr-only">Prominance makes four kinds of opening: sliding windows, casement windows, tilt-and-turn windows and door systems, each in the Optima or Inventa series.</p>
-      <div class="pr-actions">
-        <a href="/#designer" class="pr-btn" data-flush>Try the designer</a>
-        <a href="/quote/" class="pr-btn pr-btn--ghost">Request your quote</a>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Products"
+    title={['A window for every', 'way of living.']}
+    sub="From contemporary apartments to spacious independent homes, Prominance offers thoughtfully designed windows and doors to suit different spaces, opening requirements and architectural preferences."
+    ctas={[
+      { label: 'Request your quote', href: '/quote/' },
+      { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
+    ]}
+    srk={present}
+    srkAlt="Brand ambassador Shah Rukh Khan presenting the Prominance range"
+  />
+  <p class="sr-only">Prominance makes four kinds of opening: sliding windows, casement windows, tilt-and-turn windows and door systems, each in the Optima or Inventa series.</p>
 
   {
     groups.map((g) => (
@@ -160,6 +164,7 @@ const groups = ['Windows', 'Doors'];
       </p>
     </div>
   </section>
+  <FinalCTA />
 </BaseLayout>
 
 <style is:global>
@@ -167,65 +172,6 @@ const groups = ['Windows', 'Doors'];
     max-width: 1326px;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 5vw, 4rem);
-  }
-  .pr-hero {
-    padding: clamp(8rem, 18svh, 11rem) 0 clamp(3rem, 7svh, 5rem);
-    background:
-      radial-gradient(ellipse 50% 60% at 90% 0%, rgb(7 110 161 / 0.12), transparent 70%),
-      linear-gradient(180deg, #eaf1f6, #fff);
-  }
-  .pr-eyebrow {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--color-brand-green);
-  }
-  .pr-title {
-    margin-top: 1rem;
-    max-width: 14ch;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    color: var(--color-brand-navy);
-  }
-  .pr-lede {
-    margin-top: 1.6rem;
-    max-width: 38rem;
-    font-size: clamp(1rem, 1.4vw, 1.2rem);
-    line-height: 1.65;
-    color: rgb(11 43 64 / 0.75);
-  }
-  .pr-actions {
-    margin-top: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-  }
-  .pr-btn {
-    display: inline-grid;
-    place-items: center;
-    padding: 1.05rem 1.9rem;
-    border: 1px solid var(--color-brand-blue);
-    border-radius: 6px;
-    background: var(--color-brand-blue);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #fff;
-    transition: filter 0.3s ease, transform 0.3s var(--ease-smooth);
-  }
-  .pr-btn:hover {
-    filter: brightness(1.1);
-    transform: translateY(-2px);
-  }
-  .pr-btn--ghost {
-    background: transparent;
-    color: var(--color-brand-blue);
   }
   .pr-group {
     padding: clamp(3rem, 8svh, 5.5rem) 0;
@@ -239,9 +185,9 @@ const groups = ['Windows', 'Doors'];
     gap: 1.1rem;
     margin-bottom: clamp(1.5rem, 4svh, 2.5rem);
     font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(1.8rem, 3.4vw, 3rem);
-    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+    letter-spacing: -0.03em;
     color: var(--color-brand-navy);
   }
   .pr-h2 span {
@@ -298,10 +244,10 @@ const groups = ['Windows', 'Doors'];
   }
   .pr-card h3 {
     margin-top: 0.6rem;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 1.6rem;
-    letter-spacing: -0.035em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.45rem;
+    letter-spacing: -0.015em;
     color: var(--color-brand-navy);
   }
   .pr-card__body > p:not(.pr-card__tech) {

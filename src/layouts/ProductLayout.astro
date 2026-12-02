@@ -34,7 +34,7 @@ const productSchema = {
 ---
 
 <BaseLayout title={p.title} description={p.whyChooseIt} structuredData={productSchema}>
-  <ProductHero categoryLabel={categoryLabel} title={p.title} whatIsIt={p.whatIsIt} heroImage={resolveImage(p.heroImage)} idealFor={p.idealFor} />
+  <ProductHero categoryLabel={categoryLabel} title={p.title} shortName={p.shortName} whatIsIt={p.whatIsIt} heroImage={resolveImage(p.heroImage)} idealFor={p.idealFor} />
   <BenefitList heading={`Why homeowners choose ${p.shortName.toLowerCase()}`} benefits={p.benefits} />
   <SeriesToggle series={p.series} designOptions={p.designOptions} />
   <ProductFAQ slugs={p.relatedFaqSlugs} />

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
+import PageHero from '../components/page/PageHero.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
 
 import villaPool from '../assets/images/stock/villa-pool-staircase.jpg';
@@ -49,27 +49,30 @@ const categories = [
   title="Projects"
   description="See Prominance uPVC windows and doors across villas, independent houses, apartments and commercial spaces."
 >
-  <section class="bg-surface-alt py-16 sm:py-24">
-    <div class="container-prom flex flex-col gap-6">
-      <SectionHeading
-        eyebrow="See Prominance in real homes"
-        heading="Picture it in your home."
-        description="A look at how each window and door style works across different kinds of properties."
-      />
-    </div>
-  </section>
+  <PageHero
+    eyebrow="See Prominance in real homes"
+    title={['Picture it', 'in your home.']}
+    sub="A look at how each window and door style works across different kinds of properties."
+    ctas={[
+      { label: 'Request your quote', href: '/quote/' },
+      { label: 'Explore the range', href: '/products/', variant: 'ghost' },
+    ]}
+    photo={villaGlass}
+    photoAlt="A villa living room opening onto the pool deck through slide-and-fold doors"
+    frame="landscape"
+  />
 
   {categories.map((cat) => (
     <section class="border-b border-border py-16 sm:py-20">
       <div class="container-prom flex flex-col gap-8">
-        <h2 class="reveal text-2xl font-extrabold text-ink sm:text-3xl">{cat.name}</h2>
-        <div class={`grid grid-cols-1 gap-6 ${cat.entries.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
+        <h2 class="reveal">{cat.name}</h2>
+        <div class={`grid grid-cols-1 gap-6 ${cat.entries.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-3' : ''}`}>
           {cat.entries.map((e, i) => (
-            <div class="reveal group relative flex aspect-[4/5] overflow-hidden rounded-2xl" data-reveal-delay={i * 90}>
-              <Image src={e.img} alt={`${cat.name} featuring Prominance ${e.product}`} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" widths={[400, 600]} sizes="(min-width: 640px) 33vw, 100vw" />
+            <div class={`reveal group relative flex overflow-hidden rounded-xl ${cat.entries.length > 1 ? 'aspect-[4/5]' : 'aspect-[4/5] sm:aspect-[21/9]'}`} data-reveal-delay={i * 90}>
+              <Image src={e.img} alt={`${cat.name} featuring Prominance ${e.product}`} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" widths={[600, 900, 1200]} sizes="(min-width: 640px) 33vw, 100vw" />
               <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/10 to-transparent"></div>
               <div class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 text-white">
-                <span class="text-xs font-bold uppercase tracking-wide text-accent-400">{e.product}</span>
+                <span class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white/80">{e.product}</span>
                 <p class="text-sm leading-snug text-white/90">{e.note}</p>
               </div>
             </div>

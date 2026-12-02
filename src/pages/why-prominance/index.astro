@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
+import PageHero from '../../components/page/PageHero.astro';
 import Button from '../../components/ui/Button.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import { certifications, standards, contact } from '../../data/brand';
@@ -20,26 +21,25 @@ const displayStats = [
   title="Why Prominance"
   description="25,000+ hours of weather testing, SKZ-Germany and BSI-UK certification, European raw materials and 13 years of manufacturing experience."
 >
-  <section class="relative flex min-h-[56vh] items-end overflow-hidden bg-neutral-900">
-    <Image src={heroImg} alt="Prominance manufacturing facility" class="absolute inset-0 h-full w-full object-cover" widths={[800, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <!-- a black wash over the whole photograph keeps the headline readable on any part of the picture -->
-    <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" aria-hidden="true"></div>
-    <div class="container-prom reveal relative z-10 flex flex-col gap-3 pb-12 pt-32">
-      <span class="text-xs font-bold uppercase tracking-[0.14em] text-accent-400">Why Prominance</span>
-      <!-- sized inline: the site-wide h1 rule in global.css is unlayered, so it would override utility classes -->
-      <h1 class="max-w-xl text-white" style="font-size: clamp(1.8rem, 3.3vw, 2.8rem); line-height: 1.1">
-        Every claim here is backed by a test result.
-      </h1>
-      <p class="max-w-lg text-base text-white/85">Not marketing language — independent lab data from SKZ-Germany, BSI-UK, SGS and CIPET.</p>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Why Prominance"
+    title={['Every claim here', 'has a test result.']}
+    titleLabel="Every claim here is backed by a test result."
+    sub="Not marketing language. Independent lab data from SKZ-Germany, BSI-UK, SGS and CIPET."
+    ctas={[
+      { label: 'View full test results', href: '/why-prominance/quality-standards/' },
+      { label: 'See the factory', href: '/why-prominance/infrastructure/', variant: 'ghost' },
+    ]}
+    photo={heroImg}
+    photoAlt="Aerial view of the Prominance manufacturing facility"
+    frame="landscape"
+  />
 
   <section class="py-16 sm:py-20">
     <div class="container-prom grid grid-cols-2 gap-6 sm:grid-cols-4">
       {displayStats.map((s) => (
         <div class="reveal flex flex-col items-center gap-1 text-center">
-          <span class="text-3xl font-extrabold text-primary-700 sm:text-4xl" data-count-to={s.to} data-count-suffix={s.suffix}>0</span>
+          <span class="font-display text-4xl font-semibold tracking-tight text-brand-blue sm:text-5xl" data-count-to={s.to} data-count-suffix={s.suffix}>0</span>
           <span class="max-w-[10rem] text-sm text-ink-muted">{s.label}</span>
         </div>
       ))}
@@ -55,15 +55,15 @@ const displayStats = [
       />
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {certifications.map((c, i) => (
-          <div class="reveal rounded-2xl border border-border bg-white p-6" data-reveal-delay={i * 80}>
-            <span class="text-base font-extrabold text-primary-700">{c.body}</span>
+          <div class="reveal rounded-xl border border-border bg-white p-6" data-reveal-delay={i * 80}>
+            <span class="font-sans text-base font-bold text-brand-blue">{c.body}</span>
             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{c.detail}</p>
           </div>
         ))}
       </div>
       <!-- The full accreditation strip from the brochure (BSI, SKZ, ift, ASTM, SGS, RoHS, lead-free, UWDMA, IGBC, CIPET, ISO 9001).
            Wide screens show it as one row; phones show the same image as two rows so no logo is cut or shrunk to nothing. -->
-      <div class="reveal rounded-2xl bg-white p-4 sm:p-6" role="group" aria-label="Accreditation marks">
+      <div class="reveal rounded-xl bg-white p-4 sm:p-6" role="group" aria-label="Accreditation marks">
         <Image src={accreditations} alt="Accreditation marks: BSI United Kingdom, SKZ Germany, ift Rosenheim, ASTM International, SGS, RoHS compliant, lead-free, UWDMA member, Indian Green Building Council, CIPET and ISO 9001:2015" width={1800} height={157} widths={[900, 1400, 1800]} sizes="(min-width: 1320px) 1240px, 90vw" class="mx-auto hidden h-auto w-full max-w-[1240px] sm:block" />
         <div class="flex flex-col gap-4 sm:hidden" aria-hidden="true">
           <div class="overflow-hidden" style="aspect-ratio: 5.33">
@@ -80,21 +80,21 @@ const displayStats = [
   <section class="py-16 sm:py-20">
     <div class="container-prom grid grid-cols-1 gap-10 lg:grid-cols-2">
       <div class="reveal flex flex-col gap-4">
-        <h2 class="text-2xl font-extrabold text-ink sm:text-3xl">Built on European raw material</h2>
+        <h2>Built on European raw material</h2>
         <p class="leading-relaxed text-ink-muted">
           Profiles use European-sourced, 100% lead-free raw material on a Calcium-Zinc based formulation — not the recycled or lead-stabilised
           compounds still common in the market. Every batch is weighed and mixed under PLC and SCADA control so composition stays consistent from
           the first metre to the millionth.
         </p>
-        <Button href="/why-prominance/infrastructure/" variant="ghost" class="w-fit">See the manufacturing process</Button>
+        <Button href="/why-prominance/infrastructure/" variant="secondary" class="w-fit">See the manufacturing process</Button>
       </div>
       <div class="reveal flex flex-col gap-4" data-reveal-delay="100">
-        <h2 class="text-2xl font-extrabold text-ink sm:text-3xl">Tested to standards, not marketing copy</h2>
+        <h2>Tested to standards, not marketing copy</h2>
         <p class="leading-relaxed text-ink-muted">
           Compliance is verified against {standards.join(', ')} and more — covering weatherability, impact resistance, flexural strength and
           flammability, not just dimensional accuracy.
         </p>
-        <Button href="/why-prominance/quality-standards/" variant="ghost" class="w-fit">View full test results</Button>
+        <Button href="/why-prominance/quality-standards/" variant="secondary" class="w-fit">View full test results</Button>
       </div>
     </div>
   </section>

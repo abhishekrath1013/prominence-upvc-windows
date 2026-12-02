@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/ui/SectionHeading.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import FinalCTA from '../../components/home/FinalCTA.astro';
 
 const links = [
   { href: '/resources/faqs/', title: 'FAQs', description: 'Straight answers about uPVC windows and doors.' },
@@ -9,17 +10,23 @@ const links = [
 ---
 
 <BaseLayout title="Resources" description="FAQs and downloads for Prominance uPVC windows and doors.">
-  <section class="py-16 sm:py-24">
-    <div class="container-prom flex flex-col gap-10">
-      <SectionHeading eyebrow="Resources" heading="Everything you need to decide." />
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {links.map((l) => (
-          <a href={l.href} class="group flex flex-col gap-2 rounded-2xl border border-border bg-white p-8 transition-colors hover:border-primary-300">
-            <h2 class="text-xl font-bold text-ink group-hover:text-primary-700">{l.title}</h2>
-            <p class="text-ink-muted">{l.description}</p>
-          </a>
-        ))}
-      </div>
+  <PageHero
+    eyebrow="Resources"
+    title={['Everything you need', 'to decide.']}
+    sub="Straight answers and the documents behind every claim, for homeowners, architects and fabricators."
+    compact
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="container-prom grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {links.map((l, i) => (
+        <a href={l.href} class="reveal group flex flex-col gap-3 rounded-xl border border-border bg-white p-8 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]" data-reveal-delay={i * 90}>
+          <h2 class="!text-[1.45rem]">{l.title}</h2>
+          <p class="text-ink-muted">{l.description}</p>
+          <span class="link-arrow mt-2">Open</span>
+        </a>
+      ))}
     </div>
   </section>
+  <FinalCTA />
 </BaseLayout>

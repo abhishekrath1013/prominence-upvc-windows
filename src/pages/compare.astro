@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
+import PageHero from '../components/page/PageHero.astro';
+import pointBoth from '../assets/srk/point-both.webp';
 import ComparisonTable from '../components/compare/ComparisonTable.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
 
@@ -16,23 +17,27 @@ const doors = doorOrder.map((s) => allProducts.find((p) => p.data.category === '
   title="Compare uPVC Windows & Doors"
   description="Compare Prominance Casement, Sliding and Tilt & Turn windows and doors side by side, in plain language."
 >
+  <PageHero
+    eyebrow="Which one is right for you?"
+    title={['Compare without', 'needing an expert.']}
+    sub="Every Prominance product meets the same tested quality standard. The difference is how it opens and where it fits best."
+    ctas={[
+      { label: 'Request your quote', href: '/quote/' },
+      { label: 'Explore windows', href: '/windows/', variant: 'ghost' },
+    ]}
+    srk={pointBoth}
+    srkAlt="Brand ambassador Shah Rukh Khan pointing out the two product families"
+  />
+
   <section class="py-16 sm:py-24">
     <div class="container-prom flex flex-col gap-16">
-      <SectionHeading
-        eyebrow="Which one is right for you?"
-        heading="Compare without needing an expert."
-        description="Every Prominance product meets the same tested quality standard — the difference is how it opens and where it fits best."
-        align="center"
-        class="mx-auto"
-      />
-
       <div class="reveal flex flex-col gap-6">
-        <h2 class="text-xl font-extrabold text-ink">Windows</h2>
+        <h2>Windows</h2>
         <ComparisonTable products={windows} basePath="/windows" />
       </div>
 
       <div class="reveal flex flex-col gap-6">
-        <h2 class="text-xl font-extrabold text-ink">Doors</h2>
+        <h2>Doors</h2>
         <ComparisonTable products={doors} basePath="/doors" />
       </div>
     </div>

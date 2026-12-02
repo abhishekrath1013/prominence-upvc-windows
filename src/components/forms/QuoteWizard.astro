@@ -4,7 +4,7 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
 ---
 
 {/* Front-end only: wire the submit handler below to a real backend or form service before launch. */}
-<div class="rounded-3xl border border-border bg-white p-6 sm:p-10" data-quote-wizard>
+<div class="rounded-xl border border-border bg-white p-6 shadow-[var(--shadow-card)] sm:p-10" data-quote-wizard>
   <div class="mb-8 flex items-center gap-2" data-quote-progress>
     {[1, 2, 3, 4, 5].map((n) => (
       <span class="h-1.5 flex-1 rounded-full bg-border" data-progress-step={n}></span>
@@ -33,7 +33,7 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
         ))}
       </div>
       <div class="flex gap-3">
-        <button type="button" class="text-sm font-bold text-ink-muted hover:text-ink" data-quote-back>← Back</button>
+        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
       </div>
     </fieldset>
 
@@ -41,8 +41,8 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
       <legend class="text-xl font-extrabold text-ink">Where are you located?</legend>
       <input type="text" name="city" placeholder="City" required class="rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500" data-quote-input />
       <div class="flex gap-3">
-        <button type="button" class="text-sm font-bold text-ink-muted hover:text-ink" data-quote-back>← Back</button>
-        <button type="button" class="rounded-full bg-primary-700 px-6 py-2.5 text-sm font-bold text-white" data-quote-next>Next</button>
+        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
+        <button type="button" class="btn-prom btn-prom--primary" data-quote-next>Next</button>
       </div>
     </fieldset>
 
@@ -50,8 +50,8 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
       <legend class="text-xl font-extrabold text-ink">What do you need?</legend>
       <textarea name="requirement" rows="3" placeholder="e.g. 6 windows and 1 balcony door for a 3BHK apartment" class="resize-none rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500"></textarea>
       <div class="flex gap-3">
-        <button type="button" class="text-sm font-bold text-ink-muted hover:text-ink" data-quote-back>← Back</button>
-        <button type="button" class="rounded-full bg-primary-700 px-6 py-2.5 text-sm font-bold text-white" data-quote-next>Next</button>
+        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
+        <button type="button" class="btn-prom btn-prom--primary" data-quote-next>Next</button>
       </div>
     </fieldset>
 
@@ -63,8 +63,8 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
       </div>
       <input type="email" name="email" placeholder="Email" required class="rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500" />
       <div class="flex gap-3">
-        <button type="button" class="text-sm font-bold text-ink-muted hover:text-ink" data-quote-back>← Back</button>
-        <button type="submit" class="rounded-full bg-accent-600 px-7 py-3 text-sm font-bold text-white hover:bg-accent-700">Get My Quote</button>
+        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
+        <button type="submit" class="btn-prom btn-prom--primary btn-prom--lg">Get My Quote</button>
       </div>
     </fieldset>
   </form>

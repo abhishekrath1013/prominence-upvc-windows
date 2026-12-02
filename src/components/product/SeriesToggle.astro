@@ -45,7 +45,7 @@ const specLabels: Record<keyof SpecBlock, string> = {
     </div>
 
     {series.length > 1 && (
-      <div class="reveal flex w-fit gap-1 rounded-full bg-white p-1 shadow-[var(--shadow-card)]" role="tablist" data-series-tabs>
+      <div class="reveal flex w-fit gap-7 border-b border-border" role="tablist" data-series-tabs>
         {series.map((s, i) => (
           <button
             type="button"
@@ -53,7 +53,7 @@ const specLabels: Record<keyof SpecBlock, string> = {
             aria-selected={i === 0 ? 'true' : 'false'}
             data-series-tab={s.series}
             data-active={i === 0 ? '' : undefined}
-            class="rounded-full px-5 py-2 text-sm font-bold text-ink-muted transition-colors data-[active]:bg-primary-700 data-[active]:text-white"
+            class="-mb-px border-b-2 border-transparent px-1 py-3 text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-ink-muted transition-colors data-[active]:border-accent-600 data-[active]:text-ink"
           >
             {s.series}
           </button>

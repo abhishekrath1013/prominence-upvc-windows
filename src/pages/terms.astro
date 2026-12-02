@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/page/PageHero.astro';
 import { contact, brand } from '../data/brand';
 ---
 
 <BaseLayout title="Terms & Conditions" description="Prominance terms and conditions." noIndex>
-  <section class="py-16 sm:py-24">
+  <PageHero title={["Terms & Conditions"]} eyebrow="Legal" compact />
+  <section class="py-14 sm:py-20">
     <div class="container-prom max-w-2xl">
-      <h1 class="mb-6 text-3xl font-extrabold text-ink">Terms &amp; Conditions</h1>
       <p class="leading-relaxed text-ink-muted">
         This page is a placeholder. Replace it with {brand.legalName}'s actual terms of use, warranty terms and
         sales conditions before this site goes live.

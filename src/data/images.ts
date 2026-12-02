@@ -12,6 +12,11 @@ const stockImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
+const studioImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/studio/**/*.{jpg,jpeg,png}',
+  { eager: true }
+);
+
 function buildMap(modules: Record<string, { default: ImageMetadata }>, root: string) {
   const map: Record<string, ImageMetadata> = {};
   for (const [path, mod] of Object.entries(modules)) {
@@ -23,6 +28,7 @@ function buildMap(modules: Record<string, { default: ImageMetadata }>, root: str
 
 export const realImg = buildMap(realImages, '/src/assets/images/real/');
 export const stockImg = buildMap(stockImages, '/src/assets/images/stock/');
+export const studioImg = buildMap(studioImages, '/src/assets/images/studio/');
 
 /**
  * Resolve a content-collection image key to optimized ImageMetadata.
@@ -30,6 +36,11 @@ export const stockImg = buildMap(stockImages, '/src/assets/images/stock/');
  * for real assets, or "stock:hero-modern-home-dusk" for stock assets.
  */
 export function resolveImage(key: string): ImageMetadata {
+  if (key.startsWith('studio:')) {
+    const img = studioImg[key.slice('studio:'.length)];
+    if (!img) throw new Error(`Unknown studio image key: ${key}`);
+    return img;
+  }
   if (key.startsWith('stock:')) {
     const stockKey = key.slice('stock:'.length);
     const img = stockImg[stockKey];

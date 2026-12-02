@@ -67,6 +67,11 @@
   --color-surface-strong: var(--color-bone-deep);
   --color-border: #dfe6ec;
 
+  /* ---- Radii: cards are 16px like the home page's frame cards; nothing is a big soft blob ---- */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1rem;
+
   /* ---- Motion ---- */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-luxe: cubic-bezier(0.65, 0, 0.35, 1);
@@ -267,27 +272,19 @@ html.has-smoother body {
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.28em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--color-accent-700);
-  }
-  .eyebrow::before {
-    content: '';
-    width: 2.2rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.7;
+    color: var(--color-brand-green);
   }
   .link-arrow {
     display: inline-flex;
     align-items: center;
     gap: 0.7rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     padding-bottom: 0.4rem;
     border-bottom: 1px solid currentColor;
@@ -305,26 +302,104 @@ html.has-smoother body {
   }
 }
 
-/* Editorial typography across every page. Kept unlayered so it wins over utility
-   classes like `font-extrabold` that the older templates still carry. */
+/* One type system across every page, the home page's: Poppins for headlines (semibold navy, tight), Manrope for card titles
+   and text. Kept unlayered so it wins over utility classes like `font-extrabold` that older templates still carry. */
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 500;
   letter-spacing: -0.03em;
+  color: var(--color-brand-navy);
 }
 h1 {
-  font-size: clamp(2.7rem, 5.4vw, 5rem);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 h2 {
-  font-size: clamp(2rem, 3.6vw, 3.2rem);
-  line-height: 1.08;
-}
-h3:not(.font-sans) {
-  font-family: var(--font-display);
   font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  line-height: 1.1;
+}
+h3:not(.font-display) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-brand-navy);
+}
+/* headings that sit on a dark or photographic ground say so themselves */
+.on-dark h1,
+.on-dark h2,
+.on-dark h3 {
+  color: #fff;
+}
+
+/* ---- buttons: the home page's. Navy gradient primary, outlined secondary, white on dark ---- */
+.btn-prom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  padding: 0 2rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: filter 0.3s ease, transform 0.3s var(--ease-smooth), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.btn-prom--lg {
+  height: 3.6rem;
+  padding: 0 2.4rem;
+  font-size: 0.78rem;
+}
+.btn-prom--primary {
+  background: radial-gradient(ellipse 70% 140% at 42% 0%, #1d6a91 0%, #223c58 70%);
+  color: #fff;
+  box-shadow: 0 14px 30px -16px rgb(11 43 64 / 0.7);
+}
+.btn-prom--primary:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+.btn-prom--secondary {
+  background: var(--color-brand-blue);
+  color: #fff;
+}
+.btn-prom--secondary:hover {
+  background: #055c88;
+  transform: translateY(-2px);
+}
+.btn-prom--ghost {
+  border-color: rgb(11 43 64 / 0.4);
+  color: var(--color-brand-navy);
+}
+.btn-prom--ghost:hover {
+  border-color: var(--color-brand-blue);
+  background: var(--color-brand-blue);
+  color: #fff;
+}
+.btn-prom--white {
+  background: #fff;
+  color: var(--color-brand-navy);
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.55);
+}
+.btn-prom--white:hover {
+  background: #e9f1f6;
+  transform: translateY(-2px);
+}
+.btn-prom--outline-light {
+  border-color: rgb(255 255 255 / 0.55);
+  color: #fff;
+}
+.btn-prom--outline-light:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-brand-navy);
 }
 
 /* ======================================================================
