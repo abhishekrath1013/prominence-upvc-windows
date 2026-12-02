@@ -4,7 +4,7 @@
 // brand ambassador standing at the right. The top bar sits inside the hero.
 import { Image } from 'astro:assets';
 import wall from '../../assets/home/hero-wall.jpg';
-import srk from '../../assets/home/srk-ok.webp';
+import srk from '../../assets/home/srk-hero.webp';
 import SiteNav from '../layout/SiteNav.astro';
 import { hero } from '../../data/home';
 ---
@@ -68,7 +68,7 @@ import { hero } from '../../data/home';
 
     <div class="hh__scene">
       <Image src={wall} alt="A white uPVC casement window in a plaster wall, with a city view through the glass" class="hh__bg" data-hm="hero-bg" widths={[1600, 2200, 2927]} sizes="(max-width: 900px) 330vw, 225vw" loading="eager" fetchpriority="high" />
-      <Image src={srk} alt="Brand ambassador Shah Rukh Khan making an OK gesture" class="hh__srk" data-hm="hero-srk" widths={[640, 1024]} sizes="(max-width: 900px) 70vw, 46vw" loading="eager" />
+      <Image src={srk} alt="Brand ambassador Shah Rukh Khan making an OK gesture" class="hh__srk" data-hm="hero-srk" widths={[640, 1006]} sizes="(max-width: 900px) 62vw, 38vw" loading="eager" />
     </div>
   </div>
 </section>
@@ -227,9 +227,9 @@ import { hero } from '../../data/home';
   .hh__srk {
     position: absolute;
     z-index: 1;
-    left: calc(50% + 191 * var(--u) + var(--shift) + 0.5 * var(--ex));
-    bottom: calc(-179 * var(--u));
-    width: calc(648 * var(--u));
+    left: calc(50% + 232 * var(--u) + var(--shift) + 0.5 * var(--ex));
+    bottom: calc(-204 * var(--u));
+    width: calc(540 * var(--u));
     height: auto;
     max-width: none;
     filter: drop-shadow(0 24px 30px rgb(13 31 45 / 0.22));
@@ -325,9 +325,9 @@ import { hero } from '../../data/home';
     }
     .hh__srk {
       z-index: 2;
-      left: calc(50% - 70 * var(--v));
-      bottom: calc(-110 * var(--v));
-      width: calc(560 * var(--v));
+      left: calc(50% - 39 * var(--v));
+      bottom: calc(-230 * var(--v));
+      width: calc(520 * var(--v));
     }
     .hh__proof {
       order: 3;

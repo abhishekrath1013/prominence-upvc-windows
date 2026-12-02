@@ -64,6 +64,18 @@ import { contact } from "../../data/brand";
     background: linear-gradient(180deg, #5c5e6d 0%, #5c5e6d 34%, #2f2f37 64%, #1e1e20 88%, #191919 100%);
     clip-path: inset(-300px 0 0 0); /* the character is cut at the bottom edge, so the footer starts right under his legs */
   }
+  /* a hairline closes the section; the ambassador's legs run into it and are cut by it */
+  .cta::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgb(255 255 255 / 0.3);
+    z-index: 4;
+    pointer-events: none;
+  }
   .cta__stage {
     position: relative;
     width: 1326px;
