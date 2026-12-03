@@ -1,5 +1,5 @@
 ---
-// Product page hero: the shared page hero with the product's photograph hung on the wall.
+// Product page hero: the shared page hero with the product's photograph filling the banner.
 import type { ImageMetadata } from 'astro';
 import PageHero from '../page/PageHero.astro';
 
@@ -23,7 +23,6 @@ const { categoryLabel, title, shortName, whatIsIt, heroImage, idealFor } = Astro
     { label: 'Get a Quote', href: '/quote/' },
     { label: 'View Specifications', href: '#specs', variant: 'ghost' },
   ]}
-  photo={heroImage}
-  photoAlt={title}
+  bg={heroImage}
   facts={idealFor}
 />

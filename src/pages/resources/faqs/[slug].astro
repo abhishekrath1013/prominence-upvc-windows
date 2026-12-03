@@ -1,41 +1,12 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Button from '../../../components/ui/Button.astro';
+import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
   const faqs = await getCollection('faqs');
-  return faqs.map((f) => ({
-    params: { slug: f.id.replace(/\.md$/, '') },
-    props: { entry: f },
-  }));
+  return faqs.map((f) => ({ params: { slug: f.id.replace(/\.md$/, '') } }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-
-const categoryMeta: Record<string, string> = {
-  general: 'General',
-  performance: 'Performance & Safety',
-  maintenance: 'Maintenance & Care',
-  buying: 'Buying & Cost',
-  technical: 'Technical',
-};
+// Each answer opens in place on the FAQ page, so a link to the old page goes straight to that answer.
+const { slug } = Astro.params;
+return Astro.redirect(`/resources/faqs/#${slug}`, 301);
 ---
-
-<BaseLayout title={entry.data.question} description={entry.data.question}>
-  <section class="bg-[linear-gradient(180deg,#e8e8e5,#f2f2f0_30%,#fff_30%)] pb-16 pt-[calc(76px+3rem)] sm:pb-24">
-    <div class="container-prom max-w-2xl">
-      <a href="/resources/faqs/" class="link-arrow mb-6 inline-flex">All FAQs</a>
-      <span class="eyebrow">{categoryMeta[entry.data.category]}</span>
-      <h1 class="mb-8 mt-3" style="font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1">{entry.data.question}</h1>
-      <div class="prose max-w-none text-lg leading-relaxed text-ink-muted [&_a]:font-semibold [&_a]:text-primary-700">
-        <Content />
-      </div>
-      <div class="mt-12 flex flex-wrap gap-3 border-t border-border pt-8">
-        <Button href="/quote/" variant="primary" size="lg">Get a Quote</Button>
-        <Button href="/resources/faqs/" variant="ghost" size="lg">Browse more FAQs</Button>
-      </div>
-    </div>
-  </section>
-</BaseLayout>

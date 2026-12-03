@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/page/PageHero.astro';
-import pointBoth from '../assets/srk/point-both.webp';
+import pointBoth from '../assets/srk/point-both-hips.webp';
+import bgPhoto from '../assets/images/stock/open-living-dining-windows.jpg';
 import ComparisonTable from '../components/compare/ComparisonTable.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
 
@@ -25,6 +26,7 @@ const doors = doorOrder.map((s) => allProducts.find((p) => p.data.category === '
       { label: 'Request your quote', href: '/quote/' },
       { label: 'Explore windows', href: '/windows/', variant: 'ghost' },
     ]}
+    bg={bgPhoto}
     srk={pointBoth}
     srkAlt="Brand ambassador Shah Rukh Khan pointing out the two product families"
   />

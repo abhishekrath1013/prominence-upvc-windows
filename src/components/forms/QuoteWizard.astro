@@ -1,82 +1,299 @@
 ---
-const propertyTypes = ['Apartment', 'Villa', 'Independent House', 'Commercial'];
-const lookingFor = ['Windows', 'Doors', 'Both'];
+const stroke = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+const lookingFor = [
+  { label: 'Windows', icon: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>' },
+  { label: 'Doors', icon: '<rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M14.5 12.5v.01"/><path d="M6 21.5h12"/>' },
+  { label: 'Both', icon: '<rect x="3" y="5" width="9" height="12" rx="1"/><path d="M7.5 5v12M3 11h9"/><rect x="14" y="3" width="7" height="18" rx="1"/>' },
+];
+const propertyTypes = [
+  { label: 'Apartment', icon: '<path d="M5 21V4l8-1.5V21M13 8l6 1.5V21M3 21h18"/><path d="M8 8h2M8 12h2M8 16h2M16 13h1M16 17h1"/>' },
+  { label: 'Villa', icon: '<path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-5h4v5M9 11h6"/>' },
+  { label: 'Independent House', icon: '<path d="M3 11.5 12 4l9 7.5M5.5 10v11h13V10"/><path d="M10 21v-6h4v6"/>' },
+  { label: 'Commercial', icon: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/>' },
+];
 ---
 
 {/* Front-end only: wire the submit handler below to a real backend or form service before launch. */}
-<div class="rounded-xl border border-border bg-white p-6 shadow-[var(--shadow-card)] sm:p-10" data-quote-wizard>
-  <div class="mb-8 flex items-center gap-2" data-quote-progress>
-    {[1, 2, 3, 4, 5].map((n) => (
-      <span class="h-1.5 flex-1 rounded-full bg-border" data-progress-step={n}></span>
-    ))}
+<div class="qw" data-quote-wizard>
+  <div class="qw__head">
+    <p class="qw__step" data-step-label>Step 1 of 5</p>
+    <div class="qw__bar" data-quote-progress>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <span class="qw__seg" data-progress-step={n}></span>
+      ))}
+    </div>
   </div>
 
   <form data-quote-form novalidate>
-    <fieldset data-quote-step="1" class="flex flex-col gap-5">
-      <legend class="text-xl font-extrabold text-ink">What are you looking for?</legend>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {lookingFor.map((opt) => (
-          <button type="button" class="rounded-xl border-2 border-border bg-white px-5 py-4 text-center text-[15px] font-semibold text-ink transition-colors data-[selected]:border-primary-700 data-[selected]:bg-primary-50" data-quote-option="lookingFor" data-value={opt}>
-            {opt}
+    <fieldset data-quote-step="1" class="qw__step-body">
+      <legend class="qw__q">What are you looking for?</legend>
+      <div class="qw__opts qw__opts--3">
+        {lookingFor.map((o) => (
+          <button type="button" class="qw__opt" data-quote-option="lookingFor" data-value={o.label}>
+            <svg viewBox="0 0 24 24" width="30" height="30" set:html={o.icon} {...{ fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }} aria-hidden="true" />
+            <span>{o.label}</span>
           </button>
         ))}
       </div>
     </fieldset>
 
-    <fieldset data-quote-step="2" class="hidden flex-col gap-5">
-      <legend class="text-xl font-extrabold text-ink">What type of property?</legend>
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {propertyTypes.map((opt) => (
-          <button type="button" class="rounded-xl border-2 border-border bg-white px-4 py-4 text-center text-sm font-semibold text-ink transition-colors data-[selected]:border-primary-700 data-[selected]:bg-primary-50" data-quote-option="propertyType" data-value={opt}>
-            {opt}
+    <fieldset data-quote-step="2" class="qw__step-body" hidden>
+      <legend class="qw__q">What type of property?</legend>
+      <div class="qw__opts qw__opts--4">
+        {propertyTypes.map((o) => (
+          <button type="button" class="qw__opt" data-quote-option="propertyType" data-value={o.label}>
+            <svg viewBox="0 0 24 24" width="30" height="30" set:html={o.icon} {...{ fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }} aria-hidden="true" />
+            <span>{o.label}</span>
           </button>
         ))}
       </div>
-      <div class="flex gap-3">
-        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
+      <div class="qw__nav">
+        <button type="button" class="qw__back" data-quote-back>Back</button>
       </div>
     </fieldset>
 
-    <fieldset data-quote-step="3" class="hidden flex-col gap-5">
-      <legend class="text-xl font-extrabold text-ink">Where are you located?</legend>
-      <input type="text" name="city" placeholder="City" required class="rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500" data-quote-input />
-      <div class="flex gap-3">
-        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
-        <button type="button" class="btn-prom btn-prom--primary" data-quote-next>Next</button>
+    <fieldset data-quote-step="3" class="qw__step-body" hidden>
+      <legend class="qw__q">Where are you located?</legend>
+      <label class="qw__field"><span>City</span><input type="text" name="city" placeholder="e.g. Coimbatore" required data-quote-input /></label>
+      <div class="qw__nav">
+        <button type="button" class="qw__back" data-quote-back>Back</button>
+        <button type="button" class="btn-prom btn-prom--primary" data-quote-next>Continue</button>
       </div>
     </fieldset>
 
-    <fieldset data-quote-step="4" class="hidden flex-col gap-5">
-      <legend class="text-xl font-extrabold text-ink">What do you need?</legend>
-      <textarea name="requirement" rows="3" placeholder="e.g. 6 windows and 1 balcony door for a 3BHK apartment" class="resize-none rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500"></textarea>
-      <div class="flex gap-3">
-        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
-        <button type="button" class="btn-prom btn-prom--primary" data-quote-next>Next</button>
+    <fieldset data-quote-step="4" class="qw__step-body" hidden>
+      <legend class="qw__q">What do you need?</legend>
+      <label class="qw__field"><span>Tell us in a line or two</span><textarea name="requirement" rows="3" placeholder="e.g. 6 windows and 1 balcony door for a 3BHK apartment"></textarea></label>
+      <div class="qw__nav">
+        <button type="button" class="qw__back" data-quote-back>Back</button>
+        <button type="button" class="btn-prom btn-prom--primary" data-quote-next>Continue</button>
       </div>
     </fieldset>
 
-    <fieldset data-quote-step="5" class="hidden flex-col gap-5">
-      <legend class="text-xl font-extrabold text-ink">Your contact details</legend>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <input type="text" name="name" placeholder="Full name" required class="rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500" />
-        <input type="tel" name="phone" placeholder="Phone number" required class="rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500" />
+    <fieldset data-quote-step="5" class="qw__step-body" hidden>
+      <legend class="qw__q">Your contact details</legend>
+      <div class="qw__row">
+        <label class="qw__field"><span>Full name</span><input type="text" name="name" placeholder="Your name" autocomplete="name" required /></label>
+        <label class="qw__field"><span>Phone number</span><input type="tel" name="phone" placeholder="+91" autocomplete="tel" required /></label>
       </div>
-      <input type="email" name="email" placeholder="Email" required class="rounded-xl border border-border px-4 py-3.5 text-[15px] outline-none focus:border-primary-500" />
-      <div class="flex gap-3">
-        <button type="button" class="link-arrow link-arrow--back" data-quote-back>Back</button>
-        <button type="submit" class="btn-prom btn-prom--primary btn-prom--lg">Get My Quote</button>
+      <label class="qw__field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
+      <div class="qw__nav">
+        <button type="button" class="qw__back" data-quote-back>Back</button>
+        <button type="submit" class="btn-prom btn-prom--primary btn-prom--lg">Get my quote</button>
       </div>
+      <p class="qw__fine">By submitting, you agree to be contacted about your enquiry.</p>
     </fieldset>
   </form>
 
-  <div class="hidden flex-col items-center gap-3 py-8 text-center" data-quote-success>
-    <span class="flex h-14 w-14 items-center justify-center rounded-full bg-accent-100 text-accent-700">
-      <svg class="h-7 w-7" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>
-    <h3 class="text-xl font-extrabold text-ink">That's it — you're done.</h3>
-    <p class="max-w-sm text-ink-muted">A Prominance team member will call you shortly to confirm details and share pricing.</p>
+  <div class="qw__done" data-quote-success hidden>
+    <span class="qw__tick"><svg viewBox="0 0 16 16" width="28" height="28" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>That’s it. You’re done.</h3>
+    <p>A Prominance team member will call you shortly to confirm details and share pricing.</p>
   </div>
 </div>
+
+<style is:global>
+  .qw {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 14px;
+    background: #fff;
+    color: #0b2b40;
+    box-shadow: 0 2px 2px rgb(0 0 0 / 0.1), 0 50px 90px -30px rgb(0 0 0 / 0.65);
+  }
+  .qw__head {
+    margin-bottom: 1.75rem;
+  }
+  .qw__step {
+    margin: 0 0 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-brand-green);
+  }
+  .qw__bar {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .qw__seg {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: #e4e9ee;
+    transition: background 0.3s;
+  }
+  .qw__seg.bg-primary-700 {
+    background: linear-gradient(90deg, var(--color-brand-blue), var(--color-brand-green));
+  }
+  .qw__step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .qw__step-body[hidden] {
+    display: none;
+  }
+  .qw .qw__q {
+    padding: 0;
+    margin-bottom: 0.1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    letter-spacing: -0.025em;
+    color: #0b2b40;
+  }
+  .qw__opts {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .qw__opts--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .qw__opts--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qw__opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 7.5rem;
+    padding: 1rem;
+    border: 1.5px solid #dbe2e8;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    color: #0b2b40;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .qw__opt svg {
+    color: var(--color-brand-blue);
+  }
+  .qw__opt:hover {
+    border-color: var(--color-brand-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 24px -16px rgb(7 110 161 / 0.5);
+  }
+  .qw__opt[data-selected] {
+    border-color: var(--color-brand-blue);
+    background: #eef6fb;
+  }
+  .qw__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+  }
+  .qw__field > span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgb(11 43 64 / 0.7);
+  }
+  .qw__field input,
+  .qw__field textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border: 1.5px solid #dbe2e8;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-size: 1rem;
+    color: #0b2b40;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .qw__field textarea {
+    resize: none;
+  }
+  .qw__field input:focus,
+  .qw__field textarea:focus {
+    border-color: var(--color-brand-blue);
+    box-shadow: 0 0 0 4px rgb(7 110 161 / 0.12);
+  }
+  .qw__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .qw__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+  .qw__back {
+    padding: 0 0 0.3rem;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgb(11 43 64 / 0.65);
+    cursor: pointer;
+  }
+  .qw__back:hover {
+    color: #0b2b40;
+  }
+  .qw__fine {
+    margin: 0;
+    font-size: 0.78rem;
+    color: rgb(11 43 64 / 0.55);
+  }
+  .qw__done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+  .qw__done[hidden] {
+    display: none;
+  }
+  .qw__done h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+  }
+  .qw__done p {
+    margin: 0;
+    max-width: 22rem;
+    color: rgb(11 43 64 / 0.7);
+  }
+  .qw__tick {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--color-brand-blue), var(--color-brand-green));
+    color: #fff;
+  }
+  @media (max-width: 520px) {
+    .qw__opts--3 {
+      grid-template-columns: 1fr;
+    }
+    .qw__opt {
+      flex-direction: row;
+      justify-content: flex-start;
+      min-height: 0;
+    }
+    .qw__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 
 <script>
   function setupQuoteWizard() {
@@ -101,10 +318,11 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
       currentStep = n;
       form!.querySelectorAll<HTMLElement>('[data-quote-step]').forEach((step) => {
         const isTarget = Number(step.dataset.quoteStep) === n;
-        step.classList.toggle('hidden', !isTarget);
-        step.classList.toggle('flex', isTarget);
+        step.hidden = !isTarget;
       });
       updateProgress();
+      const label = root!.querySelector<HTMLElement>('[data-step-label]');
+      if (label) label.textContent = `Step ${n} of ${progressSteps.length}`;
     }
 
     // Single-select option buttons (steps 1 & 2) auto-advance
@@ -139,9 +357,8 @@ const lookingFor = ['Windows', 'Doors', 'Both'];
         form.reportValidity();
         return;
       }
-      form.classList.add('hidden');
-      success.classList.remove('hidden');
-      success.classList.add('flex');
+      form.hidden = true;
+      success.hidden = false;
     });
 
     goToStep(1);

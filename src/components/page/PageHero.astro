@@ -1,7 +1,7 @@
 ---
-// The hero of every inner page, built from the home page's: a plaster wall in soft light, the headline in navy with the last
-// line in brand blue, one sentence, the same buttons, and on the right either the brand ambassador standing on the page or a
-// photograph hung on the wall in a white frame (the home page hangs its window the same way).
+// The hero of every inner page: a dark, cinematic banner. A full-bleed photograph under a deep-navy wash, a large white headline
+// whose last line carries the brand gradient, one sentence, the home page's buttons and, on the right, the brand ambassador
+// standing on the bottom edge (zoomed to the hips so his gesture reads) or a photograph hung in a white frame.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Button from '../ui/Button.astro';
@@ -11,34 +11,66 @@ interface Cta {
   href: string;
   variant?: 'primary' | 'ghost' | 'secondary';
 }
+interface Stat {
+  value: string;
+  label: string;
+}
 interface Props {
   eyebrow?: string;
-  /** the headline, one string per line; the last line is set in brand blue */
+  /** the headline, one string per line; the last line takes the brand gradient */
   title: string[];
   /** plain-text headline for assistive tech and search when `title` is split for design */
   titleLabel?: string;
   sub?: string;
   ctas?: Cta[];
-  /** the ambassador, a transparent cut-out that stands on the bottom edge of the hero */
+  /** full-bleed background photograph */
+  bg?: ImageMetadata;
+  /** where the photograph is anchored, as a CSS object-position */
+  bgPos?: string;
+  /** the ambassador, a transparent cut-out cropped at the hips that stands on the bottom edge */
   srk?: ImageMetadata;
   srkAlt?: string;
-  /** or a photograph, hung in a white frame */
+  /** or a photograph hung in a white frame on the right */
   photo?: ImageMetadata;
   photoAlt?: string;
-  /** 'portrait' hangs a tall frame, 'landscape' a wide one */
   frame?: 'portrait' | 'landscape';
-  /** small facts shown under the buttons */
+  /** small facts shown as chips under the buttons */
   facts?: string[];
-  /** a hero without a picture: text only, shorter */
+  /** big numbers shown as glass cards along the bottom of the banner */
+  stats?: Stat[];
+  /** a shorter banner, for pages without a hero picture on the right */
   compact?: boolean;
 }
 
-const { eyebrow, title, titleLabel, sub, ctas = [], srk, srkAlt = '', photo, photoAlt = '', frame = 'landscape', facts = [], compact = false } = Astro.props;
+const {
+  eyebrow,
+  title,
+  titleLabel,
+  sub,
+  ctas = [],
+  bg,
+  bgPos = '50% 50%',
+  srk,
+  srkAlt = '',
+  photo,
+  photoAlt = '',
+  frame = 'landscape',
+  facts = [],
+  stats = [],
+  compact = false,
+} = Astro.props;
 const hasMedia = !!(srk || photo) && !compact;
+const hasStats = stats.length > 0;
 ---
 
-<section class={`ph${compact ? ' ph--compact' : ''}${hasMedia ? ' ph--media' : ''}`} aria-labelledby="ph-title">
-  <div class="ph__light" aria-hidden="true"></div>
+<section class={`ph${compact ? ' ph--compact' : ''}${hasMedia ? ' ph--media' : ''}${bg ? ' ph--bg' : ''}${hasStats ? ' ph--stats' : ''}`} aria-labelledby="ph-title">
+  <div class="ph__backdrop" aria-hidden="true">
+    {bg && <Image src={bg} alt="" class="ph__bg" widths={[1280, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${bgPos}`} />}
+    <div class="ph__wash"></div>
+    <div class="ph__lines"></div>
+    <div class="ph__glow"></div>
+  </div>
+
   <div class="ph__grid">
     <div class="ph__copy">
       {eyebrow && <p class="ph__eyebrow">{eyebrow}</p>}
@@ -50,7 +82,7 @@ const hasMedia = !!(srk || photo) && !compact;
         ctas.length > 0 && (
           <div class="ph__cta">
             {ctas.map((c, i) => (
-              <Button href={c.href} variant={c.variant ?? (i === 0 ? 'primary' : 'ghost')} size="lg">
+              <Button href={c.href} variant={i === 0 && c.variant !== 'ghost' ? 'white' : 'outline-light'} size="lg">
                 {c.label}
               </Button>
             ))}
@@ -77,13 +109,26 @@ const hasMedia = !!(srk || photo) && !compact;
       hasMedia && photo && (
         <div class={`ph__media ph__media--photo ph__media--${frame}`}>
           <figure class="ph__frame">
-            <Image src={photo} alt={photoAlt} widths={[800, 1200, 1800]} sizes="(max-width: 900px) 92vw, 52vw" loading="eager" fetchpriority="high" />
+            <Image src={photo} alt={photoAlt} widths={[800, 1200, 1800]} sizes="(max-width: 900px) 92vw, 46vw" loading="eager" fetchpriority="high" />
           </figure>
         </div>
       )
     }
   </div>
-  <div class="ph__floor" aria-hidden="true"></div>
+
+  {
+    hasStats && (
+      <ul class="ph__stats" aria-label="Prominance in numbers">
+        {stats.map((s) => (
+          <li>
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <div class="ph__edge" aria-hidden="true"></div>
 </section>
 
 <style is:global>
@@ -91,30 +136,66 @@ const hasMedia = !!(srk || photo) && !compact;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: calc(76px + clamp(2rem, 6svh, 4.5rem)) clamp(1.25rem, 5vw, 5rem) 0;
-    background: linear-gradient(180deg, #d9d9d5 0%, #e8e8e5 46%, #f2f2f0 100%);
-    color: var(--color-brand-navy);
+    padding: calc(76px + clamp(2.5rem, 7svh, 5rem)) clamp(1.25rem, 5vw, 5rem) 0;
+    background: #08202f;
+    color: #fff;
   }
-  /* a pool of window light falling across the wall, as in the home page's photograph */
-  .ph__light {
+
+  /* ---- the backdrop: photograph, navy wash, hairline grid, a pool of light ---- */
+  .ph__backdrop {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      radial-gradient(ellipse 55% 70% at 78% 8%, rgb(255 255 255 / 0.7), transparent 70%),
-      radial-gradient(ellipse 40% 50% at 8% 100%, rgb(7 110 161 / 0.07), transparent 70%);
   }
-  .ph__floor {
+  .ph__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 70% 50%;
+    animation: ph-drift 14s ease-out both;
+  }
+  @keyframes ph-drift {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  .ph__wash {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(100deg, rgb(6 24 37 / 0.96) 0%, rgb(7 30 46 / 0.86) 38%, rgb(7 30 46 / 0.42) 72%, rgb(7 30 46 / 0.55) 100%),
+      linear-gradient(0deg, rgb(6 24 37 / 0.7) 0%, transparent 38%);
+  }
+  .ph:not(.ph--bg) .ph__wash {
+    background:
+      radial-gradient(ellipse 60% 90% at 82% 30%, #12506f 0%, transparent 70%),
+      linear-gradient(120deg, #06202f 0%, #0b2f46 55%, #0a3a57 100%);
+  }
+  .ph__lines {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 8.333%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    pointer-events: none;
+  }
+  .ph__glow {
+    position: absolute;
+    right: -8%;
+    top: -20%;
+    width: 60%;
+    height: 120%;
+    background: radial-gradient(closest-side, rgb(28 150 210 / 0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .ph__edge {
     position: absolute;
     inset: auto 0 0 0;
-    z-index: -1;
-    height: clamp(2.5rem, 6svh, 4.5rem);
-    background: linear-gradient(180deg, rgb(232 222 205 / 0) 0%, #e5d9c6 38%, #efe5d4 100%);
-    border-top: 1px solid rgb(11 43 64 / 0.06);
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-brand-green), var(--color-brand-blue) 55%, transparent);
   }
-  .ph--compact .ph__floor {
-    display: none;
-  }
+
+  /* ---- copy ---- */
   .ph__grid {
     position: relative;
     max-width: 1320px;
@@ -124,59 +205,76 @@ const hasMedia = !!(srk || photo) && !compact;
     align-items: end;
   }
   .ph--media .ph__grid {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-    min-height: clamp(30rem, 66svh, 40rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: clamp(30rem, 68svh, 41rem);
   }
   .ph__copy {
     align-self: center;
-    padding-bottom: clamp(3rem, 9svh, 6rem);
-    max-width: 40rem;
+    padding-bottom: clamp(3.5rem, 9svh, 6rem);
+    max-width: 42rem;
   }
   .ph--compact .ph__copy {
-    padding-bottom: clamp(2.5rem, 6svh, 4rem);
+    padding-bottom: clamp(3rem, 7svh, 4.5rem);
     max-width: 52rem;
   }
+  .ph--stats .ph__copy {
+    padding-bottom: clamp(2rem, 5svh, 3rem);
+  }
   .ph__eyebrow {
-    margin: 0 0 1.1rem;
+    margin: 0 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--color-brand-green);
+    color: #8fe39a;
+  }
+  .ph__eyebrow::before {
+    content: '';
+    width: 2.6rem;
+    height: 1px;
+    background: currentColor;
   }
   .ph h1.ph__title {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+    font-size: clamp(2.5rem, 4.8vw, 4.6rem);
     line-height: 1.02;
     letter-spacing: -0.035em;
-    color: var(--color-brand-navy);
+    color: #fff;
   }
   .ph--compact h1.ph__title {
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-size: clamp(2.3rem, 4.2vw, 3.8rem);
   }
   .ph__line {
     display: block;
   }
   .ph__line:last-child:not(:first-child) {
-    color: var(--color-brand-blue);
+    background: linear-gradient(95deg, #7cd2ff 0%, #8fe39a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    padding-bottom: 0.08em;
   }
   .ph__sub {
     margin: 1.5rem 0 0;
-    max-width: 34rem;
-    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    max-width: 35rem;
+    font-size: clamp(1rem, 1.15vw, 1.12rem);
     line-height: 1.7;
-    color: rgb(11 43 64 / 0.78);
+    color: rgb(255 255 255 / 0.82);
   }
   .ph__cta {
-    margin-top: 2rem;
+    margin-top: 2.1rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
   }
   .ph__facts {
-    margin: 2.4rem 0 0;
+    margin: 2.2rem 0 0;
     padding: 0;
     list-style: none;
     display: flex;
@@ -185,15 +283,52 @@ const hasMedia = !!(srk || photo) && !compact;
   }
   .ph__facts li {
     padding: 0.45rem 0.95rem;
-    border: 1px solid rgb(11 43 64 / 0.2);
+    border: 1px solid rgb(255 255 255 / 0.26);
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(8px);
     font-size: 0.8rem;
     font-weight: 600;
-    color: rgb(11 43 64 / 0.78);
+    color: rgb(255 255 255 / 0.9);
   }
 
-  /* ---- the ambassador, standing on the bottom edge ---- */
+  /* ---- glass stat cards along the bottom ---- */
+  .ph__stats {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 0 clamp(2rem, 5svh, 3rem);
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .ph__stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-top-color: rgb(255 255 255 / 0.45);
+    border-radius: 10px;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .ph__stats strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .ph__stats span {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  /* ---- the ambassador, standing on the bottom edge, cut at the hips ---- */
   .ph__media {
     position: relative;
     align-self: end;
@@ -204,28 +339,38 @@ const hasMedia = !!(srk || photo) && !compact;
     display: flex;
     justify-content: center;
   }
+  .ph__media--srk::before {
+    content: '';
+    position: absolute;
+    inset: 8% 4% 0;
+    border-radius: 50% 50% 0 0;
+    background: radial-gradient(closest-side, rgb(120 200 255 / 0.28), transparent 75%);
+    filter: blur(10px);
+  }
   .ph__srk {
+    position: relative;
     display: block;
     width: auto;
     max-width: 100%;
-    height: clamp(26rem, 62svh, 38rem);
+    height: clamp(26rem, 64svh, 38rem);
     object-fit: contain;
     object-position: bottom;
-    filter: drop-shadow(0 24px 30px rgb(13 31 45 / 0.24));
+    filter: drop-shadow(0 18px 34px rgb(0 0 0 / 0.4));
   }
 
-  /* ---- a photograph hung on the wall ---- */
+  /* ---- a photograph hung in a white frame ---- */
   .ph__media--photo {
     align-self: center;
     width: 100%;
-    padding-bottom: clamp(3rem, 9svh, 6rem);
+    padding-bottom: clamp(3.5rem, 9svh, 6rem);
   }
   .ph__frame {
     margin: 0 auto;
     padding: clamp(0.4rem, 0.7vw, 0.65rem);
     background: #fff;
-    box-shadow: 0 2px 2px rgb(13 31 45 / 0.06), 0 40px 70px -34px rgb(13 31 45 / 0.5);
+    box-shadow: 0 2px 2px rgb(0 0 0 / 0.1), 0 44px 80px -30px rgb(0 0 0 / 0.75);
     border-radius: 3px;
+    rotate: 1.2deg;
   }
   .ph__frame img {
     display: block;
@@ -234,17 +379,17 @@ const hasMedia = !!(srk || photo) && !compact;
     object-fit: cover;
   }
   .ph__media--landscape .ph__frame {
-    max-width: 44rem;
+    max-width: 42rem;
     aspect-ratio: 4 / 3;
   }
   .ph__media--portrait .ph__frame {
-    max-width: 24rem;
+    max-width: 23rem;
     aspect-ratio: 4 / 5;
   }
 
   @media (max-width: 900px) {
     .ph {
-      padding-top: calc(72px + 1.75rem);
+      padding-top: calc(72px + 2rem);
     }
     .ph--media .ph__grid {
       grid-template-columns: 1fr;
@@ -253,17 +398,29 @@ const hasMedia = !!(srk || photo) && !compact;
     .ph__copy {
       padding-bottom: 0;
     }
+    .ph--compact .ph__copy {
+      padding-bottom: 2.5rem;
+    }
     .ph__media--srk {
       margin-top: 0.5rem;
     }
     .ph__srk {
-      height: clamp(20rem, 62vw, 28rem);
+      height: clamp(18rem, 62vw, 26rem);
     }
     .ph__media--photo {
-      padding-bottom: 3rem;
+      padding-bottom: 2.5rem;
     }
-    .ph__floor {
-      height: 2rem;
+    .ph__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ph__wash {
+      background:
+        linear-gradient(180deg, rgb(6 24 37 / 0.9) 0%, rgb(7 30 46 / 0.78) 100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ph__bg {
+      animation: none;
     }
   }
 </style>

@@ -5,7 +5,8 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
-import present from '../../assets/srk/present.webp';
+import present from '../../assets/srk/present-hips.webp';
+import bgPhoto from '../../assets/images/stock/hero-modern-home-dusk.jpg';
 import archedWindows from '../../assets/images/studio/step-arched-windows.jpg';
 import livingSliding from '../../assets/images/studio/slide-living-sliding.jpg';
 import bedroomWindow from '../../assets/images/studio/tilt-bedroom-window.jpg';
@@ -106,6 +107,7 @@ const groups = ['Windows', 'Doors'];
       { label: 'Request your quote', href: '/quote/' },
       { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
     ]}
+    bg={bgPhoto}
     srk={present}
     srkAlt="Brand ambassador Shah Rukh Khan presenting the Prominance range"
   />
@@ -116,7 +118,6 @@ const groups = ['Windows', 'Doors'];
       <section class="pr-group" aria-labelledby={`pr-${g}`}>
         <div class="pr-wrap">
           <h2 id={`pr-${g}`} class="pr-h2">
-            <span>{g === 'Windows' ? '01' : '02'}</span>
             {g === 'Windows' ? 'uPVC windows' : 'Door systems'}
           </h2>
           <div class="pr-grid">
@@ -146,7 +147,7 @@ const groups = ['Windows', 'Doors'];
 
   <section class="pr-group pr-group--tint" aria-labelledby="pr-guide">
     <div class="pr-wrap">
-      <h2 id="pr-guide" class="pr-h2"><span>03</span>Find it by how you live</h2>
+      <h2 id="pr-guide" class="pr-h2">Find it by how you live</h2>
       <div class="pr-table" role="table" aria-label="Where it will go and the suggested system">
         <div class="pr-row pr-row--head" role="row">
           <span role="columnheader">Where it will go</span><span role="columnheader">Suggested pick</span><span role="columnheader">Why</span>

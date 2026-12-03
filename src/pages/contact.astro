@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/page/PageHero.astro';
-import portrait from '../assets/srk/portrait.webp';
+import portrait from '../assets/srk/portrait-hips.webp';
+import bgPhoto from '../assets/images/stock/living-room-cozy-window.jpg';
 import ContactForm from '../components/forms/ContactForm.astro';
 import { contact, sampleCities } from '../data/brand';
 ---
@@ -18,6 +19,7 @@ import { contact, sampleCities } from '../data/brand';
       { label: 'Call ' + contact.tollFree, href: contact.tollFreeHref },
       { label: 'Request your quote', href: '/quote/', variant: 'ghost' },
     ]}
+    bg={bgPhoto}
     srk={portrait}
     srkAlt="Brand ambassador Shah Rukh Khan"
   />

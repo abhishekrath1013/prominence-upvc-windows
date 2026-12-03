@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import factory from '../../assets/home/factory.webp';
-import aerial from '../../assets/home/factory/aerial.jpg';
 import hall from '../../assets/home/factory/hall.jpg';
 import mixing from '../../assets/home/factory/mixing.jpg';
 import tooling from '../../assets/home/factory/tooling.jpg';
@@ -39,7 +38,7 @@ const steps = [
   },
   {
     title: 'R&D',
-    img: aerial,
+    img: factory,
     copy: 'An in-house R&D team works with design software, 3D printers and prototype testing facilities to develop and refine profile systems for Indian climatic conditions.',
   },
 ];
@@ -58,9 +57,13 @@ const steps = [
       { label: 'View full test results', href: '/why-prominance/quality-standards/' },
       { label: 'Request your quote', href: '/quote/', variant: 'ghost' },
     ]}
-    photo={factory}
-    photoAlt="Aerial view of the Prominance manufacturing facility"
-    frame="landscape"
+    bg={factory}
+    stats={[
+      { value: '22,000 MT', label: 'Annual production capacity' },
+      { value: 'PLC + SCADA', label: 'Controlled weighing and mixing' },
+      { value: 'DIN 1.2316', label: 'Tool steel, warranted for 2 million metres' },
+      { value: 'EN 12608', label: 'Every batch tested before fabrication' },
+    ]}
   />
 
   <section class="py-16 sm:py-20">
@@ -71,7 +74,7 @@ const steps = [
             <Image src={s.img} alt={s.title} class="aspect-[4/3] w-full object-cover" widths={[700, 1000, 1200]} sizes="(min-width: 1024px) 45vw, 90vw" />
           </div>
           <div class="flex flex-col gap-3">
-            <span class="eyebrow">Step {i + 1}</span>
+            <span class="eyebrow">The process</span>
             <h2>{s.title}</h2>
             <p class="leading-relaxed text-ink-muted">{s.copy}</p>
           </div>

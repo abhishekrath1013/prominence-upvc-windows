@@ -18,9 +18,13 @@ import { certifications, testResults, standards, constructionFacts } from '../..
       { label: 'Request your quote', href: '/quote/' },
       { label: 'See the factory', href: '/why-prominance/infrastructure/', variant: 'ghost' },
     ]}
-    photo={measuring}
-    photoAlt="A technician measuring a uPVC profile in the Prominance quality lab"
-    frame="landscape"
+    bg={measuring}
+    stats={[
+      { value: '3070 N/mm²', label: 'Flexural modulus, against 2200 required' },
+      { value: '934 KJ/m²', label: 'Tensile impact strength' },
+      { value: '25,000+ hrs', label: 'Accelerated weathering' },
+      { value: 'UL-94 V0', label: 'Flammability rating' },
+    ]}
   />
 
   <section class="py-16 sm:py-20">

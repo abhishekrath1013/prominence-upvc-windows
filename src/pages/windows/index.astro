@@ -8,6 +8,7 @@ import ComparisonTeaser from '../../components/home/ComparisonTeaser.astro';
 import ColourTeaser from '../../components/home/ColourTeaser.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import windowFrame from '../../assets/srk/window-frame.jpg';
+import bgPhoto from '../../assets/images/studio/tilt-bay-windows.jpg';
 ---
 
 <BaseLayout
@@ -22,6 +23,7 @@ import windowFrame from '../../assets/srk/window-frame.jpg';
       { label: 'Get a Quote', href: '/quote/' },
       { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
     ]}
+    bg={bgPhoto}
     photo={windowFrame}
     photoAlt="Brand ambassador Shah Rukh Khan leaning on the sill of a white Prominance window"
     frame="portrait"

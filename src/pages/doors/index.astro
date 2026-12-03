@@ -5,7 +5,8 @@ import ProductShowcase from '../../components/home/ProductShowcase.astro';
 import ComparisonTeaser from '../../components/home/ComparisonTeaser.astro';
 import ColourTeaser from '../../components/home/ColourTeaser.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
-import namaste from '../../assets/srk/namaste.webp';
+import namaste from '../../assets/srk/namaste-hips.webp';
+import bgPhoto from '../../assets/images/studio/hero-sliding-pool.jpg';
 ---
 
 <BaseLayout
@@ -20,6 +21,7 @@ import namaste from '../../assets/srk/namaste.webp';
       { label: 'Get a Quote', href: '/quote/' },
       { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
     ]}
+    bg={bgPhoto}
     srk={namaste}
     srkAlt="Brand ambassador Shah Rukh Khan welcoming you with folded hands"
   />
