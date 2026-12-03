@@ -1,301 +1,396 @@
 ---
-// "A Window for Every Way of Living." — the frame collection, laid out from the client's landing-page design: a centred
-// heading, Windows / Doors / All Products tabs, and a card for each system with its brochure photograph beside the
-// frame's corner section. Every card is in the HTML, so the content is crawlable and reads without JavaScript.
+// "A Window for Every Way of Living." — the frame collection as a showroom: the systems listed by name on the left, and one
+// large picture on the right that opens, like a casement, onto whichever is chosen. Every system's words are in the HTML,
+// and without JavaScript they simply stack, so the content is crawlable and readable.
 import { Image } from 'astro:assets';
 import { frames, frameList } from '../../data/home';
 
-const sections = import.meta.glob('../../assets/images/brochure/profiles/*.png', { eager: true, import: 'default' }) as Record<string, any>;
-const photos = import.meta.glob('../../assets/images/brochure/photos/*.jpg', { eager: true, import: 'default' }) as Record<string, any>;
-// the slide-and-fold door has no corner section in the brochure: it shows the brochure's configuration drawing instead
-import foldDrawing from '../../assets/images/real/products/doors/inventa-slide-fold.jpg';
-const drawings: Record<string, any> = { 'slide-fold': foldDrawing };
-const section = (n: string) => drawings[n] ?? sections[`../../assets/images/brochure/profiles/${n}.png`];
-const photo = (n: string) => photos[`../../assets/images/brochure/photos/${n}.jpg`];
-// the first card is the overview of the casement range; the numbering starts at the card after it
-const pad = (n: number) => String(n).padStart(2, '0');
+const shots = import.meta.glob('../../assets/images/curated/*.jpg', { eager: true, import: 'default' }) as Record<string, any>;
+const shot = (n: string) => shots[`../../assets/images/curated/${n}.jpg`];
+const split = frames.title.indexOf('Every');
 ---
 
 <section class="fr" id="frames" data-fr aria-labelledby="fr-title">
-  <header class="fr__head">
-    <p class="fr__eyebrow" data-reveal="fade">{frames.eyebrow}</p>
-    <h2 id="fr-title" class="fr__title" data-reveal="up">{frames.title}</h2>
-    <p class="fr__intro" data-reveal="up">{frames.intro}</p>
-    <div class="fr__tabs" role="group" aria-label="Filter products" data-reveal="up">
-      {
-        frames.tabs.map((t) => (
-          <button type="button" data-fr-tab={t.key} aria-pressed={t.key === 'all' ? 'true' : 'false'} aria-controls="fr-grid">
-            {t.label}
-          </button>
-        ))
-      }
-    </div>
-  </header>
+  <div class="fr__wrap">
+    <header class="fr__head">
+      <div>
+        <p class="fr__eyebrow" data-reveal="fade">{frames.eyebrow}</p>
+        <h2 id="fr-title" class="fr__title" data-reveal="up">{frames.title.slice(0, split)}<span>{frames.title.slice(split)}</span></h2>
+      </div>
+      <div class="fr__lead" data-reveal="up">
+        <p class="fr__intro">{frames.intro}</p>
+        <div class="fr__tabs" role="group" aria-label="Filter products">
+          {
+            [...frames.tabs].sort((a, b) => Number(b.key === 'all') - Number(a.key === 'all')).map((t) => (
+              <button type="button" data-fr-tab={t.key} aria-pressed={t.key === 'all' ? 'true' : 'false'} aria-controls="fr-show">
+                {t.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </header>
 
-  <ul class="fr__grid" id="fr-grid">
-    {
-      frameList.map((f, i) => (
-        <li class="fr__card" data-fr-card={f.group}>
-          <div class={`fr__media${'photo' in f && 'section' in f ? ' is-split' : ''}`}>
-            {'photo' in f && (
-              <div class="fr__photo">
-                <Image src={photo(f.photo)} alt={f.photoAlt} widths={[480, 860]} sizes="(max-width: 700px) 100vw, 440px" loading="lazy" style={`object-position:${f.focus}`} />
-              </div>
-            )}
-            {'section' in f && (
-              <div class="fr__sec">
-                <span class="fr__ghost" aria-hidden="true">{pad(i)}</span>
-                <Image src={section(f.section)} alt={f.sectionAlt} class={f.section in drawings ? 'is-drawing' : undefined} widths={[300, 480]} sizes="(max-width: 700px) 64vw, 280px" loading="lazy" />
-              </div>
-            )}
-          </div>
-          <div class="fr__body">
-            <p class="fr__series">{f.series}</p>
-            <h3>{f.name}</h3>
-            <p class="fr__text">{f.text}</p>
-            <ul class="fr__facts">{f.facts.map((t) => <li>{t}</li>)}</ul>
-            <a class="fr__more" href={f.href} aria-label={`Explore ${f.name}`}>Explore <i aria-hidden="true">→</i></a>
-          </div>
-        </li>
-      ))
-    }
-  </ul>
+    <div class="fr__show" id="fr-show" data-reveal="up">
+      <ul class="fr__list">
+        {
+          frameList.map((f, i) => (
+            <li class={`fr__item${i === 0 ? ' is-active' : ''}`} data-fr-card={f.group}>
+              <button type="button" class="fr__name" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`fr-${f.key}`}>
+                <span>{f.name}</span>
+                <svg viewBox="0 0 28 12" width="28" height="12" fill="none" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5" stroke="currentColor" stroke-width="1.3" /></svg>
+              </button>
+              <figure class="fr__stage" id={`fr-${f.key}`}>
+                <div class="fr__pic">
+                  <Image src={shot(f.photo)} alt={f.photoAlt} widths={[640, 1000, 1500]} sizes="(max-width: 960px) 100vw, 780px" loading="lazy" style={`object-position:${f.focus}`} />
+                </div>
+                <figcaption class="fr__cap">
+                  <p class="fr__series">{f.series}</p>
+                  <h3>{f.name}</h3>
+                  <p class="fr__text">{f.text}</p>
+                  <div class="fr__foot">
+                    <ul class="fr__facts">{f.facts.map((t) => <li>{t}</li>)}</ul>
+                    <a class="btn-prom btn-prom--white fr__more" href={f.href} aria-label={`Explore ${f.name}`}>Explore</a>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
 </section>
 
 <style is:global>
   .fr {
     position: relative;
-    background: #fff;
-    padding: clamp(4rem, 9svh, 6rem) clamp(1.25rem, 3.2vw, 2.875rem) clamp(3.5rem, 7svh, 4.5rem);
+    background: #f3f0ea;
+    padding: clamp(4rem, 10svh, 7rem) clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .fr__wrap {
+    max-width: 1360px;
+    margin-inline: auto;
   }
   .fr__head {
-    text-align: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.75rem clamp(2rem, 6vw, 7rem);
+    align-items: end;
   }
   .fr__eyebrow {
-    font-size: 0.8rem;
-    font-weight: 600;
+    margin: 0 0 1.1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--color-brand-green);
   }
-  .fr__title {
-    margin-top: 0.9rem;
+  .fr h2.fr__title {
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(2rem, 3.15vw, 2.85rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-    color: #3d4247;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: #0b2b40;
+  }
+  .fr__title span {
+    display: block;
+    font-weight: 600;
   }
   .fr__intro {
-    margin: 0.9rem auto 0;
-    max-width: 63rem;
-    font-size: clamp(0.95rem, 1.25vw, 1.125rem);
-    line-height: 1.8;
-    text-wrap: balance;
-    color: rgb(11 43 64 / 0.62);
+    margin: 0;
+    max-width: 34rem;
+    line-height: 1.75;
+    color: rgb(11 43 64 / 0.68);
   }
   .fr__tabs {
-    margin-top: 2rem;
-    display: flex;
+    margin-top: 1.4rem;
+    display: inline-flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 1.25rem;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border: 1px solid rgb(11 43 64 / 0.14);
+    border-radius: 999px;
   }
   .fr__tabs button {
-    padding: 0.4rem 0;
-    border-bottom: 1px solid transparent;
-    font-size: clamp(0.9rem, 1.2vw, 1.06rem);
+    padding: 0.6rem 1.3rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgb(11 43 64 / 0.5);
-    transition: color 0.25s ease, border-color 0.25s ease;
+    color: rgb(11 43 64 / 0.62);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
   }
   .fr__tabs button:hover {
-    color: var(--color-brand-navy);
+    color: #0b2b40;
   }
   .fr__tabs button[aria-pressed='true'] {
-    border-bottom-color: var(--color-brand-green);
-    color: #111;
+    background: #0b2b40;
+    color: #fff;
   }
 
-  /* ---------- cards ---------- */
-  .fr__grid {
-    max-width: 1350px;
-    margin: 2.6rem auto 0;
+  /* ---------- without the script: names and pictures, one after another ---------- */
+  .fr__show {
+    margin-top: clamp(2.25rem, 5svh, 3.5rem);
+  }
+  .fr__list {
+    margin: 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.4vw, 2.15rem) clamp(1rem, 2.1vw, 1.875rem);
   }
-  .fr__card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid rgb(11 43 64 / 0.12);
-    border-radius: 16px;
-    background: #fff;
-    /* no transform transition here: gsap animates the card's transform on reveal */
-    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  .fr__item {
+    border-bottom: 1px solid rgb(11 43 64 / 0.14);
   }
-  .fr__card[hidden] {
+  .fr__item[hidden] {
     display: none;
   }
-  .fr__card:hover,
-  .fr__card:focus-within {
-    border-color: rgb(7 110 161 / 0.35);
-    box-shadow: 0 30px 50px -34px rgb(13 31 45 / 0.45);
+  .fr__name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.05rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 2vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-align: left;
+    color: rgb(11 43 64 / 0.48);
+    cursor: pointer;
+    transition: color 0.35s ease, padding 0.45s var(--ease-smooth);
+  }
+  .fr__name svg {
+    flex: none;
+    color: var(--color-brand-blue);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.35s ease, transform 0.45s var(--ease-smooth);
+  }
+  .fr__name:hover {
+    color: #0b2b40;
+  }
+  .fr__item.is-active .fr__name {
+    font-weight: 600;
+    color: #0b2b40;
+  }
+  .fr__item.is-active .fr__name svg {
+    opacity: 1;
+    transform: none;
   }
 
-  /* the picture: photograph on the left, corner section on the right */
-  .fr__media {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    aspect-ratio: 429 / 314;
-    background:
-      radial-gradient(ellipse 60% 55% at 62% 52%, #fff 0%, rgb(255 255 255 / 0) 72%),
-      linear-gradient(160deg, #e6eff5 0%, #d3e2ec 100%);
-  }
-  .fr__media.is-split {
-    grid-template-columns: minmax(0, 36.5%) minmax(0, 1fr);
-  }
-  .fr__photo,
-  .fr__sec {
+  /* ---------- the picture and its words ---------- */
+  .fr__stage {
     position: relative;
     overflow: hidden;
-    min-height: 0;
+    margin: 0 0 1.25rem;
+    border-radius: 18px;
+    background: #10222f;
+    color: #fff;
   }
-  .fr__photo img {
+  .fr__pic {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+  .fr__pic img {
     position: absolute;
     inset: 0;
     width: 100% !important;
     height: 100% !important;
     max-width: none;
     object-fit: cover !important;
-    transition: transform 0.9s var(--ease-smooth);
   }
-  .fr__sec img {
-    position: absolute;
-    inset: 11% 9% 5%;
-    width: 82% !important;
-    height: 84% !important;
-    max-width: none;
-    object-fit: contain !important;
-    filter: drop-shadow(0 18px 18px rgb(13 31 45 / 0.2));
-    transition: transform 0.9s var(--ease-smooth);
-  }
-  /* a line drawing on a white page: let the card show through instead of a white box */
-  .fr__sec img.is-drawing {
-    mix-blend-mode: multiply;
-    filter: none;
-  }
-  .fr__card:hover .fr__photo img {
-    transform: scale(1.05);
-  }
-  .fr__card:hover .fr__sec img {
-    transform: translateY(-4px) scale(1.03);
-  }
-  .fr__ghost {
-    position: absolute;
-    right: -0.04em;
-    bottom: -0.2em;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 8.5rem;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: rgb(7 110 161 / 0.09);
-    user-select: none;
-  }
-
-  .fr__body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.5rem clamp(1.1rem, 1.85vw, 1.65rem) 1.6rem;
-  }
-  .fr__series {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-accent-700);
-  }
-  .fr__card h3 {
-    margin-top: 0.75rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: clamp(1.35rem, 1.8vw, 1.625rem);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    color: var(--color-brand-navy);
-  }
-  /* two lines on the card, as designed; the whole sentence stays in the HTML */
-  .fr__text {
-    margin-top: 0.75rem;
-    min-height: 3.2em;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-    font-size: clamp(0.9rem, 1.08vw, 0.975rem);
-    line-height: 1.6;
-    color: rgb(11 43 64 / 0.68);
-  }
-  .fr__facts {
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-  .fr__facts li {
-    padding: 0.4rem 0.85rem;
-    border: 1px solid rgb(11 43 64 / 0.16);
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: rgb(11 43 64 / 0.68);
-  }
-  .fr__more {
-    display: inline-flex;
-    gap: 0.55rem;
-    margin-top: auto;
-    padding-top: 1.7rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--color-brand-blue);
-  }
-  /* the whole card is the link */
-  .fr__more::after {
+  .fr__stage::after {
     content: '';
     position: absolute;
     inset: 0;
+    background: linear-gradient(180deg, rgb(7 22 33 / 0) 36%, rgb(7 22 33 / 0.62) 64%, rgb(7 22 33 / 0.93) 100%);
+    pointer-events: none;
   }
-  .fr__more i {
-    font-style: normal;
-    transition: transform 0.3s ease;
+  .fr__cap {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: clamp(1.25rem, 3vw, 2.75rem);
   }
-  .fr__card:hover .fr__more i {
-    transform: translateX(4px);
+  .fr__series {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #a6ecaf;
+  }
+  .fr .fr__cap h3 {
+    margin: 0.55rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  .fr__text {
+    margin: 0.7rem 0 0;
+    max-width: 36rem;
+    font-size: clamp(0.9rem, 1.1vw, 1rem);
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.84);
+  }
+  .fr__foot {
+    margin-top: 1.3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+  .fr__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fr__facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.92);
+  }
+  .fr__facts li::before {
+    content: '';
+    width: 14px;
+    height: 2px;
+    background: #8fe39a;
   }
 
-  @media (max-width: 1023px) {
-    .fr__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* with the script, one at a time */
+  .fr.is-ready .fr__item:not(.is-active) .fr__stage {
+    display: none;
+  }
+
+  /* ---------- wide screens: the showroom ---------- */
+  @media (min-width: 961px) {
+    .fr.is-ready .fr__show {
+      position: relative;
+      min-height: clamp(34rem, 84svh, 47rem);
+    }
+    .fr.is-ready .fr__list {
+      width: 34%;
+      border-top: 1px solid rgb(11 43 64 / 0.14);
+    }
+    /* all ten names fit beside the picture, even on a short laptop screen */
+    .fr.is-ready .fr__name {
+      padding-block: min(1.05rem, 1.35svh);
+      font-size: clamp(1.15rem, min(2vw, 3.3svh), 1.85rem);
+    }
+    .fr.is-ready .fr__item.is-active .fr__name {
+      padding-left: 1.1rem;
+      box-shadow: inset 3px 0 0 var(--color-brand-blue);
+    }
+    /* all the pictures share the space to the right of the list */
+    .fr.is-ready .fr__item .fr__stage {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 39%;
+      right: 0;
+      margin: 0;
+      visibility: hidden;
+    }
+    .fr.is-ready .fr__item.is-prev .fr__stage {
+      visibility: visible;
+      z-index: 1;
+    }
+    .fr.is-ready .fr__item.is-active .fr__stage {
+      visibility: visible;
+      z-index: 2;
+    }
+    .fr.is-ready .fr__pic {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+    }
+    /* a thin inner frame, set into the picture */
+    .fr.is-ready .fr__stage::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 14px;
+      border: 1px solid rgb(255 255 255 / 0.38);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .fr.is-switched .fr__item.is-active .fr__stage {
+      animation: fr-open 1s cubic-bezier(0.7, 0, 0.2, 1) both;
+    }
+    .fr.is-switched .fr__item.is-active .fr__pic img {
+      animation: fr-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .fr.is-switched .fr__item.is-active .fr__cap > * {
+      animation: fr-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: 0.45s;
+    }
+    .fr.is-switched .fr__item.is-active .fr__cap > :nth-child(2) { animation-delay: 0.52s; }
+    .fr.is-switched .fr__item.is-active .fr__cap > :nth-child(3) { animation-delay: 0.59s; }
+    .fr.is-switched .fr__item.is-active .fr__cap > :nth-child(4) { animation-delay: 0.66s; }
+  }
+  /* opens outwards from the middle, like a pair of casements */
+  @keyframes fr-open {
+    from { clip-path: inset(0 50% 0 50% round 18px); }
+    to { clip-path: inset(0 0 0 0 round 18px); }
+  }
+  @keyframes fr-settle {
+    from { transform: scale(1.16); }
+    to { transform: scale(1); }
+  }
+  @keyframes fr-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 960px) {
+    .fr__head {
+      grid-template-columns: 1fr;
+    }
+    .fr__cap .btn-prom {
+      width: 100%;
+      justify-content: center;
+    }
+    .fr__tabs button {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
     }
   }
-  @media (max-width: 700px) {
-    .fr__grid {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 30rem;
+  @media (max-width: 520px) {
+    .fr__pic {
+      aspect-ratio: 3 / 5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fr.is-switched .fr__item.is-active .fr__stage,
+    .fr.is-switched .fr__item.is-active .fr__pic img,
+    .fr.is-switched .fr__item.is-active .fr__cap > * {
+      animation: none;
     }
   }
 </style>
@@ -306,18 +401,53 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const root = document.querySelector<HTMLElement>('[data-fr]');
   if (root) {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fr-tab]'));
-    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-fr-card]'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-fr-card]'));
+    const wide = matchMedia('(min-width: 961px)');
+
+    const open = (item: HTMLElement) => {
+      if (item.classList.contains('is-active')) return;
+      items.forEach((it) => {
+        const was = it.classList.contains('is-active');
+        // the picture being replaced stays underneath while the new one opens over it
+        it.classList.toggle('is-prev', was);
+        it.classList.toggle('is-active', it === item);
+        it.querySelector('.fr__name')?.setAttribute('aria-expanded', String(it === item));
+      });
+      root.classList.add('is-switched');
+    };
+
+    root.classList.add('is-ready');
+
+    items.forEach((item) => {
+      const name = item.querySelector<HTMLButtonElement>('.fr__name')!;
+      let intent = 0;
+      name.addEventListener('pointerenter', (e) => {
+        if (wide.matches && e.pointerType === 'mouse') intent = window.setTimeout(() => open(item), 120);
+      });
+      name.addEventListener('pointerleave', () => clearTimeout(intent));
+      name.addEventListener('focus', () => wide.matches && open(item));
+      name.addEventListener('click', () => {
+        clearTimeout(intent);
+        open(item);
+        if (!wide.matches) {
+          // the list just changed height under the finger: keep the chosen name on screen
+          name.scrollIntoView({ block: 'nearest' });
+          ScrollTrigger.refresh();
+        }
+      });
+    });
+
     tabs.forEach((tab) =>
       tab.addEventListener('click', () => {
         const key = tab.dataset.frTab;
         tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-        cards.forEach((c) => {
-          c.hidden = key !== 'all' && c.dataset.frCard !== key;
-          // a card that had not scrolled into view yet may now be on screen: show it without waiting for its reveal
-          c.style.opacity = '';
-          c.style.transform = '';
+        items.forEach((it) => {
+          it.hidden = key !== 'all' && it.dataset.frCard !== key;
+          it.classList.remove('is-prev');
         });
-        // the page just changed height: the sections below need re-measuring
+        const shown = items.filter((it) => !it.hidden);
+        if (!shown.some((it) => it.classList.contains('is-active'))) open(shown[0]);
+        // the page may have changed height: the sections below need re-measuring
         ScrollTrigger.refresh();
       })
     );

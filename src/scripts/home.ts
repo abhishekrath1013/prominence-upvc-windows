@@ -63,10 +63,10 @@ function init() {
   gsap.set('.hh .pn-nav', { opacity: 0, y: -18 });
 
   gsap.set(hm('uq-line'), { yPercent: 118 });
-  gsap.set(hm('uq-card'), { opacity: 0, y: 60, scale: 0.97 });
-  gsap.set(hm('uq-bg'), { scale: 1.16 });
+  gsap.set(hm('uq-card'), { opacity: 0, y: 28 });
+  gsap.set(hm('uq-panel'), { opacity: 0, y: 70 });
+  gsap.set(hm('uq-bg'), { scale: 1.18 });
 
-  gsap.set('.fr__card', { opacity: 0, y: 44 });
   gsap.set('[data-reveal]', { opacity: 0, y: 30 });
 
   gsap.set(hm('hp-line'), { yPercent: 118 });
@@ -114,21 +114,16 @@ function init() {
 
   /* ---------------- let life in ---------------- */
   reveal($$('.hc')[0], (tl) => {
-    tl.to(hm('uq-bg'), { scale: 1, duration: 2.6, ease: 'power3.out' }, 0)
+    tl.to(hm('uq-panel'), { opacity: 1, y: 0, duration: 1.5, stagger: 0.13, ease: EASE_SOFT }, 0.15)
+      .to(hm('uq-bg'), { scale: 1, duration: 2.8, stagger: 0.13, ease: 'power3.out' }, 0.15)
       .to(hm('uq-line'), { yPercent: 0, duration: 1.5, stagger: 0.13 }, 0.1)
-      .to(hm('uq-card'), { opacity: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.14, ease: EASE_SOFT }, 0.3);
+      .to(hm('uq-card'), { opacity: 1, y: 0, duration: 1.3, stagger: 0.12, ease: EASE_SOFT }, 0.45);
   });
 
-  /* ---------------- frames: the heading uses [data-reveal]; the section is several screens tall, so each row of cards
-     rises as it arrives, once ---------------- */
+  /* ---------------- frames: heading, tabs and showroom rise in with [data-reveal] ---------------- */
   reveal($$('.fr')[0], (tl) => {
     tl.to('[data-reveal]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.09, ease: EASE_SOFT }, 0);
-  }, 'top 62%', 'bottom top');
-  ScrollTrigger.batch('.fr__card', {
-    start: 'top 90%',
-    once: true,
-    onEnter: (cards) => gsap.to(cards, { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, ease: EASE_SOFT, overwrite: true }),
-  });
+  }, 'top 70%', 'bottom top');
 
   /* ---------------- statement + factory ---------------- */
   reveal($$('.hp')[0], (tl) => {

@@ -39,13 +39,17 @@ export const comfort = {
   cta: { label: 'Discover Everyday Comfort', href: '/windows/' },
   cards: [
     {
-      n: '01',
+      photo: 'life-quiet',
+      focus: '72% 50%',
+      alt: 'A woman reading quietly on a window seat beside a tall white window',
       title: ['Keep the Noise', 'Outside.'],
       text: 'Make space for calmer mornings, uninterrupted conversations and peaceful evenings. Precision sealing and suitable glazing help reduce unwanted outdoor noise.',
       proof: 'Acoustic glazing, sealing gaskets and multi-chamber profiles.',
     },
     {
-      n: '02',
+      photo: 'life-season',
+      focus: '42% 50%',
+      alt: 'A calm living room with soft armchairs facing large windows onto green trees',
       title: ['Comfort in', 'Every Season.'],
       text: 'From intense summer heat to cooler evenings, our insulating uPVC window systems help reduce heat transfer and support indoor comfort.',
       // CONFIRM: the approved tag says "tested thermal transmittance", but the brochure only reports the material's thermal
@@ -53,13 +57,17 @@ export const comfort = {
       proof: 'Multi-chamber construction and tested thermal conductivity (0.137 W/mK).',
     },
     {
-      n: '03',
+      photo: 'life-rain',
+      focus: '55% 50%',
+      alt: 'Raindrops on a window pane with a green forest beyond',
       title: ['Ready for', 'Changing Skies.'],
       text: 'Thoughtfully designed weather seals and drainage solutions help protect your interiors against wind-driven rain and unwanted air infiltration.',
       proof: 'EPDM weather seals, water-drain holes and reinforced chambers.',
     },
     {
-      n: '04',
+      photo: 'life-safe',
+      focus: '50% 40%',
+      alt: 'A child sitting on a parent’s shoulders as they look out of a window together',
       title: ['Protection You', 'Can Rely On.'],
       text: 'Reinforced profiles and multi-point locking systems add confidence to the moments and people that matter most.',
       proof: 'Galvanized steel reinforcement and multi-point locking.',
@@ -69,7 +77,8 @@ export const comfort = {
 
 /* ------------------------------------- 3 · the frame collection (product cards) */
 // Heading and intro are the client-approved "Product Collection" copy; the card copy and chips follow the client's
-// landing-page design. Photos and corner sections are from the brochure (src/assets/images/brochure).
+// landing-page design. Photographs are licensed stock (Unsplash), colour-graded to one look: they illustrate each
+// opening style and are not pictures of Prominance installations.
 export const frames = {
   eyebrow: 'The frame collection',
   title: 'A Window for Every Way of Living.',
@@ -83,8 +92,7 @@ export const frames = {
   ],
 };
 
-// photo: brochure photograph (name in brochure/photos); focus: the part of it kept in view when cropped;
-// section: corner section (name in brochure/profiles). A card with only one of the two shows it across the whole picture.
+// photo: a colour-graded stock photograph (name in assets/images/curated); focus: the part kept in view when cropped.
 export const frameList = [
   {
     key: 'casement-windows',
@@ -94,9 +102,9 @@ export const frameList = [
     text: 'Outward-opening windows with twin gasket seals for quieter rooms, multi-point locking for security, and large glass panels for clear views.',
     facts: ['Twin gasket seals', 'Multi-point locking', 'Clear views'],
     href: '/windows/casement/',
-    photo: 'inventa-casement-life',
-    focus: '50% 40%',
-    photoAlt: 'Casement windows in a bright living room, one sash open onto a balcony',
+    photo: 'casement-windows',
+    focus: '60% 45%',
+    photoAlt: 'A casement window swung open to a misty green landscape',
   },
   {
     key: 'inventa-casement',
@@ -106,11 +114,9 @@ export const frameList = [
     text: 'Designed for strength with twin gasket sealing and multi-point locks. Supports large fixed glass panels and is well suited to noisy streets.',
     facts: ['Twin gasket sealing', 'Multi-point locks', 'Large fixed glass panels'],
     href: '/windows/casement/',
-    photo: 'inventa-casement-life',
-    focus: '48% 50%',
-    photoAlt: 'Inventa casement window with a sash open to the sky',
-    section: 'inventa-casement',
-    sectionAlt: 'Corner section of an Inventa casement window frame showing steel-reinforced chambers and glazing',
+    photo: 'inventa-casement',
+    focus: '55% 50%',
+    photoAlt: 'A warm living room with tall dark-framed windows looking onto woodland',
   },
   {
     key: 'optima-casement',
@@ -120,11 +126,9 @@ export const frameList = [
     text: 'Engineered for small-to-medium openings in medium-rise buildings, delivering 100% opening capability where Inventa’s larger reinforcement isn’t required.',
     facts: ['100% opening', 'Small-to-medium openings', 'Medium-rise buildings'],
     href: '/windows/casement/',
-    photo: 'optima-casement-life',
-    focus: '62% 50%',
-    photoAlt: 'Optima casement window with the sash open in a living room',
-    section: 'optima-casement',
-    sectionAlt: 'Corner section of an Optima casement window frame',
+    photo: 'optima-casement',
+    focus: '55% 50%',
+    photoAlt: 'A pale timber sunroom with slim full-height windows around a dining table',
   },
   {
     key: 'inventa-sliding',
@@ -134,11 +138,9 @@ export const frameList = [
     text: 'Sashes glide on rollers within the frame, so nothing projects into the room. Slim vertical separators give more glass.',
     facts: ['Smooth roller movement', 'Space-saving opening', 'Slim vertical separators'],
     href: '/windows/sliding/',
-    photo: 'inventa-sliding-life',
-    focus: '37% 50%',
-    photoAlt: 'Inventa sliding window in a home with a garden view',
-    section: 'inventa-sliding',
-    sectionAlt: 'Cross-section of an Inventa sliding window frame',
+    photo: 'inventa-sliding',
+    focus: '45% 50%',
+    photoAlt: 'A bright corner room with a wide sliding unit overlooking water and pines',
   },
   {
     key: 'optima-sliding',
@@ -148,11 +150,9 @@ export const frameList = [
     text: 'Compact, simple and strong. Works in tight balconies and corridors because it needs no clearance to open.',
     facts: ['Compact and strong', 'No opening clearance', 'Ideal for tight spaces'],
     href: '/windows/sliding/',
-    photo: 'optima-sliding-life',
-    focus: '46% 50%',
-    photoAlt: 'Optima sliding window set in a plastered wall',
-    section: 'optima-sliding',
-    sectionAlt: 'Corner section of an Optima sliding window frame',
+    photo: 'optima-sliding',
+    focus: '35% 50%',
+    photoAlt: 'A compact apartment kitchen with a sliding door out to the balcony',
   },
   {
     key: 'tilt-turn',
@@ -162,11 +162,9 @@ export const frameList = [
     text: 'Tilt inward from the top for secure ventilation you can leave unattended, or turn fully open on a side hinge for cleaning and full airflow.',
     facts: ['Secure tilt ventilation', 'Full airflow', 'Easy cleaning'],
     href: '/windows/tilt-turn/',
-    photo: 'tilt-turn-life',
-    focus: '66% 50%',
-    photoAlt: 'Tilt-and-turn window in a kitchen, one sash tilted open',
-    section: 'tilt-turn-3g',
-    sectionAlt: 'Corner section of a tilt-and-turn window frame with triple glazing',
+    photo: 'tilt-turn',
+    focus: '50% 45%',
+    photoAlt: 'A closed tilt-and-turn window beaded with rain',
   },
   {
     key: 'door-casement',
@@ -176,11 +174,9 @@ export const frameList = [
     text: 'A side-hinged door for balcony and entry openings, built for weatherproofing and dust resistance.',
     facts: ['Side-hinged opening', 'Weatherproofing', 'Dust resistance'],
     href: '/doors/casement/',
-    photo: 'door-casement-life',
-    focus: '34% 50%',
-    photoAlt: 'Casement door opening onto a room beside a sliding window',
-    section: 'door-casement',
-    sectionAlt: 'Cross-section of a uPVC casement door profile with steel reinforcement',
+    photo: 'door-casement',
+    focus: '50% 50%',
+    photoAlt: 'A pair of hinged glazed doors opening from a bedroom to a balcony',
   },
   {
     key: 'door-sliding',
@@ -190,11 +186,9 @@ export const frameList = [
     text: 'Large glass panels that slide horizontally, built for maximum daylight and airflow across wide openings.',
     facts: ['Large glass panels', 'Maximum daylight', 'Wide openings'],
     href: '/doors/sliding/',
-    photo: 'door-sliding-life',
-    focus: '62% 50%',
-    photoAlt: 'Sliding door with wide glass panels looking onto a garden',
-    section: 'door-sliding',
-    sectionAlt: 'Cross-section of a uPVC sliding door profile',
+    photo: 'door-sliding',
+    focus: '55% 50%',
+    photoAlt: 'A very wide sliding glass door between a lounge and a poolside terrace',
   },
   {
     key: 'door-slide-fold',
@@ -204,11 +198,9 @@ export const frameList = [
     text: 'A bi-fold system where each leaf folds and slides back concertina-style, opening the entire width of the wall.',
     facts: ['Bi-fold system', 'Concertina-style opening', 'Full-width access'],
     href: '/doors/slide-fold/',
-    photo: 'bifold-life',
-    focus: '28% 50%',
-    photoAlt: 'Slide-and-fold door opened across a wide wall onto a terrace',
-    section: 'slide-fold',
-    sectionAlt: 'Line drawing of slide-and-fold door configurations, from closed to fully folded back',
+    photo: 'slide-fold',
+    focus: '40% 55%',
+    photoAlt: 'Folding glass doors stacked open between a living room and a timber deck',
   },
   {
     key: 'low-threshold',
@@ -218,8 +210,9 @@ export const frameList = [
     text: 'A concealed aluminium threshold that sits almost flush: easy to roll a trolley over, airtight to keep dust out.',
     facts: ['Concealed aluminium system', 'Almost flush with the floor', 'Airtight against dust'],
     href: '/doors/',
-    section: 'low-threshold',
-    sectionAlt: 'Corner section of a low-threshold door frame',
+    photo: 'low-threshold',
+    focus: '40% 50%',
+    photoAlt: 'A dining room floor running level through an open glazed wall to the terrace',
   },
 ] as const;
 
