@@ -94,6 +94,7 @@ const propertyTypes = [
 
 <style is:global>
   .qw {
+    min-height: 31rem;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     border-radius: 14px;
     background: #fff;
@@ -224,11 +225,13 @@ const propertyTypes = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
+  /* Back sits at the left edge, the primary action at the right edge */
   .qw__nav {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 1.25rem;
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
   }
   .qw__back {
     padding: 0 0 0.3rem;
@@ -281,6 +284,9 @@ const propertyTypes = [
     color: #fff;
   }
   @media (max-width: 520px) {
+    .qw {
+      min-height: 36rem;
+    }
     .qw__opts--3 {
       grid-template-columns: 1fr;
     }
