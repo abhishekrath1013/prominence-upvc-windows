@@ -1,6 +1,5 @@
 ---
-// "20-YEAR WARRANTY" — the aluminium "21-DAY DELIVERY" lockup, rebuilt for the brochure's strongest promise.
-// The big figures are a lockup sized in its own width (cqw), so it scales as one piece.
+// "20 YEARS WARRANTY" — the brochure's strongest promise, set with the supplied lockup artwork.
 import { warranty } from '../../data/home';
 ---
 
@@ -8,16 +7,31 @@ import { warranty } from '../../data/home';
   <div class="hw__bg" aria-hidden="true"></div>
 
   <div class="hw__stage">
-    <div class="hw__graphic" role="img" aria-label="20-year warranty">
-      <!-- the word is spread letter by letter across exactly the width of the figures above it -->
-      <div class="hw__lock">
-        <div class="hw__row">
-          <span class="hw__n" data-hm="hw-n">{warranty.big.n}</span>
-          <span class="hw__dash" data-hm="hw-dash"></span>
-          <span class="hw__unit" data-hm="hw-unit">{warranty.big.unit}</span>
-        </div>
-        <span class="hw__word" data-hm="hw-word" aria-hidden="true">{[...warranty.big.word].map((ch) => <i>{ch}</i>)}</span>
-      </div>
+    <div class="hw__graphic">
+      <!-- the supplied "20 Years Warranty" lockup, inline so that its parts can arrive one after another -->
+      <svg class="hw__svg" viewBox="0 0 431.9 104.98" role="img" aria-label="20 years warranty">
+        <g data-hm="hw-n">
+          <path class="hw__blue" d="M4.9,54.3q8.88-7.4,14.16-12.35t8.78-10.31,3.52-10.55q0-4.72-2.22-7.4-2.22-2.68-6.85-2.68-4.62,0-7.12,3.1-2.5,3.1-2.59,8.46H0Q.37,11.47,6.61,5.74,12.86,0,22.48,0q10.54,0,16.19,5.6,5.64,5.59,5.64,14.75,0,7.22-3.88,13.78-3.89,6.57-8.89,11.43-4.99,4.85-13.04,11.7h27.29v10.73H.09v-9.62L4.9,54.3Z"/>
+          <path class="hw__blue" d="M59.71,9.25Q65.49.18,78.91.18t19.19,9.07,5.78,25.07-5.78,25.25-19.19,9.16-19.2-9.16-5.78-25.25Q53.93,18.32,59.71,9.25ZM90.24,22.8q-.88-4.67-3.52-7.63-2.63-2.96-7.81-2.96-5.19,0-7.82,2.96-2.64,2.96-3.52,7.63-.88,4.67-.87,11.52,0,7.03.83,11.79.83,4.77,3.51,7.68,2.69,2.91,7.87,2.91,5.18,0,7.86-2.91,2.68-2.91,3.51-7.68.84-4.76.84-11.79Q91.12,27.47,90.24,22.8Z"/>
+        </g>
+        <g data-hm="hw-unit">
+          <path class="hw__blue" d="M188.52,4.35l-21.83,42.09v22.48h-12.95v-22.48l-21.92-42.09h14.61l13.88,29.51,13.78-29.51H188.52Z"/>
+          <path class="hw__blue" d="M208.96,14.8v16.19h21.74v10.27h-21.74v17.11h24.52v10.55h-37.47V4.26h37.47v10.54H208.96Z"/>
+          <polygon class="hw__green" points="280.22 29.37 271.68 46.83 278.38 46.92 278.27 57.31 243.13 68.86 280.22 4.26 317.81 68.92 282.71 57.34 282.56 46.93 289.25 46.83 280.22 29.37"/>
+          <path class="hw__blue" d="M360.76,68.92l-14.24-25.17h-6.11v25.17h-12.95V4.35h24.24q7.49,0,12.76,2.63t7.91,7.13,2.64,10.03q0,6.39-3.7,11.52-3.7,5.13-11.01,7.08l15.45,26.18H360.76ZM340.41,34.04h10.82q5.28,0,7.87-2.54,2.59-2.55,2.59-7.08,0-4.44-2.59-6.89-2.59-2.45-7.87-2.45h-10.82V34.04Z"/>
+          <path class="hw__blue" d="M396.88,67.25q-5.41-2.31-8.55-6.66t-3.24-10.27h13.88q.27,3.98,2.82,6.29,2.54,2.32,6.98,2.32,4.53,0,7.12-2.18,2.59-2.17,2.59-5.69,0-2.86-1.75-4.72-1.76-1.84-4.4-2.91-2.63-1.06-7.26-2.36-6.29-1.85-10.22-3.65-3.93-1.81-6.75-5.46-2.83-3.65-2.82-9.76,0-5.73,2.86-9.99,2.87-4.25,8.05-6.52,5.18-2.27,11.84-2.27,9.99,0,16.24,4.86,6.24,4.85,6.89,13.55h-14.25q-.19-3.33-2.82-5.5-2.64-2.18-6.98-2.18-3.8,0-6.06,1.95-2.27,1.94-2.27,5.64,0,2.59,1.71,4.3,1.71,1.71,4.26,2.77,2.54,1.07,7.17,2.46,6.29,1.85,10.26,3.7,3.98,1.85,6.85,5.55,2.87,3.7,2.87,9.71,0,5.18-2.69,9.62-2.68,4.44-7.86,7.08-5.18,2.63-12.3,2.63Q402.3,69.56,396.88,67.25Z"/>
+        </g>
+        <g class="hw__word" data-hm="hw-word">
+          <path d="M32.38,81.88l-6.44,23.06h-5.46l-4.32-16.42-4.53,16.42-5.42.04L0,81.88h4.96l4.06,17.91,4.69-17.91h5.16l4.42,17.81,4.1-17.81H32.38Z"/>
+          <path d="M84.55,100.55h-9.19l-1.52,4.39h-4.85l8.29-23.09h5.39l8.29,23.09h-4.89L84.55,100.55ZM83.29,96.85l-3.33-9.65-3.34,9.65H83.29Z"/>
+          <path d="M140.98,104.94l-5.09-8.98h-2.18v8.98h-4.62v-23.06h8.65q2.68,0,4.56.94t2.83,2.55.94,3.58q0,2.28-1.32,4.11-1.32,1.84-3.93,2.53l5.51,9.35H140.98ZM133.71,92.49h3.87q1.88,0,2.81-.91.92-.91.92-2.53,0-1.59-.92-2.46-.93-.88-2.81-.88h-3.87V92.49Z"/>
+          <path d="M197.18,104.94l-5.09-8.98h-2.18v8.98h-4.62v-23.06h8.65q2.68,0,4.56.94t2.83,2.55.94,3.58q0,2.28-1.32,4.11-1.32,1.84-3.93,2.53l5.51,9.35H197.18ZM189.91,92.49h3.87q1.88,0,2.81-.91.92-.91.92-2.53,0-1.59-.92-2.46-.93-.88-2.81-.88h-3.87V92.49Z"/>
+          <path d="M255.63,100.55h-9.19l-1.52,4.39h-4.85l8.29-23.09h5.39l8.29,23.09h-4.89L255.63,100.55ZM254.37,96.85l-3.33-9.65-3.34,9.65H254.37Z"/>
+          <path d="M319.89,104.94h-4.62l-10.48-15.82v15.82h-4.62v-23.09h4.62l10.48,15.86v-15.86h4.62V104.94Z"/>
+          <path d="M375.17,81.88v3.73h-6.15v19.33h-4.62v-19.33h-6.15v-3.73H375.17Z"/>
+          <path d="M431.9,81.88l-7.8,15.03v8.03h-4.63v-8.03l-7.83-15.03h5.22l4.96,10.54,4.92-10.54H431.9Z"/>
+        </g>
+      </svg>
     </div>
 
     <div class="hw__copy">
@@ -57,58 +71,20 @@ import { warranty } from '../../data/home';
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
   }
-  .hw__graphic {
-    container-type: inline-size;
-    color: var(--color-brand-navy);
-    font-family: var(--font-display);
-    line-height: 1;
-    user-select: none;
-  }
-  /* shrink-wraps the figures, so the word below can be stretched to exactly their width */
-  .hw__lock {
-    display: inline-block;
-    vertical-align: top;
-  }
-  .hw__row {
+  .hw__svg {
     display: block;
-    font-size: 40cqw;
-    line-height: 1;
-    white-space: nowrap;
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
-  .hw__row > span {
-    display: inline-block;
+  .hw__blue {
+    fill: #005a99;
   }
-  .hw__n {
-    font-weight: 200;
-    font-size: 40cqw;
-    letter-spacing: -0.065em;
-    color: var(--color-brand-green);
-  }
-  .hw__dash {
-    width: 7cqw;
-    height: 2.6cqw;
-    margin-inline: 3cqw;
-    vertical-align: 13cqw; /* an empty inline-block sits on the baseline by its bottom edge: raise it to the middle of the digits */
-    background: linear-gradient(90deg, var(--color-brand-green), var(--color-brand-blue));
-  }
-  .hw__unit {
-    font-weight: 300;
-    font-size: 13cqw;
-    letter-spacing: -0.04em;
-    color: var(--color-brand-blue);
+  .hw__green {
+    fill: #2d9124;
   }
   .hw__word {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2cqw;
-    margin-left: 2.4cqw; /* the "2" has side-bearing; the W starts under the visible edge of the digits */
-    font-weight: 600;
-    font-size: 8.6cqw;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .hw__word i {
-    font-style: normal;
+    fill: #000;
   }
   .hw__copy p {
     text-wrap: pretty;
@@ -145,7 +121,7 @@ import { warranty } from '../../data/home';
       grid-template-columns: 1fr;
     }
     .hw__graphic {
-      max-width: 24rem;
+      max-width: 30rem;
     }
     .hw__copy p > span {
       display: inline;

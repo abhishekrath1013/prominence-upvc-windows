@@ -238,7 +238,6 @@ export const craft = {
 
 /* ---------------------------------- 5 · the 20-year lockup (replaces "21-day") */
 export const warranty = {
-  big: { n: '20', unit: 'YEAR', word: 'WARRANTY' },
   lead: [
     'Twenty years is a test result, not a slogan. ',
     'After 25,000 hours of accelerated weathering, colour change measured ΔE 1.6 against a European limit of 5. ',
