@@ -34,8 +34,8 @@ const isActive = (href: string) => path.startsWith(href);
   <nav class="pn-nav__links" aria-label="Primary">
     {mainLinks.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
-  <a href="/" class="pn-nav__logo" aria-label="Prominance uPVC Window Systems — home">
-    <Image src={logo} alt="Prominance uPVC Window Systems" width={240} height={65} widths={[260, 520]} sizes="200px" loading="eager" />
+  <a href="/" class="pn-nav__logo" aria-label="Prominance Window Systems — home">
+    <Image src={logo} alt="Prominance Window Systems" width={240} height={45} widths={[260, 520]} sizes="200px" loading="eager" />
   </a>
   <div class="pn-nav__right">
     <a href="/quote/" class="pn-nav__quote">Get a Quote</a>
@@ -118,7 +118,7 @@ const isActive = (href: string) => path.startsWith(href);
     transform-origin: left;
   }
   .pn-nav__logo img {
-    width: 190px;
+    width: 212px;
     height: auto;
   }
   .pn-nav__right {
@@ -154,7 +154,7 @@ const isActive = (href: string) => path.startsWith(href);
       display: none;
     }
     .pn-nav__logo img {
-      width: 150px;
+      width: 172px;
     }
     .pn-nav__burger {
       display: block;

@@ -1,396 +1,346 @@
 ---
-// "A Window for Every Way of Living." — the frame collection as a showroom: the systems listed by name on the left, and one
-// large picture on the right that opens, like a casement, onto whichever is chosen. Every system's words are in the HTML,
-// and without JavaScript they simply stack, so the content is crawlable and readable.
+// "A Window for Every Way of Living." — the client's showroom design: the systems standing on a polished studio floor,
+// three at a time, each mirrored in the floor beneath it. Windows / Doors / All Products filter the row; arrows, swipe and
+// trackpad move along it. Every system is in the HTML, and without JavaScript the row simply scrolls.
 import { Image } from 'astro:assets';
 import { frames, frameList } from '../../data/home';
 
-const shots = import.meta.glob('../../assets/images/curated/*.jpg', { eager: true, import: 'default' }) as Record<string, any>;
-const shot = (n: string) => shots[`../../assets/images/curated/${n}.jpg`];
-const split = frames.title.indexOf('Every');
+const renders = import.meta.glob('../../assets/home/range/*.webp', { eager: true, import: 'default' }) as Record<string, any>;
+const render = (n: string) => renders[`../../assets/home/range/${n}.webp`];
+const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
 ---
 
 <section class="fr" id="frames" data-fr aria-labelledby="fr-title">
-  <div class="fr__wrap">
-    <header class="fr__head">
-      <div>
-        <p class="fr__eyebrow" data-reveal="fade">{frames.eyebrow}</p>
-        <h2 id="fr-title" class="fr__title" data-reveal="up">{frames.title.slice(0, split)}<span>{frames.title.slice(split)}</span></h2>
-      </div>
-      <div class="fr__lead" data-reveal="up">
-        <p class="fr__intro">{frames.intro}</p>
-        <div class="fr__tabs" role="group" aria-label="Filter products">
-          {
-            [...frames.tabs].sort((a, b) => Number(b.key === 'all') - Number(a.key === 'all')).map((t) => (
-              <button type="button" data-fr-tab={t.key} aria-pressed={t.key === 'all' ? 'true' : 'false'} aria-controls="fr-show">
-                {t.label}
-              </button>
-            ))
-          }
-        </div>
-      </div>
-    </header>
-
-    <div class="fr__show" id="fr-show" data-reveal="up">
-      <ul class="fr__list">
-        {
-          frameList.map((f, i) => (
-            <li class={`fr__item${i === 0 ? ' is-active' : ''}`} data-fr-card={f.group}>
-              <button type="button" class="fr__name" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`fr-${f.key}`}>
-                <span>{f.name}</span>
-                <svg viewBox="0 0 28 12" width="28" height="12" fill="none" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5" stroke="currentColor" stroke-width="1.3" /></svg>
-              </button>
-              <figure class="fr__stage" id={`fr-${f.key}`}>
-                <div class="fr__pic">
-                  <Image src={shot(f.photo)} alt={f.photoAlt} widths={[640, 1000, 1500]} sizes="(max-width: 960px) 100vw, 780px" loading="lazy" style={`object-position:${f.focus}`} />
-                </div>
-                <figcaption class="fr__cap">
-                  <p class="fr__series">{f.series}</p>
-                  <h3>{f.name}</h3>
-                  <p class="fr__text">{f.text}</p>
-                  <div class="fr__foot">
-                    <ul class="fr__facts">{f.facts.map((t) => <li>{t}</li>)}</ul>
-                    <a class="btn-prom btn-prom--white fr__more" href={f.href} aria-label={`Explore ${f.name}`}>Explore</a>
-                  </div>
-                </figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
+  <header class="fr__head">
+    <p class="fr__eyebrow" data-reveal="fade">{frames.eyebrow}</p>
+    <h2 id="fr-title" class="fr__title" data-reveal="up">{frames.title}</h2>
+    <p class="fr__intro" data-reveal="up">{frames.intro}</p>
+    <div class="fr__tabs" role="group" aria-label="Filter products" data-reveal="up">
+      {
+        frames.tabs.map((t) => (
+          <button type="button" data-fr-tab={t.key} aria-pressed={t.key === 'all' ? 'true' : 'false'} aria-controls="fr-track">
+            {t.label}
+          </button>
+        ))
+      }
     </div>
+  </header>
+
+  <div class="fr__scene" data-reveal="up">
+    <ul class="fr__track" id="fr-track" data-fr-track data-lenis-prevent-horizontal tabindex="0" aria-label="Products">
+      {
+        frameList.map((f) => (
+          <li class="fr__item" data-fr-card={f.group}>
+            <div class="fr__plinth">
+              <div class="fr__object" style={`--ratio:${render(f.image).width / render(f.image).height};--foot:${f.foot}`}>
+                <Image class="fr__mirror" src={render(f.image)} alt="" aria-hidden="true" widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
+                <Image class="fr__real" src={render(f.image)} alt={f.alt} widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
+              </div>
+            </div>
+            <div class="fr__words">
+              <h3>{f.name}</h3>
+              <p>{f.text}</p>
+              <a class="fr__more" href={f.href} aria-label={`${frames.more}: ${f.name}`}>
+                {frames.more}
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" /></svg>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <button type="button" class="fr__arrow fr__arrow--prev" data-fr-step="-1" aria-label="Previous products" aria-controls="fr-track" hidden>
+      <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M8 1 2 8l6 7" stroke="currentColor" stroke-width="1.6" /></svg>
+    </button>
+    <button type="button" class="fr__arrow fr__arrow--next" data-fr-step="1" aria-label="More products" aria-controls="fr-track" hidden>
+      <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="m2 1 6 7-6 7" stroke="currentColor" stroke-width="1.6" /></svg>
+    </button>
   </div>
 </section>
 
 <style is:global>
   .fr {
+    --plinth: clamp(14rem, 37svh, 20rem);
+    --top: clamp(1.5rem, 3.5svh, 2.5rem);
     position: relative;
-    background: #f3f0ea;
-    padding: clamp(4rem, 10svh, 7rem) clamp(1.25rem, 4vw, 3.5rem);
-  }
-  .fr__wrap {
-    max-width: 1360px;
-    margin-inline: auto;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-top: clamp(2.75rem, 6svh, 5rem);
+    /* the studio wall: a cool blue-grey with two soft shafts of daylight from the upper right */
+    background:
+      linear-gradient(118deg, transparent 56%, rgb(255 255 255 / 0.55) 63%, transparent 71%),
+      linear-gradient(122deg, transparent 70%, rgb(255 255 255 / 0.6) 80%, transparent 92%),
+      radial-gradient(ellipse 60% 55% at 50% 52%, rgb(255 255 255 / 0.75), transparent 75%),
+      linear-gradient(135deg, #c5cedb 0%, #dbe2ec 34%, #e6ebf3 68%, #d9e0eb 100%);
   }
   .fr__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 1.75rem clamp(2rem, 6vw, 7rem);
-    align-items: end;
+    position: relative;
+    z-index: 1;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    text-align: center;
   }
   .fr__eyebrow {
-    margin: 0 0 1.1rem;
-    font-size: 0.75rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-brand-green);
+    color: #2f8a37;
   }
   .fr h2.fr__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(2.2rem, 4.4vw, 4rem);
-    line-height: 1.08;
-    letter-spacing: -0.04em;
-    color: #0b2b40;
-  }
-  .fr__title span {
-    display: block;
     font-weight: 600;
+    font-size: clamp(1.9rem, min(3.7vw, 6.4svh), 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: #102845;
   }
   .fr__intro {
-    margin: 0;
-    max-width: 34rem;
-    line-height: 1.75;
-    color: rgb(11 43 64 / 0.68);
+    margin: 0.65rem auto 0;
+    max-width: 42rem;
+    font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+    line-height: 1.5;
+    text-wrap: balance;
+    color: #3d4a5e;
   }
   .fr__tabs {
-    margin-top: 1.4rem;
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    padding: 0.3rem;
-    border: 1px solid rgb(11 43 64 / 0.14);
-    border-radius: 999px;
+    margin-top: clamp(1rem, 3svh, 1.9rem);
+    display: flex;
+    justify-content: center;
+    gap: clamp(1.1rem, 2vw, 1.75rem);
   }
   .fr__tabs button {
-    padding: 0.6rem 1.3rem;
+    padding: 0.35rem 0;
     border: 0;
-    border-radius: 999px;
+    border-bottom: 2px solid transparent;
     background: none;
     font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: rgb(11 43 64 / 0.62);
+    color: #5d6878;
     cursor: pointer;
-    transition: background 0.3s ease, color 0.3s ease;
+    transition: color 0.3s ease, border-color 0.3s ease;
   }
   .fr__tabs button:hover {
-    color: #0b2b40;
+    color: #102845;
   }
   .fr__tabs button[aria-pressed='true'] {
-    background: #0b2b40;
-    color: #fff;
+    border-color: #0b67b2;
+    color: #0b67b2;
   }
 
-  /* ---------- without the script: names and pictures, one after another ---------- */
-  .fr__show {
-    margin-top: clamp(2.25rem, 5svh, 3.5rem);
+  /* ---------- the floor, running from just behind the products to the foot of the section ---------- */
+  .fr__scene {
+    position: relative;
+    flex: none;
+    margin-top: var(--top);
   }
-  .fr__list {
-    margin: 0;
-    padding: 0;
+  .fr__scene::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: calc(var(--plinth) - 1.9rem);
+    bottom: -50svh;
+    background:
+      linear-gradient(180deg, #fff 0, rgb(255 255 255 / 0) 3px),
+      radial-gradient(ellipse 55% 30% at 50% 0%, rgb(255 255 255 / 0.85), transparent 80%),
+      linear-gradient(180deg, #dfe5ee 0%, #edf1f7 22%, #e8edf4 60%, #eef2f8 100%);
+  }
+
+  .fr__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 3);
+    margin: 0 auto;
+    padding: 0 0 clamp(1.75rem, 5svh, 3.25rem);
+    max-width: 1380px;
     list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .fr__track::-webkit-scrollbar {
+    display: none;
+  }
+  .fr__track:focus-visible {
+    outline: 2px solid #0b67b2;
+    outline-offset: -4px;
   }
   .fr__item {
-    border-bottom: 1px solid rgb(11 43 64 / 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    scroll-snap-align: start;
+    text-align: center;
   }
   .fr__item[hidden] {
     display: none;
   }
-  .fr__name {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    padding: 1.05rem 0;
-    border: 0;
-    background: none;
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(1.25rem, 2vw, 1.85rem);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    text-align: left;
-    color: rgb(11 43 64 / 0.48);
-    cursor: pointer;
-    transition: color 0.35s ease, padding 0.45s var(--ease-smooth);
-  }
-  .fr__name svg {
-    flex: none;
-    color: var(--color-brand-blue);
-    opacity: 0;
-    transform: translateX(-10px);
-    transition: opacity 0.35s ease, transform 0.45s var(--ease-smooth);
-  }
-  .fr__name:hover {
-    color: #0b2b40;
-  }
-  .fr__item.is-active .fr__name {
-    font-weight: 600;
-    color: #0b2b40;
-  }
-  .fr__item.is-active .fr__name svg {
-    opacity: 1;
-    transform: none;
+  /* a filter with fewer than three products stays centred */
+  .fr__track.is-few {
+    justify-content: center;
   }
 
-  /* ---------- the picture and its words ---------- */
-  .fr__stage {
-    position: relative;
-    overflow: hidden;
-    margin: 0 0 1.25rem;
-    border-radius: 18px;
-    background: #10222f;
-    color: #fff;
+  /* ---------- a product and its reflection ---------- */
+  .fr__plinth {
+    container-type: inline-size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: var(--plinth);
   }
-  .fr__pic {
+  .fr__object {
     position: relative;
-    aspect-ratio: 4 / 5;
+    /* as tall as the plinth, unless a wide unit would then overflow its column */
+    width: min(78cqw, calc(var(--plinth) * var(--ratio)));
+    aspect-ratio: var(--ratio);
+    transition: transform 0.7s var(--ease-smooth);
   }
-  .fr__pic img {
-    position: absolute;
-    inset: 0;
+  .fr__object img {
+    display: block;
     width: 100% !important;
     height: 100% !important;
     max-width: none;
-    object-fit: cover !important;
   }
-  .fr__stage::after {
-    content: '';
+  .fr__object .fr__real {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 2px rgb(16 40 69 / 0.16)) drop-shadow(-10px 6px 16px rgb(16 40 69 / 0.12));
+  }
+  /* the same render turned over beneath its own foot, fading into the polish of the floor */
+  .fr__object .fr__mirror {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgb(7 22 33 / 0) 36%, rgb(7 22 33 / 0.62) 64%, rgb(7 22 33 / 0.93) 100%);
+    left: 0;
+    top: calc(100% * (1 - 2 * var(--foot)) + 1px);
+    transform: scaleY(-1);
+    opacity: 0.5;
+    filter: blur(0.6px);
+    -webkit-mask-image: linear-gradient(0deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.3) 13%, transparent 30%);
+    mask-image: linear-gradient(0deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.3) 13%, transparent 30%);
     pointer-events: none;
   }
-  .fr__cap {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: clamp(1.25rem, 3vw, 2.75rem);
+
+  .fr__words {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    margin-top: clamp(3.25rem, 9.5svh, 5.5rem);
+    padding-inline: 1rem;
   }
-  .fr__series {
+  .fr .fr__words h3 {
     margin: 0;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #a6ecaf;
-  }
-  .fr .fr__cap h3 {
-    margin: 0.55rem 0 0;
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 1.75vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #14304f;
+  }
+  .fr__words p {
+    margin: 0.4rem 0 0;
+    max-width: 18.5rem;
+    min-height: 2.9em;
+    font-size: clamp(0.84rem, 0.98vw, 0.92rem);
+    line-height: 1.45;
+    text-wrap: balance;
+    color: #55627a;
+  }
+  .fr__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid rgb(20 48 79 / 0.55);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #14304f;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, gap 0.4s var(--ease-smooth);
+  }
+  .fr__more:hover {
+    gap: 1rem;
+    background: #14304f;
+    border-color: #14304f;
     color: #fff;
   }
-  .fr__text {
-    margin: 0.7rem 0 0;
-    max-width: 36rem;
-    font-size: clamp(0.9rem, 1.1vw, 1rem);
-    line-height: 1.65;
-    color: rgb(255 255 255 / 0.84);
-  }
-  .fr__foot {
-    margin-top: 1.3rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid rgb(255 255 255 / 0.22);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
-  }
-  .fr__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .fr__facts li {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: rgb(255 255 255 / 0.92);
-  }
-  .fr__facts li::before {
-    content: '';
-    width: 14px;
-    height: 2px;
-    background: #8fe39a;
-  }
 
-  /* with the script, one at a time */
-  .fr.is-ready .fr__item:not(.is-active) .fr__stage {
+  .fr__arrow {
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--plinth) / 2);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(20 48 79 / 0.16);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.82);
+    color: #14304f;
+    box-shadow: 0 10px 24px -14px rgb(16 40 69 / 0.5);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+  }
+  .fr__arrow:hover {
+    background: #fff;
+  }
+  .fr__arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fr__arrow[hidden] {
     display: none;
   }
-
-  /* ---------- wide screens: the showroom ---------- */
-  @media (min-width: 961px) {
-    .fr.is-ready .fr__show {
-      position: relative;
-      min-height: clamp(34rem, 84svh, 47rem);
-    }
-    .fr.is-ready .fr__list {
-      width: 34%;
-      border-top: 1px solid rgb(11 43 64 / 0.14);
-    }
-    /* all ten names fit beside the picture, even on a short laptop screen */
-    .fr.is-ready .fr__name {
-      padding-block: min(1.05rem, 1.35svh);
-      font-size: clamp(1.15rem, min(2vw, 3.3svh), 1.85rem);
-    }
-    .fr.is-ready .fr__item.is-active .fr__name {
-      padding-left: 1.1rem;
-      box-shadow: inset 3px 0 0 var(--color-brand-blue);
-    }
-    /* all the pictures share the space to the right of the list */
-    .fr.is-ready .fr__item .fr__stage {
-      display: block;
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 39%;
-      right: 0;
-      margin: 0;
-      visibility: hidden;
-    }
-    .fr.is-ready .fr__item.is-prev .fr__stage {
-      visibility: visible;
-      z-index: 1;
-    }
-    .fr.is-ready .fr__item.is-active .fr__stage {
-      visibility: visible;
-      z-index: 2;
-    }
-    .fr.is-ready .fr__pic {
-      position: absolute;
-      inset: 0;
-      aspect-ratio: auto;
-    }
-    /* a thin inner frame, set into the picture */
-    .fr.is-ready .fr__stage::before {
-      content: '';
-      position: absolute;
-      z-index: 1;
-      inset: 14px;
-      border: 1px solid rgb(255 255 255 / 0.38);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-    .fr.is-switched .fr__item.is-active .fr__stage {
-      animation: fr-open 1s cubic-bezier(0.7, 0, 0.2, 1) both;
-    }
-    .fr.is-switched .fr__item.is-active .fr__pic img {
-      animation: fr-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-    .fr.is-switched .fr__item.is-active .fr__cap > * {
-      animation: fr-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: 0.45s;
-    }
-    .fr.is-switched .fr__item.is-active .fr__cap > :nth-child(2) { animation-delay: 0.52s; }
-    .fr.is-switched .fr__item.is-active .fr__cap > :nth-child(3) { animation-delay: 0.59s; }
-    .fr.is-switched .fr__item.is-active .fr__cap > :nth-child(4) { animation-delay: 0.66s; }
+  .fr__arrow--prev {
+    left: clamp(0.5rem, 1.6vw, 1.5rem);
   }
-  /* opens outwards from the middle, like a pair of casements */
-  @keyframes fr-open {
-    from { clip-path: inset(0 50% 0 50% round 18px); }
-    to { clip-path: inset(0 0 0 0 round 18px); }
-  }
-  @keyframes fr-settle {
-    from { transform: scale(1.16); }
-    to { transform: scale(1); }
-  }
-  @keyframes fr-rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
+  .fr__arrow--next {
+    right: clamp(0.5rem, 1.6vw, 1.5rem);
   }
 
-  @media (max-width: 960px) {
-    .fr__head {
-      grid-template-columns: 1fr;
+  @media (max-width: 1023px) {
+    .fr {
+      --plinth: clamp(13rem, 34vw, 18rem);
+      min-height: 0;
     }
-    .fr__cap .btn-prom {
-      width: 100%;
-      justify-content: center;
-    }
-    .fr__tabs button {
-      padding: 0.55rem 0.85rem;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
+    .fr__track {
+      grid-auto-columns: 50%;
     }
   }
-  @media (max-width: 520px) {
-    .fr__pic {
-      aspect-ratio: 3 / 5;
+  @media (max-width: 640px) {
+    .fr {
+      --plinth: 15rem;
     }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .fr.is-switched .fr__item.is-active .fr__stage,
-    .fr.is-switched .fr__item.is-active .fr__pic img,
-    .fr.is-switched .fr__item.is-active .fr__cap > * {
-      animation: none;
+    .fr__track {
+      grid-auto-columns: 82%;
+      scroll-padding-inline: 9%;
+      padding-inline: 9%;
+    }
+    .fr__track.is-few {
+      padding-inline: 0;
+    }
+    .fr__item {
+      scroll-snap-align: center;
+    }
+    .fr__arrow {
+      width: 2.4rem;
+      height: 2.4rem;
     }
   }
 </style>
@@ -402,54 +352,42 @@ const split = frames.title.indexOf('Every');
   if (root) {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fr-tab]'));
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-fr-card]'));
-    const wide = matchMedia('(min-width: 961px)');
+    const track = root.querySelector<HTMLElement>('[data-fr-track]')!;
+    const arrows = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fr-step]'));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const open = (item: HTMLElement) => {
-      if (item.classList.contains('is-active')) return;
-      items.forEach((it) => {
-        const was = it.classList.contains('is-active');
-        // the picture being replaced stays underneath while the new one opens over it
-        it.classList.toggle('is-prev', was);
-        it.classList.toggle('is-active', it === item);
-        it.querySelector('.fr__name')?.setAttribute('aria-expanded', String(it === item));
+    const sync = () => {
+      const room = track.scrollWidth - track.clientWidth;
+      arrows.forEach((a) => {
+        a.hidden = room < 4;
+        a.disabled = a.dataset.frStep === '-1' ? track.scrollLeft < 4 : track.scrollLeft > room - 4;
       });
-      root.classList.add('is-switched');
     };
 
-    root.classList.add('is-ready');
-
-    items.forEach((item) => {
-      const name = item.querySelector<HTMLButtonElement>('.fr__name')!;
-      let intent = 0;
-      name.addEventListener('pointerenter', (e) => {
-        if (wide.matches && e.pointerType === 'mouse') intent = window.setTimeout(() => open(item), 120);
-      });
-      name.addEventListener('pointerleave', () => clearTimeout(intent));
-      name.addEventListener('focus', () => wide.matches && open(item));
-      name.addEventListener('click', () => {
-        clearTimeout(intent);
-        open(item);
-        if (!wide.matches) {
-          // the list just changed height under the finger: keep the chosen name on screen
-          name.scrollIntoView({ block: 'nearest' });
-          ScrollTrigger.refresh();
-        }
-      });
-    });
+    // one product at a time
+    arrows.forEach((a) =>
+      a.addEventListener('click', () => {
+        const item = items.find((it) => !it.hidden);
+        if (item) track.scrollBy({ left: Number(a.dataset.frStep) * item.offsetWidth, behavior: still ? 'auto' : 'smooth' });
+      })
+    );
 
     tabs.forEach((tab) =>
       tab.addEventListener('click', () => {
         const key = tab.dataset.frTab;
         tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-        items.forEach((it) => {
-          it.hidden = key !== 'all' && it.dataset.frCard !== key;
-          it.classList.remove('is-prev');
-        });
+        items.forEach((it) => (it.hidden = key !== 'all' && it.dataset.frCard !== key));
         const shown = items.filter((it) => !it.hidden);
-        if (!shown.some((it) => it.classList.contains('is-active'))) open(shown[0]);
-        // the page may have changed height: the sections below need re-measuring
+        track.classList.toggle('is-few', shown.length < 3);
+        track.scrollTo({ left: 0, behavior: 'auto' });
+        if (!still) shown.forEach((it, i) => it.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: Math.min(i, 3) * 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
+        sync();
         ScrollTrigger.refresh();
       })
     );
+
+    track.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(track);
+    sync();
   }
 </script>
