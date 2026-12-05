@@ -5,6 +5,7 @@
 //   variant="page"  → frosted white bar on every other page; tucks away on the way down, returns on the way up
 import { Image } from 'astro:assets';
 import logo from '../../assets/images/real/brand/logo.png';
+import { brand } from '../../data/brand';
 
 interface Props {
   variant?: 'home' | 'page';
@@ -34,7 +35,7 @@ const isActive = (href: string) => path.startsWith(href);
   <nav class="pn-nav__links" aria-label="Primary">
     {mainLinks.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
-  <a href="/" class="pn-nav__logo" aria-label="Prominance Window Systems — home">
+  <a href={brand.mainSite} class="pn-nav__logo" aria-label="Prominance Window Systems — main site">
     <Image src={logo} alt="Prominance Window Systems" width={240} height={45} widths={[260, 520]} sizes="200px" loading="eager" />
   </a>
   <div class="pn-nav__right">

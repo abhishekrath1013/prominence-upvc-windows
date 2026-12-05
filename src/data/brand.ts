@@ -4,6 +4,8 @@
 
 export const brand = {
   name: 'Prominance',
+  // the Prominance Window Systems site: the logo in the top bar and footer leads there
+  mainSite: 'https://prominence-window-system.vercel.app/',
   legalName: 'PWDS Extrusions Private Limited',
   tagline: "India's Largest Manufacturer of Weather Resistant and Energy Efficient uPVC Windows & uPVC Doors",
   short: 'Weather-resistant, energy-efficient uPVC windows & doors, engineered for Indian homes.',
