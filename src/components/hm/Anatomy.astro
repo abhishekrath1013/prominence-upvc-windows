@@ -1,8 +1,9 @@
 ---
 // "Every Component Has a Purpose." — the aluminium "Inside the frame" section, redrawn in 2D.
 // Idle: a front-elevation drawing of the window stands centred, numbered pins on it, the six components listed on the right.
-// "View components" slides the drawing left and opens the panel: the brochure's close-up of the part, what it is for, and
-// the proof detail. Every description is also plain text in the page.
+// The panel opens by itself when the section scrolls into view (the drawing slides left) and moves to the next component
+// every four seconds, holding while the pointer or keyboard focus is on a component. It shows the close-up of the part, what
+// it is for, and what happens without it. Every description is also plain text in the page.
 import { Image } from 'astro:assets';
 import windowImg from '../../assets/home/window-full.png';
 import drainageCap from '../../assets/home/drainage-cap.png';
@@ -17,22 +18,22 @@ const partKey = (n: string) => `../../assets/home/parts/${n}.webp`;
 const isCut = (n: string) => n in cutouts || partKey(n) in parts;
 const img = (n: string) => cutouts[n] ?? parts[partKey(n)] ?? imgs[`../../assets/images/real/diagrams/${n}.jpg`];
 const pad = (n: number) => String(n).padStart(2, '0');
-// pin positions as % of the full-window photograph, one per component in the order of the list:
-// dust arrester, drainage cap, reinforcement, glass packer, wool pile, sealant, erection cap,
-// anti rattle stopper, bump stopper, frame raiser block, sash raiser block, touch bead spacer
+// pin positions as % of the full-window photograph (1400px square), one per component in the order of the list. Each dot sits
+// on the part of the window where the component is fitted, never on open glass or off the frame. Useful edges: outer frame
+// 3.1-96.9 across, glass 9.7-45.2 and 54.9-90 across and 7.1-87.8 down, bottom sash rail 90, bottom frame rail 93.3
 const pins = [
-  { x: 6.5, y: 27 },
-  { x: 24, y: 90.5 },
-  { x: 6.5, y: 55 },
-  { x: 13, y: 83 },
-  { x: 93.5, y: 40 },
-  { x: 97.2, y: 80 },
-  { x: 28, y: 3.8 },
-  { x: 47.5, y: 64 },
-  { x: 50, y: 20 },
-  { x: 62, y: 90.5 },
-  { x: 87, y: 83 },
-  { x: 72, y: 7.6 },
+  { x: 6.6, y: 27 }, // dust arrester: between sash and frame
+  { x: 24, y: 93.3 }, // drainage cap: outer face of the bottom frame rail
+  { x: 6.6, y: 55 }, // reinforcement: inside the profile
+  { x: 18, y: 88.4 }, // glass packer: under the glass, in the bottom of the sash
+  { x: 93.4, y: 40 }, // wool pile: around the sash
+  { x: 96.6, y: 72 }, // sealant: where the frame meets the wall
+  { x: 28, y: 4.6 }, // erection cap: top rail
+  { x: 47.5, y: 64 }, // anti rattle stopper: sash stile
+  { x: 52.6, y: 20 }, // bump stopper: where the two sashes meet
+  { x: 59, y: 93.3 }, // frame raiser block: bottom frame rail, handle side
+  { x: 65, y: 90 }, // sash raiser block: bottom sash rail, bearing on the frame block
+  { x: 72, y: 2.6 }, // touch bead spacer: sash and frame overlap
 ];
 ---
 
@@ -89,6 +90,7 @@ const pins = [
   <!-- ===== opened ===== -->
   <div class="cx__panel" aria-live="polite">
     <div class="cx__panel-in">
+      <p class="cx__phead" aria-hidden="true">{anatomy.title}</p>
       <div class="cx__bar">
         <button type="button" class="cx__back" data-cx-close>
           <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M18 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1"></path></svg>
@@ -108,7 +110,7 @@ const pins = [
       <div class="cx__items">
         {
           components.map((c, i) => (
-            <article class="cx__item" data-cx-item={i} hidden={i !== 0}>
+            <article class={`cx__item${i === 0 ? ' is-on' : ''}`} data-cx-item={i}>
               <div class="cx__itemtext">
                 <p class="cx__kicker">{c.kicker}</p>
                 <h3 class="cx__name">{c.name}</h3>
@@ -405,6 +407,16 @@ const pins = [
     padding: clamp(92px, 11svh, 124px) clamp(1.25rem, 5vw, 5rem) clamp(24px, 4svh, 44px) clamp(1rem, 3vw, 3.5rem);
     border-left: 1px solid rgb(11 43 64 / 0.1);
   }
+  /* the headline stays on screen once the panel has opened */
+  .cx__phead {
+    margin: 0 0 clamp(1rem, 2.6svh, 1.75rem);
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.35rem, 2.1vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: var(--color-brand-navy);
+  }
   .cx__bar {
     display: flex;
     align-items: center;
@@ -467,10 +479,11 @@ const pins = [
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;
     gap: clamp(1.25rem, 3vw, 3rem);
-    animation: cx-in 0.8s var(--cx-ease) both;
+    visibility: hidden;
   }
-  .cx__item[hidden] {
-    display: none;
+  .cx__item.is-on {
+    visibility: visible;
+    animation: cx-in 0.8s var(--cx-ease) both;
   }
   @keyframes cx-in {
     from { opacity: 0; transform: translateY(14px); }
@@ -606,7 +619,17 @@ const pins = [
       justify-self: auto;
       text-align: left;
     }
+    /* opened: the headline and lede stay above the drawing, only the button goes */
     .cx[data-state='open'] .cx__intro {
+      order: -1;
+      opacity: 1;
+      visibility: visible;
+    }
+    .cx[data-state='open'] .cx__intro-grid {
+      padding-bottom: 0;
+    }
+    .cx[data-state='open'] .cx__cta,
+    .cx__phead {
       display: none;
     }
     .cx__panel {
@@ -655,33 +678,94 @@ const pins = [
     const count = root.querySelector<HTMLElement>('[data-cx-count]');
     const n = components.length;
     let i = 0;
+    const DWELL = 4000;
+    const panel = root.querySelector<HTMLElement>('.cx__panel');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let inView = false;
+    let hovered: Element | null = null;
+    let focused = false;
+    let timer = 0;
 
+    // (re)starts the four-second wait; nothing runs while the panel is closed, off screen, or being pointed at
+    const schedule = () => {
+      window.clearTimeout(timer);
+      const run = !still && inView && !hovered && !focused && !document.hidden && root.dataset.state === 'open';
+      // screen readers are only told about changes the visitor makes, not the automatic ones
+      panel?.setAttribute('aria-live', run ? 'off' : 'polite');
+      if (run) timer = window.setTimeout(() => show(i + 1), DWELL);
+    };
     const show = (k: number) => {
       i = (k + n) % n;
-      items.forEach((el) => (el.hidden = Number(el.dataset.cxItem) !== i));
+      items.forEach((el, j) => el.classList.toggle('is-on', j === i));
       chips.forEach((c, j) => c.setAttribute('aria-current', String(j === i)));
       pins.forEach((p, j) => p.classList.toggle('is-on', j === i));
       if (count) count.textContent = String(i + 1).padStart(2, '0');
+      schedule();
     };
     const openAt = (k: number) => {
       root.dataset.state = 'open';
       show(k);
+    };
+    const close = () => {
+      root.dataset.state = 'idle';
+      hovered = null;
+      focused = false;
+      schedule();
     };
 
     // the buttons are rendered disabled for crawlers/no-JS; enable them once this script runs
     root.querySelectorAll<HTMLButtonElement>('button[disabled]').forEach((b) => (b.disabled = false));
     root.querySelector('[data-cx-open]')?.addEventListener('click', () => openAt(0));
     root.querySelectorAll<HTMLElement>('[data-cx-pick]').forEach((b) => b.addEventListener('click', () => openAt(Number(b.dataset.cxPick))));
-    root.querySelector('[data-cx-close]')?.addEventListener('click', () => (root.dataset.state = 'idle'));
+    root.querySelector('[data-cx-close]')?.addEventListener('click', close);
     root.querySelector('[data-cx-prev]')?.addEventListener('click', () => show(i - 1));
     root.querySelector('[data-cx-next]')?.addEventListener('click', () => show(i + 1));
     chips.forEach((c, j) => c.addEventListener('click', () => show(j)));
     document.addEventListener('keydown', (e) => {
-      if (root.dataset.state !== 'open') return;
+      if (!inView || root.dataset.state !== 'open') return;
       if (e.key === 'ArrowRight') show(i + 1);
       if (e.key === 'ArrowLeft') show(i - 1);
-      if (e.key === 'Escape') root.dataset.state = 'idle';
+      if (e.key === 'Escape') close();
     });
+
+    // hold while the pointer (or a finger) is on a pin, the component itself or its controls
+    root.querySelectorAll<HTMLElement>('.cx__pin, .cx__item, .cx__pager, .cx__chips').forEach((el) => {
+      const release = () => {
+        if (hovered !== el) return;
+        hovered = null;
+        schedule();
+      };
+      const hold = () => {
+        hovered = el;
+        schedule();
+      };
+      el.addEventListener('pointerenter', hold);
+      el.addEventListener('pointermove', () => hovered !== el && hold());
+      el.addEventListener('pointerleave', release);
+      el.addEventListener('pointercancel', release);
+    });
+    // the same for keyboard users (a mouse click also focuses a button, so only visible focus counts)
+    root.addEventListener('focusin', (e) => {
+      focused = (e.target as Element).matches(':focus-visible');
+      schedule();
+    });
+    root.addEventListener('focusout', () => {
+      focused = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+
     show(0);
+    // on phones the panel sits under the drawing, so it is opened up front to avoid the page jumping mid-scroll
+    if (matchMedia('(max-width: 1023px)').matches) root.dataset.state = 'open';
+    // opens and starts by itself once the section reaches the middle of the screen; leaving it stops the clock
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && root.dataset.state !== 'open') openAt(i);
+        else schedule();
+      },
+      { rootMargin: '-40% 0px -40% 0px' }
+    ).observe(root);
   }
 </script>

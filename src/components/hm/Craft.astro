@@ -1,7 +1,7 @@
 ---
 // Statement + factory — the aluminium "Built with precision…" screen: a big uppercase statement over a pale texture, the
 // factory photographs opening beneath it as one full-width frame that cross-fades through six photographs of the plant
-// (from the Prominance infrastructure page). A frosted strip over the frame carries the facility sentence.
+// (from the Prominance infrastructure page).
 import { Image } from 'astro:assets';
 import aerial from '../../assets/home/factory-plant.jpg';
 import hall from '../../assets/home/factory/hall.jpg';
@@ -49,9 +49,6 @@ const slides = [
           </figure>
         ))
       }
-    </div>
-    <div class="hp__strip">
-      <p class="hp__note">{craft.note}</p>
     </div>
   </div>
 </section>
@@ -146,27 +143,6 @@ const slides = [
   @media (prefers-reduced-motion: reduce) {
     .hp__slide { transition: none; }
   }
-  /* the frosted strip over the photograph: the facility sentence, running the full width */
-  .hp__strip {
-    position: absolute;
-    left: clamp(0.75rem, 2vw, 1.625rem);
-    right: clamp(0.75rem, 2vw, 1.625rem);
-    bottom: clamp(0.75rem, 2.4svh, 1.5rem);
-    background: rgb(255 255 255 / 0.84);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border-radius: 14px;
-    box-shadow: 0 20px 50px -30px rgb(13 31 45 / 0.5);
-    overflow: hidden;
-  }
-  .hp__note {
-    padding: clamp(1rem, 2.2svh, 1.5rem) clamp(1.1rem, 2vw, 1.75rem);
-    font-size: clamp(0.85rem, 1.04vw, 1.05rem);
-    line-height: 1.55;
-    font-weight: 400;
-    text-wrap: pretty;
-    color: rgb(11 43 64 / 0.82);
-  }
   @media (max-width: 860px) {
     .hp {
       min-height: 0;
@@ -182,16 +158,6 @@ const slides = [
       aspect-ratio: 4 / 3;
       overflow: hidden;
       background: #cfdde7;
-    }
-    .hp__strip {
-      position: relative;
-      inset: auto;
-      margin: 0;
-      border-radius: 0;
-    }
-    .hp__note {
-      padding: 1.4rem 1.25rem 1.6rem;
-      font-size: 1rem;
     }
   }
 </style>

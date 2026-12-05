@@ -5,18 +5,11 @@ import SectionHeading from '../../components/ui/SectionHeading.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import Button from '../../components/ui/Button.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
-import { certifications, standards, contact } from '../../data/brand';
+import { certifications, standards } from '../../data/brand';
 import heroImg from '../../assets/home/factory-plant.jpg';
 import mixing from '../../assets/home/factory/mixing.jpg';
 import measuring from '../../assets/home/factory/measuring.jpg';
 import accreditations from '../../assets/images/real/brand/accreditations-full.png';
-
-const displayStats = [
-  { value: '22,000 MT', label: 'Annual production capacity' },
-  { value: '13 yrs', label: 'Years of manufacturing experience' },
-  { value: '25,000+ hrs', label: 'Accelerated weather testing' },
-  { value: '30%', label: 'Typical reduction in energy loss' },
-];
 ---
 
 <BaseLayout
@@ -34,7 +27,6 @@ const displayStats = [
     ]}
     bg={heroImg}
     bgPos="50% 55%"
-    stats={displayStats}
   />
 
   <section class="bg-surface-alt py-16 sm:py-20">
@@ -125,45 +117,6 @@ const displayStats = [
       <p class="wp-standards reveal" aria-label="Standards referenced">
         {standards.map((st) => <span>{st}</span>)}
       </p>
-    </div>
-  </section>
-
-  <!-- 13 years, one factory, one standard -->
-  <section class="wp-legacy">
-    <div class="wp-legacy__bg" aria-hidden="true"></div>
-    <div class="container-prom wp-legacy__grid">
-      <div class="wp-legacy__copy reveal">
-        <p class="eyebrow">Experience</p>
-        <div class="wp-legacy__num" aria-hidden="true">13</div>
-        <h2>years, one factory,<br /><span>one standard.</span></h2>
-        <p class="wp-legacy__text">
-          Every Prominance window and door, regardless of city or channel partner, comes from the same 22,000 MT facility in Coimbatore, built
-          and tested to one specification.
-        </p>
-        <ul class="wp-legacy__points">
-          <li>
-            <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 3V9l6 3V5h3l3 2v14H3Z" /><path d="M8 21v-4h3v4" /></svg></span>
-            <div><b>One factory</b><small>22,000 MT a year, under one roof</small></div>
-          </li>
-          <li>
-            <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 17 4l3 3L7 20H4v-3Z" /><path d="m13 8 3 3M10 11l1.5 1.5M7 14l1.5 1.5" /></svg></span>
-            <div><b>One standard</b><small>Every batch checked against EN 12608</small></div>
-          </li>
-          <li>
-            <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0 1 19 9.8C19 14.800 12 21 12 21Z" /><circle cx="12" cy="10" r="2.5" /></svg></span>
-            <div><b>Every city</b><small>The same profile, wherever you build</small></div>
-          </li>
-        </ul>
-        <p class="wp-legacy__call">Questions about a specific project? <a href={contact.tollFreeHref}>Call {contact.tollFree}</a></p>
-      </div>
-
-      <div class="wp-legacy__visual reveal" data-reveal-delay="120">
-        <div class="wp-legacy__photo">
-          <Image src={heroImg} alt="Aerial view of the Prominance factory in Coimbatore" widths={[700, 1100, 1500]} sizes="(min-width: 1024px) 46vw, 94vw" />
-        </div>
-        <div class="wp-float wp-float--a"><strong>22,000 MT</strong><span>annual capacity</span></div>
-        <div class="wp-float wp-float--b"><strong>25,000+ hrs</strong><span>weather testing</span></div>
-      </div>
     </div>
   </section>
 
@@ -332,163 +285,6 @@ const displayStats = [
     color: rgb(11 43 64 / 0.75);
   }
 
-  /* ---- 13 years, one factory, one standard ---- */
-  .wp-legacy {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: clamp(4.5rem, 10vw, 8rem) 0;
-    color: #fff;
-  }
-  .wp-legacy__bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(ellipse 50% 70% at 85% 30%, rgb(18 100 150 / 0.55), transparent 70%),
-      linear-gradient(135deg, #06202f 0%, #0b2f46 60%, #08283d 100%);
-  }
-  .wp-legacy__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(2.5rem, 6vw, 6rem);
-    align-items: center;
-  }
-  .wp-legacy .eyebrow {
-    color: #8fe39a;
-  }
-  .wp-legacy__num {
-    margin: 0.4rem 0 0.35rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(8rem, 18vw, 15rem);
-    line-height: 0.85;
-    letter-spacing: -0.06em;
-    color: transparent;
-    -webkit-text-stroke: 2px rgb(255 255 255 / 0.55);
-    background: linear-gradient(180deg, rgb(124 210 255 / 0.3), transparent 80%);
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-  .wp-legacy .wp-legacy__copy h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(2rem, 3.8vw, 3.2rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: #fff;
-  }
-  .wp-legacy__copy h2 span {
-    color: #8fe39a;
-  }
-  .wp-legacy__text {
-    margin: 1.4rem 0 0;
-    max-width: 34rem;
-    line-height: 1.75;
-    color: rgb(255 255 255 / 0.8);
-  }
-  .wp-legacy__points {
-    margin: 2rem 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 0.85rem;
-    max-width: 34rem;
-  }
-  .wp-legacy__points li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    border-radius: 12px;
-    background: rgb(255 255 255 / 0.06);
-  }
-  .wp-legacy__points li > span {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 10px;
-    background: linear-gradient(140deg, #076ea1, #429b46);
-  }
-  .wp-legacy__points svg {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-  .wp-legacy__points b {
-    display: block;
-    font-weight: 700;
-  }
-  .wp-legacy__points small {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: 0.85rem;
-    color: rgb(255 255 255 / 0.7);
-  }
-  .wp-legacy__call {
-    margin: 1.6rem 0 0;
-    font-size: 0.9rem;
-    color: rgb(255 255 255 / 0.65);
-  }
-  .wp-legacy__call a {
-    color: #fff;
-    font-weight: 700;
-    border-bottom: 1px solid rgb(255 255 255 / 0.5);
-  }
-  .wp-legacy__visual {
-    position: relative;
-    padding: 0 0 2.5rem 2.5rem;
-  }
-  .wp-legacy__photo {
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    border-radius: 220px 220px 14px 14px;
-    box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.7);
-    outline: 1px solid rgb(255 255 255 / 0.25);
-    outline-offset: 10px;
-  }
-  .wp-legacy__photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 55% 50%;
-  }
-  .wp-float {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 1rem 1.3rem;
-    border: 1px solid rgb(255 255 255 / 0.3);
-    border-radius: 12px;
-    background: rgb(8 32 47 / 0.6);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.6);
-  }
-  .wp-float strong {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.6rem;
-    letter-spacing: -0.02em;
-  }
-  .wp-float span {
-    font-size: 0.8rem;
-    color: rgb(255 255 255 / 0.75);
-  }
-  .wp-float--a {
-    left: 0;
-    top: 22%;
-  }
-  .wp-float--b {
-    right: -0.5rem;
-    bottom: 0;
-  }
-
   @media (max-width: 1000px) {
     .wp-tile--a,
     .wp-tile--b,
@@ -498,19 +294,6 @@ const displayStats = [
     }
     .wp-tile--a {
       min-height: 34rem;
-    }
-    .wp-legacy__grid {
-      grid-template-columns: 1fr;
-    }
-    .wp-legacy__visual {
-      padding-left: 0;
-    }
-    .wp-float--a {
-      left: 0.75rem;
-    }
-    .wp-float--b {
-      right: 0.75rem;
-      bottom: 0.5rem;
     }
   }
 </style>

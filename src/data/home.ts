@@ -199,9 +199,6 @@ export const craft = {
   statementLabel: 'From powder to profile. One roof. One standard.',
   alt: 'Aerial view of the Prominance manufacturing campus',
   cta: { label: 'Take the factory tour', href: '/why-prominance/infrastructure/' },
-  // client-supplied copy, shown in the strip over the photograph.
-  // CONFIRM: "6 lakh sq. ft." is the figure from the aluminium site; check it is the UPVC facility's area.
-  note: 'Spanning an impressive 6 lakh sq. ft., our world-class manufacturing facility brings together cutting-edge robotics, sophisticated automation and an unwavering pursuit of excellence.',
   // doc: Segment 9 — the six stations, shown under the photograph
   stations: [
     'Raw materials',
