@@ -2,7 +2,8 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ProductHero from '../components/product/ProductHero.astro';
-import BenefitList from '../components/product/BenefitList.astro';
+import ProductStory from '../components/product/ProductStory.astro';
+import ProductGallery from '../components/product/ProductGallery.astro';
 import SeriesToggle from '../components/product/SeriesToggle.astro';
 import ProductFAQ from '../components/product/ProductFAQ.astro';
 import RelatedProducts from '../components/product/RelatedProducts.astro';
@@ -34,8 +35,9 @@ const productSchema = {
 ---
 
 <BaseLayout title={p.title} description={p.whyChooseIt} structuredData={productSchema}>
-  <ProductHero categoryLabel={categoryLabel} title={p.title} shortName={p.shortName} whatIsIt={p.whatIsIt} heroImage={resolveImage(p.heroImage)} idealFor={p.idealFor} />
-  <BenefitList heading={`Why homeowners choose ${p.shortName.toLowerCase()}`} benefits={p.benefits} />
+  <ProductHero categoryLabel={categoryLabel} title={p.title} shortName={p.shortName} whatIsIt={p.whatIsIt} heroImage={resolveImage(p.banner.image)} heroPos={p.banner.pos} heroAlt={p.banner.alt} idealFor={p.idealFor} />
+  <ProductStory heading={`Why homeowners choose ${p.shortName.toLowerCase()}`} lead={p.whyChooseIt} benefits={p.benefits} />
+  <ProductGallery heading="A closer look" items={p.gallery} />
   <SeriesToggle series={p.series} designOptions={p.designOptions} />
   <ProductFAQ slugs={p.relatedFaqSlugs} />
   <RelatedProducts category={category} excludeStyle={style} />

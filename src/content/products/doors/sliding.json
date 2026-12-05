@@ -4,13 +4,18 @@
   "title": "Sliding uPVC Doors",
   "shortName": "Sliding",
   "heroImage": "studio:slide-garden-door",
+  "banner": { "image": "showcase:doors-sliding/hero", "alt": "A living room with a wall of sliding glass doors facing a lake in autumn", "pos": "35% 50%" },
   "whatIsIt": "A multi-track door system where large glass panels slide horizontally, built for maximum daylight and airflow across wide openings.",
   "whyChooseIt": "Handles expansive, wall-sized openings that a hinged door can't — ideal when you want a room to open straight onto a balcony or garden.",
   "idealFor": ["Living rooms opening to balconies", "Floor-to-ceiling openings", "Spaces connecting indoors and outdoors"],
   "benefits": [
-    { "title": "Maximum natural light", "description": "Large glass panels flood interiors with daylight." },
-    { "title": "Flexible configurations", "description": "Available in 3-track 3-shutter or 3-track 6-shutter layouts." },
-    { "title": "Built for big openings", "description": "Supports floor-to-ceiling installations with wind-load resistance for larger sizes." }
+    { "title": "Maximum natural light", "description": "Large glass panels flood interiors with daylight.", "photo": { "image": "showcase:doors-sliding/benefit-1", "alt": "A sunlit room with a sliding patio door and full-length curtains" } },
+    { "title": "Flexible configurations", "description": "Available in 3-track 3-shutter or 3-track 6-shutter layouts.", "photo": { "image": "showcase:doors-sliding/benefit-2", "alt": "Dark-framed sliding doors turning the corner of a brick apartment balcony" } },
+    { "title": "Built for big openings", "description": "Supports floor-to-ceiling installations with wind-load resistance for larger sizes.", "photo": { "image": "showcase:doors-sliding/benefit-3", "alt": "Floor-to-ceiling glazed doors across the end of a modern kitchen" } }
+  ],
+  "gallery": [
+    { "image": "showcase:doors-sliding/view-1", "alt": "Sliding doors open from a living room to a covered balcony with a table", "caption": "The balcony becomes part of the room" },
+    { "image": "showcase:doors-sliding/view-2", "alt": "Grey sliding doors with roller shutters on a white terrace", "pos": "40% 50%", "caption": "Panels stacked to one side" }
   ],
   "designOptions": "3-track 3-shutter or 3-track 6-shutter configurations.",
   "series": [

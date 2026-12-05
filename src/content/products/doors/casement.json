@@ -4,13 +4,18 @@
   "title": "Casement uPVC Doors",
   "shortName": "Casement",
   "heroImage": "studio:step-glass-door",
+  "banner": { "image": "showcase:doors-casement/hero", "alt": "French doors standing open from a living room to a paved garden with a table and chairs", "pos": "50% 50%" },
   "whatIsIt": "A side-hinged door for interior and exterior openings, including balcony doors, built for weatherproofing and dust resistance.",
   "whyChooseIt": "The most weather-tight door style, with international hardware compatibility and a firm wall attachment that resists deflection over time.",
   "idealFor": ["Balcony access doors", "Main entry doors", "Utility and service doors"],
   "benefits": [
-    { "title": "Weatherproof & dust-resistant", "description": "Sealed construction keeps out dust and driving rain." },
-    { "title": "Sturdy, durable build", "description": "Firm wall attachment prevents deflection under regular use." },
-    { "title": "Acoustic & thermal upgrade", "description": "Optional threshold available for enhanced sound and heat insulation." }
+    { "title": "Weatherproof & dust-resistant", "description": "Sealed construction keeps out dust and driving rain.", "photo": { "image": "showcase:doors-casement/benefit-1", "alt": "A white balcony door standing open beside a bed and pink curtain" } },
+    { "title": "Sturdy, durable build", "description": "Firm wall attachment prevents deflection under regular use.", "photo": { "image": "showcase:doors-casement/benefit-2", "alt": "A white door open to a small balcony among autumn trees", "pos": "65% 50%" } },
+    { "title": "Acoustic & thermal upgrade", "description": "Optional threshold available for enhanced sound and heat insulation.", "photo": { "image": "showcase:doors-casement/benefit-3", "alt": "A narrow glazed door opening from a calm room to a timber balcony", "pos": "65% 50%" } }
+  ],
+  "gallery": [
+    { "image": "showcase:doors-casement/view-1", "alt": "Tall white doors open to a sunny balcony with a deck chair", "caption": "Out to the morning sun" },
+    { "image": "showcase:doors-casement/view-2", "alt": "A kitchen and dining table facing tall doors that open to a balcony", "caption": "Dinner with the doors open" }
   ],
   "designOptions": "Compatible with toughened or laminated glass; maximum width of 1200mm per leaf.",
   "series": [

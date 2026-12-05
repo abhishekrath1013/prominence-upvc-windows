@@ -1,0 +1,92 @@
+---
+// A closer look: two more photographs hung off-level, a wide one and a tall one, each with a line beneath it.
+import { Image } from 'astro:assets';
+import { resolveImage } from '../../data/images';
+
+interface Props {
+  heading: string;
+  items: { image: string; alt: string; caption: string; pos?: string }[];
+}
+const { heading, items } = Astro.props;
+---
+
+<section class="pg" aria-labelledby="pg-title">
+  <div class="pg__wrap">
+    <h2 id="pg-title" class="reveal">{heading}</h2>
+    <div class="pg__wall">
+      {
+        items.map((it) => (
+          <figure class="pg__item">
+            <div class="pg__photo reveal">
+              <Image src={resolveImage(it.image)} alt={it.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 860px) 92vw, 56vw" loading="lazy" style={it.pos ? `object-position:${it.pos}` : undefined} />
+            </div>
+            <figcaption class="reveal">{it.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pg {
+    padding: clamp(3.5rem, 10svh, 7rem) 0;
+    background: var(--color-bone-deep);
+  }
+  .pg__wrap {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+  }
+  .pg h2 {
+    margin-bottom: clamp(2rem, 5svh, 3rem);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    letter-spacing: -0.035em;
+    color: var(--color-brand-navy);
+  }
+  .pg__wall {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .pg__item {
+    margin: 0;
+  }
+  .pg__item:nth-child(2) {
+    margin-top: clamp(2rem, 7vw, 7rem);
+  }
+  .pg__photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .pg__item:nth-child(2) .pg__photo {
+    aspect-ratio: 4 / 5;
+  }
+  .pg__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg figcaption {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    letter-spacing: -0.015em;
+    color: var(--color-brand-navy);
+  }
+  @media (max-width: 860px) {
+    .pg__wall {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pg__item:nth-child(2) {
+      margin-top: 0.5rem;
+    }
+  }
+</style>

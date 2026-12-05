@@ -4,13 +4,18 @@
   "title": "Tilt & Turn uPVC Windows",
   "shortName": "Tilt & Turn",
   "heroImage": "studio:tilt-bedroom-window",
+  "banner": { "image": "showcase:windows-tilt-turn/hero", "alt": "A white uPVC window beside a leafy houseplant and a sheer curtain, with pine trees outside", "pos": "75% 50%" },
   "whatIsIt": "A dual-function window on a Z-sash hardware set: tilt inward from the top for secure ventilation, or turn fully open on a side hinge for cleaning and full airflow.",
   "whyChooseIt": "One window, two modes — crack it open on tilt for ventilation you can leave unattended, or swing it fully open when you want maximum airflow or need to clean the outside glass from indoors.",
   "idealFor": ["Upper-floor apartments", "Rooms needing secure background ventilation", "Windows that are hard to reach from outside"],
   "benefits": [
-    { "title": "100% opening capability", "description": "The turn mode opens the sash fully on its side hinge." },
-    { "title": "Secure tilt ventilation", "description": "Tilt mode allows airflow while keeping the window in a locked, restricted-opening position." },
-    { "title": "Easy to clean", "description": "Fully turns inward so outer glass can be cleaned without external access." }
+    { "title": "100% opening capability", "description": "The turn mode opens the sash fully on its side hinge.", "photo": { "image": "showcase:windows-tilt-turn/benefit-1", "alt": "A person swinging a white window fully open into the room", "pos": "50% 28%" } },
+    { "title": "Secure tilt ventilation", "description": "Tilt mode allows airflow while keeping the window in a locked, restricted-opening position.", "photo": { "image": "showcase:windows-tilt-turn/benefit-2", "alt": "A white window tilted inward at the top against a bright sky" } },
+    { "title": "Easy to clean", "description": "Fully turns inward so outer glass can be cleaned without external access.", "photo": { "image": "showcase:windows-tilt-turn/benefit-3", "alt": "A person opening an inward-turning window from inside an apartment", "pos": "40% 50%" } }
+  ],
+  "gallery": [
+    { "image": "showcase:windows-tilt-turn/view-2", "alt": "Close view of a white window handle with a garden beyond", "pos": "65% 50%", "caption": "One handle, two ways to open" },
+    { "image": "showcase:windows-tilt-turn/view-1", "alt": "A window tilted inward at the top, with a blind, in a quiet room", "pos": "50% 40%", "caption": "Tilted for background air" }
   ],
   "designOptions": "Single or twin-sash configurations with the Z-sash tilt-and-turn hardware set.",
   "series": [

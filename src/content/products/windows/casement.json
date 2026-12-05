@@ -4,13 +4,18 @@
   "title": "Casement uPVC Windows",
   "shortName": "Casement",
   "heroImage": "studio:step-arched-windows",
+  "banner": { "image": "showcase:windows-casement/hero", "alt": "A bedroom with white side-hinged windows and a sill lined with plants", "pos": "20% 50%" },
   "whatIsIt": "A side-hinged window that opens outward like a door, sealed on all sides by a continuous compression gasket when closed.",
   "whyChooseIt": "The tightest seal of any window style, which is why it's the go-to choice for busy roads and noisy neighbourhoods — plus it can carry large fixed glass panels for an unbroken view.",
   "idealFor": ["Homes facing busy or noisy streets", "Rooms where you want the largest possible glass view", "Bedrooms and living rooms"],
   "benefits": [
-    { "title": "Tightest seal in the range", "description": "Twin gasket sealing on every edge minimises air and noise leakage." },
-    { "title": "Multi-point locking", "description": "Locks at 2–3 points around the sash for stronger, more even security." },
-    { "title": "Large glass panels", "description": "Supports large fixed panes alongside operable sashes for uninterrupted views." }
+    { "title": "Tightest seal in the range", "description": "Twin gasket sealing on every edge minimises air and noise leakage.", "photo": { "image": "showcase:windows-casement/benefit-1", "alt": "The lower corner of an open white casement window, showing its seals and hinge" } },
+    { "title": "Multi-point locking", "description": "Locks at 2–3 points around the sash for stronger, more even security.", "photo": { "image": "showcase:windows-casement/benefit-2", "alt": "Locking hardware along the edge of an open white window sash" } },
+    { "title": "Large glass panels", "description": "Supports large fixed panes alongside operable sashes for uninterrupted views.", "photo": { "image": "showcase:windows-casement/benefit-3", "alt": "A white bedroom lit by a wide run of large windows" } }
+  ],
+  "gallery": [
+    { "image": "showcase:windows-casement/view-1", "alt": "A kitchen sink beneath white casement windows overlooking greenery", "caption": "In the kitchen, light over the worktop" },
+    { "image": "showcase:windows-casement/view-2", "alt": "A white window with one sash open to a view of the sea", "pos": "32% 50%", "caption": "One sash open to the breeze" }
   ],
   "designOptions": "Single, double or triple sash configurations, with optional fixed panels combined alongside operable sashes.",
   "series": [

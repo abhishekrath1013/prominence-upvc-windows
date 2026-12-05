@@ -1,13 +1,13 @@
 ---
 // "A Window for Every Way of Living." — the client's showroom design: the systems standing on a polished studio floor,
-// three at a time, each mirrored in the floor beneath it. Windows / Doors / All Products filter the row; arrows, swipe and
+// each mirrored in the floor beneath it, three to six at a time as the screen widens. Windows / Doors / All Products filter the row; arrows, swipe and
 // trackpad move along it. Every system is in the HTML, and without JavaScript the row simply scrolls.
 import { Image } from 'astro:assets';
 import { frames, frameList } from '../../data/home';
 
 const renders = import.meta.glob('../../assets/home/range/*.webp', { eager: true, import: 'default' }) as Record<string, any>;
 const render = (n: string) => renders[`../../assets/home/range/${n}.webp`];
-const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
+const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
 ---
 
 <section class="fr" id="frames" data-fr aria-labelledby="fr-title">
@@ -157,12 +157,15 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
   }
 
   .fr__track {
+    --per: 3; /* products in view */
+    --gutter: clamp(3.5rem, 4.5vw, 5rem); /* room for the arrows */
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(100% / 3);
+    grid-auto-columns: calc(100% / var(--per));
     margin: 0 auto;
     padding: 0 0 clamp(1.75rem, 5svh, 3.25rem);
-    max-width: 1380px;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 2400px;
     list-style: none;
     overflow-x: auto;
     overflow-y: hidden;
@@ -188,7 +191,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
   .fr__item[hidden] {
     display: none;
   }
-  /* a filter with fewer than three products stays centred */
+  /* a filter that doesn't fill the row stays centred */
   .fr__track.is-few {
     justify-content: center;
   }
@@ -314,13 +317,34 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
     right: clamp(0.5rem, 1.6vw, 1.5rem);
   }
 
+  @media (min-width: 1200px) {
+    .fr__track {
+      --per: 4;
+    }
+  }
+  @media (min-width: 1536px) {
+    .fr__track {
+      --per: 5;
+    }
+  }
+  @media (min-width: 1900px) {
+    .fr__track {
+      --per: 6;
+    }
+  }
+
   @media (max-width: 1023px) {
     .fr {
       --plinth: clamp(13rem, 34vw, 18rem);
       min-height: 0;
     }
     .fr__track {
-      grid-auto-columns: 50%;
+      --gutter: 0px;
+    }
+  }
+  @media (max-width: 859px) {
+    .fr__track {
+      --per: 2;
     }
   }
   @media (max-width: 640px) {
@@ -329,6 +353,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
     }
     .fr__track {
       grid-auto-columns: 82%;
+      width: 100%;
       scroll-padding-inline: 9%;
       padding-inline: 9%;
     }
@@ -357,6 +382,8 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const sync = () => {
+      const shown = items.filter((it) => !it.hidden);
+      track.classList.toggle('is-few', !!shown[0] && shown.length * shown[0].offsetWidth <= track.clientWidth + 2);
       const room = track.scrollWidth - track.clientWidth;
       arrows.forEach((a) => {
         a.hidden = room < 4;
@@ -378,7 +405,6 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 1023px) 40vw, 340px';
         tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
         items.forEach((it) => (it.hidden = key !== 'all' && it.dataset.frCard !== key));
         const shown = items.filter((it) => !it.hidden);
-        track.classList.toggle('is-few', shown.length < 3);
         track.scrollTo({ left: 0, behavior: 'auto' });
         if (!still) shown.forEach((it, i) => it.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: Math.min(i, 3) * 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
         sync();

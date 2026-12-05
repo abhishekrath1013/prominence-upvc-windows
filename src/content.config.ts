@@ -22,6 +22,9 @@ const seriesVariant = z.object({
   specs: specBlock,
 });
 
+// a photograph on a product page: image key (see data/images.ts), description and where to anchor it when cropped
+const photo = z.object({ image: z.string(), alt: z.string(), pos: z.string().optional() });
+
 const products = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/products' }),
   schema: z.object({
@@ -30,10 +33,12 @@ const products = defineCollection({
     title: z.string(),
     shortName: z.string(),
     heroImage: z.string(),
+    banner: photo,
     whatIsIt: z.string(),
     whyChooseIt: z.string(),
     idealFor: z.array(z.string()),
-    benefits: z.array(z.object({ title: z.string(), description: z.string() })),
+    benefits: z.array(z.object({ title: z.string(), description: z.string(), photo })),
+    gallery: z.array(photo.extend({ caption: z.string() })).length(2),
     designOptions: z.string(),
     series: z.array(seriesVariant),
     certifications: z.array(z.string()),

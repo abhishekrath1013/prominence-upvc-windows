@@ -4,13 +4,18 @@
   "title": "Slide & Fold uPVC Doors",
   "shortName": "Slide & Fold",
   "heroImage": "stock:villa-glass-pool-indoor-outdoor",
+  "banner": { "image": "showcase:doors-slide-fold/hero", "alt": "A wide glazed opening from a living room straight onto a garden terrace", "pos": "55% 50%" },
   "whatIsIt": "A bi-fold panel system where each leaf folds and slides back concertina-style, opening the entire width of the wall.",
   "whyChooseIt": "The only door style that gives you a full 100% opening — when you want indoor and outdoor space to genuinely merge into one room, this is the system that does it.",
   "idealFor": ["Villas connecting living rooms to gardens", "High-rise balcony systems", "Entertaining spaces that open outward"],
   "benefits": [
-    { "title": "100% opening", "description": "Folds completely to one side, removing the barrier between spaces entirely." },
-    { "title": "Weather performance of a casement", "description": "Maintains sealing comparable to casement systems even with multiple folding joints." },
-    { "title": "Built for wind and rain", "description": "Sturdy against heavy winds and rain — installation requires structural analysis for safety." }
+    { "title": "100% opening", "description": "Folds completely to one side, removing the barrier between spaces entirely.", "photo": { "image": "showcase:doors-slide-fold/benefit-1", "alt": "Glazed doors folded back from a room to a covered garden patio" } },
+    { "title": "Weather performance of a casement", "description": "Maintains sealing comparable to casement systems even with multiple folding joints.", "photo": { "image": "showcase:doors-slide-fold/benefit-2", "alt": "A bright room with a run of glazed doors opening to a terrace", "pos": "35% 50%" } },
+    { "title": "Built for wind and rain", "description": "Sturdy against heavy winds and rain — installation requires structural analysis for safety.", "photo": { "image": "showcase:doors-slide-fold/benefit-3", "alt": "A sunroom enclosed by black-framed glass doors under a glazed roof" } }
+  ],
+  "gallery": [
+    { "image": "showcase:doors-slide-fold/view-1", "alt": "A row of white glazed door panels with one leaf standing open", "pos": "55% 50%", "caption": "Leaf by leaf, the wall opens" },
+    { "image": "showcase:doors-slide-fold/view-2", "alt": "A white sunroom with sofas under a glass roof, opening to a terrace", "caption": "Indoors and outdoors, one room" }
   ],
   "designOptions": "Multi-panel folding configurations sized to the opening; structural analysis required before installation.",
   "series": [
