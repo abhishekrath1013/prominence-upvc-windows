@@ -31,17 +31,26 @@ export const hero = {
   ],
 };
 /* ------------------------------------------------------ 1b · trusted by (strip under the hero) */
-// "700+ Fabricators" is from the client's design. The labs are those the content document names as testing the profiles.
+// "700+ Fabricators" is from the client's design. The logos are the brochure's accreditation strip.
+// CONFIRM: that each is current and may be shown, ift Rosenheim, ASTM, UWDMA and ISO 9001:2015 in particular.
+// file: a name in assets/home/certs; height: on screen, set per logo so that they look equal in weight
 export const trusted = {
   lead: 'trusted by',
   count: '700+',
   who: 'Fabricators',
-  labsLabel: 'Profiles tested by',
-  labs: [
-    { name: 'SKZ', note: 'Germany' },
-    { name: 'BSI', note: 'United Kingdom' },
-    { name: 'SGS', note: 'Lead not detected' },
-    { name: 'CIPET', note: 'India' },
+  logosLabel: 'Accreditations, certifications and memberships',
+  logos: [
+    { file: 'bsi', name: 'BSI, United Kingdom', height: 56 },
+    { file: 'skz', name: 'SKZ, Germany', height: 56 },
+    { file: 'ift', name: 'ift Rosenheim', height: 66 },
+    { file: 'astm', name: 'ASTM International', height: 68 },
+    { file: 'sgs', name: 'SGS', height: 44 },
+    { file: 'rohs', name: 'RoHS compliant', height: 68 },
+    { file: 'lead-free', name: 'Lead-free', height: 64 },
+    { file: 'uwdma', name: 'Member, uPVC Windows and Doors Manufacturers Association', height: 68 },
+    { file: 'igbc', name: 'Indian Green Building Council', height: 70 },
+    { file: 'cipet', name: 'CIPET', height: 70 },
+    { file: 'iso', name: 'ISO 9001:2015', height: 64 },
   ],
 };
 

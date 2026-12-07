@@ -1,8 +1,16 @@
 ---
-// The strip under the hero, from the client's design: "trusted by 700+ Fabricators", with a quiet row of names beside it.
-// The design drew placeholder award logos in that row; it carries the independent test labs instead. Swap in real logos
-// here once the client supplies them.
+// The strip under the hero, from the client's design: "trusted by 700+ Fabricators" with a row of logos running off to the
+// right. The logos are the accreditation strip of the uPVC brochure (assets/home/certs, cut from its page 20), kept in
+// their own colours. They drift slowly past; the row stops under the pointer, and stands still (wrapped) for visitors who
+// ask for reduced motion.
+import { Image } from 'astro:assets';
 import { trusted } from '../../data/home';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/certs/*.png', { eager: true });
+const logos = trusted.logos.map((l) => {
+  const src = files[`../../assets/home/certs/${l.file}.png`].default;
+  return { ...l, src, width: Math.round((src.width / src.height) * l.height) };
+});
 ---
 
 <section class="ht" aria-label={`Trusted by ${trusted.count} ${trusted.who}`}>
@@ -12,18 +20,21 @@ import { trusted } from '../../data/home';
       <b>{trusted.count.replace('+', '')}<sup>+</sup> {trusted.who}</b>
     </p>
 
-    <div class="ht__proof" data-hm="ht-fade">
-      <p class="ht__label">{trusted.labsLabel}</p>
-      <ul>
+    <div class="ht__rail" data-hm="ht-fade">
+      <div class="ht__track">
         {
-          trusted.labs.map((l) => (
-            <li>
-              <b>{l.name}</b>
-              <span>{l.note}</span>
-            </li>
+          /* the second copy only closes the loop */
+          [false, true].map((copy) => (
+            <ul aria-label={copy ? undefined : trusted.logosLabel} aria-hidden={copy ? 'true' : undefined}>
+              {logos.map((l) => (
+                <li>
+                  <Image src={l.src} alt={copy ? '' : l.name} width={l.width} height={l.height} densities={[1, 2]} loading="eager" fetchpriority="low" />
+                </li>
+              ))}
+            </ul>
           ))
         }
-      </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -44,11 +55,8 @@ import { trusted } from '../../data/home';
   .ht__wrap {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 2rem clamp(2rem, 6vw, 6rem);
-    max-width: 1440px;
-    margin-inline: auto;
-    padding: clamp(2.25rem, 5.5vw, 4.75rem) clamp(1.25rem, 4.4vw, 3.75rem);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    padding: clamp(2.25rem, 4.6vw, 4rem) 0 clamp(2.25rem, 4.6vw, 4rem) clamp(1.25rem, 4.4vw, 3.75rem);
   }
   .ht__claim {
     flex: none;
@@ -75,56 +83,67 @@ import { trusted } from '../../data/home';
     line-height: 0;
     vertical-align: baseline;
   }
-  .ht__proof {
+  .ht__rail {
     flex: 1;
-    max-width: 52rem;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
   }
-  .ht__label {
-    margin: 0 0 0.9rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #8d96a3;
+  .ht__track {
+    display: flex;
+    width: max-content;
+    animation: ht-drift 45s linear infinite;
   }
-  .ht__proof ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, auto));
-    justify-content: space-between;
-    gap: 1.25rem 1.5rem;
+  .ht__rail:hover .ht__track {
+    animation-play-state: paused;
+  }
+  @keyframes ht-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .ht__track ul {
+    display: flex;
+    align-items: center;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .ht__proof li {
-    padding-left: 0.9rem;
-    border-left: 1px solid #dde1e6;
+  .ht__track li {
+    flex: none;
+    /* padding, not a gap, so the two copies join without a jump */
+    padding-inline: clamp(1.4rem, 2.4vw, 2.25rem);
   }
-  .ht__proof li b {
+  .ht__track img {
     display: block;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.15rem;
-    line-height: 1.2;
-    letter-spacing: 0.1em;
-    color: #7f8893;
-  }
-  .ht__proof li span {
-    display: block;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #8d96a3;
+    max-width: none;
   }
   @media (max-width: 860px) {
     .ht__wrap {
       flex-direction: column;
       align-items: stretch;
-      text-align: left;
+      padding-left: 0;
     }
-    .ht__proof ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ht__claim {
+      padding-inline: 1.25rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ht__rail {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .ht__track {
+      width: auto;
+      animation: none;
+    }
+    .ht__track ul {
+      flex-wrap: wrap;
+      row-gap: 1.5rem;
+    }
+    .ht__track ul[aria-hidden='true'] {
+      display: none;
     }
   }
 </style>
