@@ -427,6 +427,11 @@ html.js:not(.hm-ready) .hh .pn-nav {
   opacity: 0;
 }
 
+/* height of the contact strip above the header (components/layout/TopStrip.astro) */
+:root {
+  --strip: 36px;
+}
+
 /* The hero docks at the top while "Let Life In" slides over it (the aluminium site's stacked scroll). */
 @media (min-width: 1024px) and (min-height: 760px) {
   .hm-stack {

@@ -77,7 +77,7 @@ import { hero } from '../../data/home';
   /* The design is a 1440 × 1037 board. --u is one design pixel: the board is centred and pinned to the floor line, so the
      window, copy and ambassador keep their places against each other at any screen size. */
   .hh {
-    --u: min(calc(100vw / 1440), calc(100svh / 1000));
+    --u: min(calc(100vw / 1440), calc((100svh - var(--strip)) / 1000));
     /* the sentence never drops below a readable size; on small screens that makes it wider than the design draws it, so the
        ambassador steps right by the difference and the raised hand stays clear of the words */
     --sub: max(12px, calc(15.4 * var(--u)));
@@ -88,7 +88,8 @@ import { hero } from '../../data/home';
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    height: 100svh;
+    /* the contact strip above it is part of the first screen */
+    height: calc(100svh - var(--strip));
     min-height: 640px;
     background: #b9b9b4;
     color: var(--color-brand-navy);

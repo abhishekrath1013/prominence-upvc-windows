@@ -1,0 +1,107 @@
+---
+// The contact strip above the header, from the client's design: e-mail on the left, the two numbers on the right, on a
+// blue-to-green band. It is part of the page, so it scrolls away and the bar below it takes the top of the screen.
+// Its height is --strip (global.css), which the home hero takes off its own.
+import { contact } from '../../data/brand';
+
+const phone = '<path d="M5 4h3.5l1.6 4.4-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.500V19a1.500 1.500 0 0 1-1.600 1.500C10.800 20 4 13.200 3.500 5.600A1.500 1.500 0 0 1 5 4Z"/>';
+---
+
+<div class="ts" role="region" aria-label="Contact us">
+  <a class="ts__link" href={`mailto:${contact.email}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17zM4 6l8 6.500L20 6"></path></svg>
+    <span class="ts__mail">{contact.email}</span>
+  </a>
+  <p class="ts__calls">
+    <span class="ts__label">For Enquiries call :</span>
+    <a class="ts__link ts__link--num" href={contact.phoneHref}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={phone}></svg>
+      {contact.phone}
+    </a>
+    <span class="ts__label ts__label--next">Toll Free</span>
+    <a class="ts__link ts__link--num" href={contact.tollFreeHref}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={phone}></svg>
+      {contact.tollFree}
+    </a>
+  </p>
+</div>
+
+<style is:global>
+  .ts {
+    position: relative;
+    z-index: 151;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: var(--strip);
+    padding-inline: clamp(0.75rem, 2vw, 1.625rem);
+    background: linear-gradient(90deg, #09709a, #248f47);
+    font-size: 0.8rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .ts__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: var(--strip);
+    transition: opacity 0.2s;
+  }
+  .ts__link:hover {
+    opacity: 0.78;
+  }
+  .ts__link svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ts__link--num {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .ts__calls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .ts__label {
+    opacity: 0.88;
+  }
+  .ts__label--next {
+    margin-left: 0.9rem;
+  }
+  /* phone: the e-mail folds to its envelope, the numbers stand without their labels */
+  @media (max-width: 700px) {
+    .ts {
+      font-size: 0.72rem;
+    }
+    .ts__mail {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    .ts__label {
+      display: none;
+    }
+    .ts__calls {
+      gap: 0.9rem;
+    }
+    .ts__link {
+      gap: 0.3rem;
+      min-width: 1.5rem;
+    }
+    .ts__link svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+  }
+</style>

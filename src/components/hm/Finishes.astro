@@ -1,0 +1,288 @@
+---
+// "uPVC Laminate Finishes", from the client's design: a woodpecker on a wood-laminate frame at the left edge; beside it
+// the heading, every finish as a round sample in a row that drifts slowly past, and a button to the colour page.
+// The row loops, stops under the pointer or keyboard focus, can be swiped, and has an arrow each side. It does not move
+// by itself for visitors who ask for reduced motion.
+import { Image } from 'astro:assets';
+import bird from '../../assets/home/woodpecker.jpg';
+import { finishes } from '../../data/home';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/finishes/*.jpg', { eager: true });
+const sample = (name: string) => files[`../../assets/home/finishes/${name}.jpg`].default;
+---
+
+<section class="hf" aria-labelledby="hf-title">
+  <div class="hf__art" data-hm="hf-art">
+    <Image src={bird} alt="A great spotted woodpecker on the corner of a window frame with a mahogany wood-grain laminate" widths={[420, 640, 900, 1200]} sizes="(max-width: 860px) 100vw, 40vw" loading="lazy" />
+  </div>
+
+  <div class="hf__body">
+    <h2 id="hf-title" data-hm="hf-fade"><b>{finishes.title[0]}</b> {finishes.title[1]}</h2>
+    <p class="hf__sub" data-hm="hf-fade">{finishes.sub}</p>
+
+    <div class="hf__row" data-hm="hf-fade" data-finish-row>
+      <button type="button" class="hf__arrow" aria-label="Previous finishes" data-finish-step="-1">←</button>
+      <div class="hf__window" data-finish-window>
+        <div class="hf__track" data-finish-track>
+          {
+            /* the second copy only closes the loop */
+            [false, true].map((copy) => (
+              <ul aria-label={copy ? undefined : finishes.listLabel} aria-hidden={copy ? 'true' : undefined}>
+                {finishes.list.map((f) => (
+                  <li>
+                    <Image src={sample(f.file)} alt="" width={112} height={112} densities={[1, 2]} loading="eager" fetchpriority="low" draggable="false" />
+                    <span>{f.name}</span>
+                  </li>
+                ))}
+              </ul>
+            ))
+          }
+        </div>
+      </div>
+      <button type="button" class="hf__arrow" aria-label="More finishes" data-finish-step="1">→</button>
+    </div>
+
+    <a class="hf__cta" href={finishes.cta.href} data-hm="hf-fade">{finishes.cta.label} <i aria-hidden="true">→</i></a>
+  </div>
+</section>
+
+<script>
+  const SPEED = 16; // px a second: about one sample every eight seconds
+
+  document.querySelectorAll<HTMLElement>('[data-finish-row]').forEach((row) => {
+    const view = row.querySelector<HTMLElement>('[data-finish-window]')!;
+    const track = row.querySelector<HTMLElement>('[data-finish-track]')!;
+    const first = track.querySelector('ul')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x = 0; // how far the row has travelled
+    let pending = 0; // what an arrow press still has to cover
+    let last = 0;
+    let frame = 0;
+    let hover = false;
+    let focus = false;
+    let dragFrom: number | null = null;
+
+    const place = () => {
+      const loop = first.offsetWidth;
+      if (loop) x = ((x % loop) + loop) % loop;
+      track.style.transform = `translate3d(${-x}px, 0, 0)`;
+    };
+    const tick = (now: number) => {
+      const dt = Math.min(now - (last || now), 50);
+      last = now;
+      if (pending) {
+        const step = still || Math.abs(pending) < 0.5 ? pending : pending * Math.min(dt / 130, 1);
+        pending -= step;
+        x += step;
+      } else if (!still && !hover && !focus && dragFrom === null) {
+        x += (SPEED * dt) / 1000;
+      }
+      place();
+      frame = requestAnimationFrame(tick);
+    };
+    // only run while the row is on screen
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    }).observe(row);
+
+    row.querySelectorAll<HTMLButtonElement>('[data-finish-step]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const item = first.firstElementChild as HTMLElement;
+        pending += Number(button.dataset.finishStep) * item.offsetWidth * 2;
+      })
+    );
+    view.addEventListener('pointerenter', (e) => (hover = e.pointerType === 'mouse'));
+    view.addEventListener('pointerleave', () => (hover = false));
+    row.addEventListener('focusin', (e) => (focus = (e.target as HTMLElement).matches(':focus-visible')));
+    row.addEventListener('focusout', () => (focus = false));
+    view.addEventListener('pointerdown', (e) => {
+      dragFrom = e.clientX;
+      pending = 0;
+      view.setPointerCapture(e.pointerId);
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (dragFrom === null) return;
+      x += dragFrom - e.clientX;
+      dragFrom = e.clientX;
+      place();
+    });
+    const drop = () => (dragFrom = null);
+    view.addEventListener('pointerup', drop);
+    view.addEventListener('pointercancel', drop);
+  });
+</script>
+
+<style is:global>
+  .hf {
+    --art: clamp(25rem, 38vw, 36rem);
+    display: grid;
+    grid-template-columns: var(--art) minmax(0, 1fr);
+    align-items: stretch;
+    background: #fff;
+  }
+  /* the frame runs off the left and bottom edges, so the picture is anchored to that corner */
+  .hf__art {
+    position: relative;
+    min-height: calc(var(--art) * 1.2);
+    overflow: hidden;
+  }
+  .hf__art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 40%;
+  }
+  .hf__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 3rem clamp(1rem, 3vw, 3rem);
+    text-align: center;
+  }
+  .hf .hf__body h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: #0b1f4d;
+  }
+  .hf h2 b {
+    font-weight: 600;
+  }
+  .hf__sub {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    line-height: 1.5;
+    text-wrap: balance;
+    color: #0b1f4d;
+  }
+
+  .hf__row {
+    --item: clamp(6.5rem, 8.4vw, 8rem);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+    max-width: calc(var(--item) * 6 + 5rem);
+    margin-top: clamp(2.25rem, 3.6vw, 3.25rem);
+  }
+  .hf__arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: calc(var(--item) * 0.43 - 0.6rem);
+    border: 0;
+    border-radius: 999px;
+    background: #eef4f8;
+    font-size: 1rem;
+    color: #0b5c86;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .hf__arrow:hover {
+    background: #0e6b98;
+    color: #fff;
+  }
+  .hf__window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding-block: 0.6rem;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4.5rem, #000 calc(100% - 4.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4.5rem, #000 calc(100% - 4.5rem), transparent);
+  }
+  .hf__window:active {
+    cursor: grabbing;
+  }
+  .hf__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .hf__track ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hf__track li {
+    flex: none;
+    width: var(--item);
+    padding-inline: 0.45rem;
+  }
+  .hf__track img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.08),
+      0 10px 18px -10px rgb(13 31 45 / 0.45);
+    transition: scale 0.3s var(--ease-smooth);
+  }
+  .hf__track li:hover img {
+    scale: 1.07;
+  }
+  .hf__track span {
+    display: block;
+    margin-top: 0.8rem;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    line-height: 1.35;
+    text-wrap: balance;
+    color: #0b1f4d;
+  }
+
+  .hf__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: min(100%, 13.5rem);
+    min-height: 3.35rem;
+    margin-top: clamp(2.25rem, 3.4vw, 3rem);
+    border-radius: 4px;
+    background: #0e6b98;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    transition: background-color 0.2s;
+  }
+  .hf__cta:hover {
+    background: #0a5679;
+  }
+  .hf__cta i {
+    font-style: normal;
+  }
+
+  @media (max-width: 860px) {
+    .hf {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* tall enough for the whole bird; still against the left edge, where the frame runs off */
+    .hf__art {
+      min-height: 0;
+      width: min(100%, 36rem);
+      aspect-ratio: 3 / 3.3;
+    }
+    .hf__body {
+      padding: 2.5rem 0.75rem 3.5rem;
+    }
+  }
+</style>

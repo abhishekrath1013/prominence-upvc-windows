@@ -219,6 +219,43 @@ export const frameList = [
   },
 ] as const;
 
+/* ------------------------------------------------------ 3b · laminate finishes */
+// Heading, line and button are from the client's design. file: a name in assets/home/finishes.
+// The seven marked "brochure" carry the laminates brochure's names and samples. The other sixteen are the samples on
+// prominance.com's laminates page, which prints no names, so theirs only describe what the sample looks like.
+// CONFIRM: the official list. The client's mockup shows names such as "Woodec Oak Malt" and "Black Smooth 2".
+export const finishes = {
+  title: ['uPVC', 'Laminate Finishes'],
+  sub: 'Explore our premium colour options and bring your windows to life.',
+  cta: { label: 'Explore', href: '/colours/' },
+  listLabel: 'Laminate finishes',
+  list: [
+    { file: 'dark-oak', name: 'Dark Oak' }, // brochure
+    { file: 'light-oak', name: 'Light Oak' },
+    { file: 'anthracite-grey', name: 'Anthracite Grey' }, // brochure
+    { file: 'golden-oak', name: 'Golden Oak' }, // brochure
+    { file: 'fx-black', name: 'FX Black' }, // brochure
+    { file: 'silver-brush', name: 'Silver Brush' }, // brochure
+    { file: 'walnut', name: 'Walnut' }, // brochure
+    { file: 'white-oak', name: 'White Oak' },
+    { file: 'mahogany', name: 'Mahogany' }, // brochure
+    { file: 'slate-grey', name: 'Slate Grey' },
+    { file: 'cherry', name: 'Cherry' },
+    { file: 'grey-oak', name: 'Grey Oak' },
+    { file: 'wine-red', name: 'Wine Red' },
+    { file: 'teak', name: 'Teak' },
+    { file: 'pebble-grey', name: 'Pebble Grey' },
+    { file: 'amber-oak', name: 'Amber Oak' },
+    { file: 'royal-blue', name: 'Royal Blue' },
+    { file: 'smoked-grey', name: 'Smoked Grey' },
+    { file: 'sandstone', name: 'Sandstone' },
+    { file: 'chestnut', name: 'Chestnut' },
+    { file: 'brushed-graphite', name: 'Brushed Graphite' },
+    { file: 'olive-brown', name: 'Olive Brown' },
+    { file: 'taupe-grey', name: 'Taupe Grey' },
+  ],
+};
+
 /* ------------------------------------------- 4 · statement + factory (new copy) */
 export const craft = {
   statement: ['From powder', 'to profile.', 'One roof.', 'One standard.'],

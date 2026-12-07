@@ -59,8 +59,11 @@ const isActive = (href: string) => path.startsWith(href);
   }
   /* every other page: a frosted white bar that tucks away while you read downwards (motion.ts toggles .is-hidden) */
   .pn-nav--page {
-    position: fixed;
-    inset: 0 0 auto 0;
+    /* sticky, not fixed: it starts under the contact strip and takes the top once that has scrolled away. The negative
+       margin lets the page run up behind it as it did before. */
+    position: sticky;
+    top: 0;
+    margin-bottom: -76px;
     height: 76px;
     background: rgb(255 255 255 / 0.86);
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
@@ -140,6 +143,9 @@ const isActive = (href: string) => path.startsWith(href);
     .pn-nav--page {
       grid-template-columns: auto 1fr;
       height: 72px;
+    }
+    .pn-nav--page {
+      margin-bottom: -72px;
     }
     .pn-nav__links {
       display: none;

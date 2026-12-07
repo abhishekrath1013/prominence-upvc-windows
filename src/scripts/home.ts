@@ -71,6 +71,9 @@ function init() {
 
   gsap.set('[data-reveal]', { opacity: 0, y: 30 });
 
+  gsap.set(hm('hf-fade'), { opacity: 0, y: 26 });
+  gsap.set(hm('hf-art'), { opacity: 0, x: -50 });
+
   gsap.set(hm('hp-line'), { yPercent: 118 });
   gsap.set(hm('hp-fade'), { opacity: 0, y: 24 });
   gsap.set(hm('hp-factory'), { clipPath: 'inset(0% 0% 100% 0%)' });
@@ -139,6 +142,17 @@ function init() {
   reveal($$('.fr')[0], (tl) => {
     tl.to('[data-reveal]', { opacity: 1, y: 0, duration: 1.2, stagger: 0.09, ease: EASE_SOFT }, 0);
   }, 'top 70%', 'bottom top');
+
+  /* ---------------- laminate finishes ---------------- */
+  reveal(
+    $$('.hf')[0],
+    (tl) => {
+      tl.to(hm('hf-art'), { opacity: 1, x: 0, duration: 1.5, ease: EASE_SOFT }, 0)
+        .to(hm('hf-fade'), { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: EASE_SOFT }, 0.2);
+    },
+    'top 72%',
+    'bottom top'
+  );
 
   /* ---------------- statement + factory ---------------- */
   reveal($$('.hp')[0], (tl) => {
