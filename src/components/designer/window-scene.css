@@ -43,16 +43,11 @@
 .wn-model {
   filter: brightness(0.99) sepia(0.06);
 }
-/* the head and sides of the wall's opening shade the window a little */
-.wn__scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* the unit sits straight on the wall, with only its own soft shadow */
+.wn__view {
   box-shadow:
-    inset 0 0 0 1px rgb(70 52 36 / 0.22),
-    inset 0 calc(var(--mm) * 9) calc(var(--mm) * 18) calc(var(--mm) * -4) rgb(70 52 36 / 0.26),
-    inset calc(var(--mm) * 6) 0 calc(var(--mm) * 14) calc(var(--mm) * -4) rgb(70 52 36 / 0.14);
+    0 0 0 1px rgb(70 52 36 / 0.2),
+    0 0.5cqw 1.8cqw rgb(70 52 36 / 0.3);
 }
 
 /* profiles: painted on canvases over a backing of the same colour */
@@ -73,6 +68,9 @@
 }
 .wn-sash--front {
   box-shadow: calc(var(--mm) * -12) 0 calc(var(--mm) * 20) rgb(0 0 0 / 0.3);
+}
+.wn-sash--rightward {
+  box-shadow: calc(var(--mm) * 12) 0 calc(var(--mm) * 20) rgb(0 0 0 / 0.3);
 }
 /* placed and sized by open-leaves.ts: it may reach past the frame */
 .wn__scene .wn-solid {

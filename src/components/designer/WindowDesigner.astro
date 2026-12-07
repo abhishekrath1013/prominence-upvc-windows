@@ -1,20 +1,19 @@
 ---
 // "… uPVC Windows Designs" on the product pages, as drawn in the client's casement page design: a bright living room with
 // the window or door on the left and a frosted control panel on the right. The unit itself is live
-// (scripts/designer/designer.ts), ported from the Prominance aluminium site's designer: type, finish, frame width,
-// open / close and reset.
+// (scripts/designer/designer.ts), ported from the Prominance aluminium site's designer: type, finish, configuration
+// (how many panels or doors, data/windowTypes.ts), open / close and reset.
 //
-// Layers, bottom to top: the room photograph (assets/designer/room.jpg), the city view and the drawn window in the wall's
-// opening, and the arm of the sofa (sofa.png), which stands in front of the window. The door scene is the same room with
-// the window taken out of its wall (room-door.jpg) and a view from a balcony (view-door.jpg). The room is the photograph
-// from the client's design, upscaled with Magnific; the views, the handle and the window photographed in each finish
-// (assets/designer/profiles, which the live window is painted from) were made with Magnific.
+// Layers, bottom to top: the room photograph (assets/designer/room-door.jpg), the city view and the drawn window or door
+// unit, straight on the wall, and the sofa (sofa.png), which stands in front of it. The room is the photograph from the
+// client's design with the window and its casing taken out of the wall (room-door.jpg, used by both scenes), upscaled with
+// Magnific; the views, the handle, the sofa cut-out and the window photographed in each finish (assets/designer/profiles,
+// which the live unit is painted from) were made with Magnific.
 // Positions are in the design's own units: its section is 1326 x 823.5, and --s is one of those units on screen.
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import './window-scene.css';
-import roomWindow from '../../assets/designer/room.jpg';
-import roomDoor from '../../assets/designer/room-door.jpg';
+import room from '../../assets/designer/room-door.jpg';
 import viewWindow from '../../assets/designer/view.jpg';
 import viewDoor from '../../assets/designer/view-door.jpg';
 import sofa from '../../assets/designer/sofa.png';
@@ -22,7 +21,7 @@ import handle from '../../assets/designer/handle.webp';
 import handlePlate from '../../assets/designer/handle-plate.webp';
 import handleLever from '../../assets/designer/handle-lever.webp';
 import { resolveImage } from '../../data/images';
-import { types, scenes, finishIds, FRAME, START_FINISH, type SceneKey, type TypeKey } from '../../data/windowTypes';
+import { types, layouts, layoutLabel, placeUnit, finishIds, START_FINISH, type Layout, type SceneKey, type TypeKey } from '../../data/windowTypes';
 
 interface Props {
   eyebrow: string;
@@ -37,9 +36,41 @@ interface Props {
 const { eyebrow, title, system, scene = 'window', offer = ['sliding', 'casement', 'fold', 'fixed'], start = 'casement' } = Astro.props;
 const door = scene === 'door';
 const unit = door ? 'door' : 'window';
-const room = door ? roomDoor : roomWindow;
 const view = door ? viewDoor : viewWindow;
-const size = scenes[scene];
+const first = layouts[scene][start].list[layouts[scene][start].start];
+const place = placeUnit(scene, first);
+
+/** a small drawing of a configuration, with the way each panel moves */
+function drawing(type: TypeKey, l: Layout) {
+  const n = l.panels.length;
+  const W = Math.min(56, Math.max(15, (30 * l.w) / place.h));
+  const x0 = 32 - W / 2;
+  const p = (W - 3) / n;
+  const f = (v: number) => +v.toFixed(2);
+  let d = `<rect x="${f(x0)}" y="3" width="${f(W)}" height="30"/>`;
+  [...l.panels].forEach((kind, i) => {
+    const x = x0 + 1.5 + i * p;
+    const mid = x + p / 2;
+    d += `<rect class="pane" x="${f(x + 0.4)}" y="4.8" width="${f(p - 0.8)}" height="26.4"/>`;
+    let way = 0;
+    if (type === 'casement') way = kind === 'L' ? -1 : kind === 'R' ? 1 : 0;
+    if (type === 'sliding') way = Math.sign(n > 3 ? (i < n / 2 ? -i : n - 1 - i) : -i);
+    if (type === 'tilt' && kind !== 'F') {
+      way = kind === 'T' ? 1 : -1;
+      d += `<path class="faint" d="M${f(x + 0.8)} 30.6 ${f(mid)} 5.4 ${f(x + p - 0.8)} 30.6"/>`;
+    }
+    if (type === 'fold') {
+      const [a, b] = i % 2 ? [x + p - 1, x + 1] : [x + 1, x + p - 1];
+      d += `<path class="faint" d="M${f(a)} 5.6 ${f(b)} 18 ${f(a)} 30.4"/>`;
+    }
+    if (way) {
+      const len = Math.min(p * 0.62, 8);
+      const tip = mid + (way * len) / 2;
+      d += `<path class="way" d="M${f(mid - (way * len) / 2)} 18H${f(tip)}m${f(-way * 2)} -2 ${f(way * 2)} 2 ${f(-way * 2)} 2"/>`;
+    }
+  });
+  return d;
+}
 
 // the window photographed in each finish, and its average colour, shown while the photograph loads
 const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/designer/profiles/*.webp', { eager: true });
@@ -65,11 +96,10 @@ const finishes = await Promise.all(
     };
   })
 );
-const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
 ---
 
 <section class={`cwd${door ? ' cwd--door' : ''}`} aria-labelledby="cwd-title">
-  <div class="cw" data-cw data-cw-scene={scene} data-cw-start={start} data-cw-handle={handle.src} data-cw-plate={handlePlate.src} data-cw-lever={handleLever.src}>
+  <div class="cw" data-cw data-cw-scene={scene} data-cw-start={start} data-cw-handle={handle.src} data-cw-plate={handlePlate.src} data-cw-lever={handleLever.src} style={`--unit-w:${place.width.toFixed(1)};--unit-l:${place.left.toFixed(1)};--unit-base:${place.base}`}>
     <header class="cw__head">
       <p class="cw__eyebrow">{eyebrow}</p>
       <h2 id="cwd-title">{title}</h2>
@@ -79,7 +109,7 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
       <div class="cw__photo">
         <Image src={room} alt="" class="cw__room" widths={[1280, 1920, 2560, 3840]} sizes="(max-width: 700px) 370vw, (max-width: 1099px) 200vw, 166vw" quality={84} loading="lazy" />
         <div class="cw__win">
-          <div class="wn" data-wn style={`--wn-w:${size.w};--wn-h:${size.h}`}>
+          <div class="wn" data-wn style={`--wn-w:${first.w};--wn-h:${place.h}`}>
             <div class="wn__scene" aria-hidden="true">
               <div class="wn__view">
                 <Image src={view} alt="" widths={[700, 1100, 1600]} sizes="(max-width: 700px) 85vw, 45vw" quality={86} loading="lazy" />
@@ -88,7 +118,7 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
             </div>
           </div>
         </div>
-        {!door && <Image src={sofa} alt="" class="cw__sofa" loading="lazy" />}
+        <Image src={sofa} alt="" class="cw__sofa" widths={[700, 1163]} sizes="(max-width: 700px) 115vw, 55vw" loading="lazy" />
       </div>
     </div>
 
@@ -143,11 +173,19 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
         }
       </div>
 
-      <div class="cw__width">
-        <label class="cw__cap" for="cw-frame">Frame width</label>
-        <span class="cw__figure" data-cw-width>{FRAME.start} mm</span>
-      </div>
-      <input id="cw-frame" class="cw-range" type="range" min={FRAME.min} max={FRAME.max} step="1" value={FRAME.start} style={`--fill:${fill}%`} autocomplete="off" data-cw-frame />
+      <p class="cw__cap cw__cap--layout">Configuration</p>
+      {
+        offer.map((key) => (
+          <div class="cw-layouts" role="group" aria-label={`${types[key].label} configuration`} data-cw-layouts={key} hidden={key !== start}>
+            {layouts[scene][key].list.map((l, i) => (
+              <button type="button" class="cw-lay" data-cw-layout aria-pressed={i === layouts[scene][key].start ? 'true' : 'false'}>
+                <svg viewBox="0 0 64 36" aria-hidden="true" set:html={drawing(key, l)} />
+                <span>{layoutLabel(scene, l)}</span>
+              </button>
+            ))}
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -184,39 +222,27 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
     height: 100%;
     max-width: none;
   }
+  /* the unit stands on its sill or floor line; --unit-l and --unit-w (set per configuration) place it along the wall */
   .cw__win {
     position: absolute;
-    left: calc(618.9 * var(--s));
-    top: calc(216.6 * var(--s));
-    width: calc(501.4 * var(--s));
+    left: calc(var(--unit-l) * var(--s));
+    bottom: calc((823.5 - var(--unit-base)) * var(--s));
+    width: calc(var(--unit-w) * var(--s));
   }
   .cw__sofa {
     position: absolute;
-    left: calc(1029.3 * var(--s));
-    top: calc(514.7 * var(--s));
-    width: calc(114.4 * var(--s));
-    height: calc(102.9 * var(--s));
+    left: calc(1024.8 * var(--s));
+    top: calc(505 * var(--s));
+    width: calc(665.1 * var(--s));
+    height: calc(240.2 * var(--s));
     max-width: none;
     pointer-events: none;
   }
-
-  /* the door stands on the floor, in a plain reveal in the same wall */
-  .cwd--door .cw__win {
-    left: calc(604 * var(--s));
-    top: calc(215 * var(--s));
-    width: calc(418 * var(--s));
-  }
-  .cwd--door .cw__win::before {
-    content: '';
-    position: absolute;
-    inset: calc(-8 * var(--s)) calc(-8 * var(--s)) 0;
-    border: solid;
-    border-width: calc(8 * var(--s)) calc(8 * var(--s)) 0;
-    border-color: #cbbfb2 #ece4dc #ece4dc #d8cdc1;
-    box-shadow: 0 0 calc(10 * var(--s)) rgb(90 70 50 / 0.18);
-  }
   .cwd--door .wn__view img {
     object-position: 50% 100%;
+    /* a narrow door would show the whole height of the view, up to the soffit at its top: draw it a little large */
+    scale: 1.09;
+    transform-origin: 50% 100%;
   }
 
   /* the heading, on the ceiling */
@@ -249,7 +275,7 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
     position: absolute;
     z-index: 3;
     left: calc(50cqw + 56.1 * var(--s));
-    top: calc(247 * var(--s));
+    top: calc(226 * var(--s));
     box-sizing: border-box;
     width: calc(535 * var(--p));
     padding: calc(11 * var(--p)) calc(14 * var(--p)) calc(15 * var(--p)) calc(11 * var(--p));
@@ -416,66 +442,64 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
     box-shadow: 0 0 0 calc(2.4 * var(--p)) #fff, 0 calc(5 * var(--p)) calc(11 * var(--p)) rgb(0 0 0 / 0.3);
   }
 
-  /* frame width */
-  .cw__width {
+  /* configuration: a small drawing of each way the unit can be divided */
+  .cw__cap--layout {
+    margin-top: calc(16 * var(--p)) !important;
+  }
+  .cw-layouts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(8 * var(--p));
+    margin-top: calc(9 * var(--p));
+  }
+  .cw-layouts[hidden] {
+    display: none;
+  }
+  .cw-lay {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    height: calc(12 * var(--p));
-    margin-top: calc(17 * var(--p));
-  }
-  .cw__figure {
-    font-size: calc(14 * var(--p));
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-  .cw-range {
-    --thumb: calc(18 * var(--p));
-    --line: max(2px, 3 * var(--p));
-    display: block;
-    width: 100%;
-    height: calc(18 * var(--p));
-    margin: calc(9 * var(--p)) 0 0;
-    background: transparent;
+    gap: calc(3 * var(--p));
+    padding: calc(6 * var(--p)) 0 calc(5 * var(--p));
+    border-radius: calc(12 * var(--p));
+    font-size: max(10px, 11 * var(--p));
+    line-height: 1.25;
+    font-weight: 500;
+    color: #fff;
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
     cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    touch-action: pan-y; /* a vertical swipe that starts on the slider still scrolls the page */
+    transition: background-color 0.3s ease;
   }
-  .cw-range::-webkit-slider-runnable-track {
-    height: var(--line);
-    border-radius: 99px;
-    background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.32) var(--fill));
+  .cw-lay:hover:not([aria-pressed='true']) {
+    background: rgb(255 255 255 / 0.16);
   }
-  .cw-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: var(--thumb);
-    height: var(--thumb);
-    margin-top: calc((var(--line) - var(--thumb)) / 2);
-    border: 0;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  .cw-lay[aria-pressed='true'] {
+    background: rgb(40 45 50 / 0.95);
+    box-shadow: inset 0 0 0 1.5px #fff;
   }
-  .cw-range::-moz-range-track {
-    height: 3px;
-    border-radius: 99px;
-    background: rgb(255 255 255 / 0.32);
+  .cw-lay svg {
+    width: calc(64 * var(--p));
+    max-width: 100%;
+    height: calc(36 * var(--p));
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-  .cw-range::-moz-range-progress {
-    height: 3px;
-    border-radius: 99px;
-    background: #fff;
+  .cw-lay .pane {
+    fill: rgb(255 255 255 / 0.12);
+    stroke-width: 0.7;
   }
-  .cw-range::-moz-range-thumb {
-    width: var(--thumb);
-    height: var(--thumb);
-    border: 0;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  .cw-lay .faint {
+    stroke-width: 0.55;
+    opacity: 0.65;
   }
-  .cw :is(.cw-seg__btn, .cw-swatch, .cw-btn, .cw-range):focus-visible {
+  .cw-lay .way {
+    stroke-width: 1.2;
+  }
+  .cw :is(.cw-seg__btn, .cw-swatch, .cw-btn, .cw-lay):focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
@@ -525,14 +549,13 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
     }
     .cw__photo {
       top: calc(-165 * var(--s));
-      left: calc(-579.8 * var(--s));
+      left: calc((290 - var(--unit-l) - var(--unit-w) / 2) * var(--s));
     }
     .cwd--door .cw__scene {
       height: calc(520 * var(--s));
     }
     .cwd--door .cw__photo {
       top: calc(-190 * var(--s));
-      left: calc(-523 * var(--s));
     }
     .cw__bar {
       margin-inline: 12px;
