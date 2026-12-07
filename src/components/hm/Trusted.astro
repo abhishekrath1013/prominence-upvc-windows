@@ -1,0 +1,130 @@
+---
+// The strip under the hero, from the client's design: "trusted by 700+ Fabricators", with a quiet row of names beside it.
+// The design drew placeholder award logos in that row; it carries the independent test labs instead. Swap in real logos
+// here once the client supplies them.
+import { trusted } from '../../data/home';
+---
+
+<section class="ht" aria-label={`Trusted by ${trusted.count} ${trusted.who}`}>
+  <div class="ht__wrap">
+    <p class="ht__claim" data-hm="ht-fade">
+      <span>{trusted.lead}</span>
+      <b>{trusted.count.replace('+', '')}<sup>+</sup> {trusted.who}</b>
+    </p>
+
+    <div class="ht__proof" data-hm="ht-fade">
+      <p class="ht__label">{trusted.labsLabel}</p>
+      <ul>
+        {
+          trusted.labs.map((l) => (
+            <li>
+              <b>{l.name}</b>
+              <span>{l.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .ht {
+    position: relative;
+    /* with the section below, this slides over the pinned hero */
+    z-index: 2;
+    background: #fff;
+    box-shadow: 0 -30px 60px -30px rgb(13 31 45 / 0.22);
+  }
+  .ht ~ .hc {
+    box-shadow:
+      0 -1px 0 rgb(15 36 65 / 0.06),
+      0 -14px 30px -22px rgb(13 31 45 / 0.22);
+  }
+  .ht__wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(2.25rem, 5.5vw, 4.75rem) clamp(1.25rem, 4.4vw, 3.75rem);
+  }
+  .ht__claim {
+    flex: none;
+    margin: 0;
+    color: #35688f;
+  }
+  .ht__claim span {
+    display: block;
+    font-size: 0.9rem;
+  }
+  .ht__claim b {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: clamp(1.4rem, 1.8vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .ht__claim sup {
+    position: relative;
+    top: -0.4em;
+    margin-left: 0.04em;
+    font-size: 0.65em;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+  .ht__proof {
+    flex: 1;
+    max-width: 52rem;
+  }
+  .ht__label {
+    margin: 0 0 0.9rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8d96a3;
+  }
+  .ht__proof ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: space-between;
+    gap: 1.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ht__proof li {
+    padding-left: 0.9rem;
+    border-left: 1px solid #dde1e6;
+  }
+  .ht__proof li b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    color: #7f8893;
+  }
+  .ht__proof li span {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8d96a3;
+  }
+  @media (max-width: 860px) {
+    .ht__wrap {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+    }
+    .ht__proof ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

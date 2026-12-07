@@ -30,6 +30,21 @@ export const hero = {
     { icon: 'thickness', value: '2.3 – 2.5', unit: 'mm', label: 'Profile wall thickness' }, // CONFIRM: from the existing site, not the brochure
   ],
 };
+/* ------------------------------------------------------ 1b · trusted by (strip under the hero) */
+// "700+ Fabricators" is from the client's design. The labs are those the content document names as testing the profiles.
+export const trusted = {
+  lead: 'trusted by',
+  count: '700+',
+  who: 'Fabricators',
+  labsLabel: 'Profiles tested by',
+  labs: [
+    { name: 'SKZ', note: 'Germany' },
+    { name: 'BSI', note: 'United Kingdom' },
+    { name: 'SGS', note: 'Lead not detected' },
+    { name: 'CIPET', note: 'India' },
+  ],
+};
+
 /* ------------------------------------------------ 2 · Let Life In (APPROVED) */
 // Heading and intro are the approved doc copy; the shorter card copy follows the client's redesign of this section.
 // photo: a name in assets/home/comfort. layout: where the card sits in the three-column arrangement.

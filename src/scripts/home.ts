@@ -62,6 +62,8 @@ function init() {
   gsap.set(hm('hero-srk'), { opacity: 0, yPercent: 7, scale: 1.04 });
   gsap.set('.hh .pn-nav', { opacity: 0, y: -18 });
 
+  gsap.set(hm('ht-fade'), { opacity: 0, y: 20 });
+
   gsap.set(hm('uq-line'), { yPercent: 118 });
   gsap.set(hm('uq-card'), { opacity: 0, y: 28 });
   gsap.set(hm('uq-panel'), { opacity: 0, y: 70 });
@@ -112,6 +114,16 @@ function init() {
         'bottom 8%'
       );
     })
+  );
+
+  /* ---------------- trusted by: a short strip, so it comes in as soon as it shows ---------------- */
+  reveal(
+    $$('.ht')[0],
+    (tl) => {
+      tl.to(hm('ht-fade'), { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, ease: EASE_SOFT }, 0);
+    },
+    'top 94%',
+    'bottom top'
   );
 
   /* ---------------- let life in ---------------- */

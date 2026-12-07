@@ -1,11 +1,12 @@
 ---
 // Home page — the aluminium site's homepage structure, rebuilt for uPVC in a light theme:
-//   hero (+ proof strip) → "Let Life In. Keep the Worries Out." → frame collection (brochure sections) → statement + factory
+//   hero (+ proof strip) → trusted by 700+ fabricators → "Let Life In. Keep the Worries Out." → frame collection (brochure sections) → statement + factory
 //   → 20-year warranty → in-house expertise → every component has a purpose → tested to the limit → contact
 //   → footer (BaseLayout)
 // Copy lives in src/data/home.ts (sourced from docs/Prominance-Website-Content.docx and the brochures).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/hm/Hero.astro';
+import Trusted from '../components/hm/Trusted.astro';
 import Comfort from '../components/hm/Comfort.astro';
 import Frames from '../components/hm/Frames.astro';
 import Craft from '../components/hm/Craft.astro';
@@ -24,6 +25,7 @@ import Contact from '../components/hm/Contact.astro';
   <!-- Stacked scroll only here: the hero stays docked while "Let Life In" slides over it. Everything else scrolls normally. -->
   <div class="hm-stack">
     <Hero />
+    <Trusted />
     <Comfort />
   </div>
   <Frames />
