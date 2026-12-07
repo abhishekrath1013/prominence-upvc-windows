@@ -3,8 +3,8 @@ import { gsap, ScrollTrigger } from '../utils/smooth';
 /* ==========================================================================
    Home page — reveals, in the style of the aluminium homepage.
    Elements opt in with data-hm="<section>-<part>" (see src/components/hm). Each reveal plays every time its section
-   scrolls into view and winds back as it scrolls away. The stacking (the pinned hero receding while the next section
-   slides over it) is initStack().
+   scrolls into view and winds back as it scrolls away; the hero alone plays once and stays. The stacking (the pinned
+   hero receding while the next section slides over it) is initStack().
    Nothing here runs under prefers-reduced-motion; the page is fully visible without it.
    ========================================================================== */
 
@@ -95,24 +95,20 @@ function init() {
   // now let the CSS stop hiding things; gsap owns the opacity from here
   root.classList.add('hm-ready');
 
-  /* ---------------- hero: plays on load, and again whenever you scroll back up to it ---------------- */
-  const heroEl = $$('.hh')[0];
+  /* ---------------- hero: plays once on load and then stays ---------------- */
+  // No scroll trigger here: the hero is sticky, so while it is docked a trigger measures it where it is stuck, not where
+  // it belongs, and winds it away just as the visitor arrives back at the top.
   // wait for the webfont so the masked lines measure correctly
   (document.fonts?.ready ?? Promise.resolve()).then(() =>
     requestAnimationFrame(() => {
-      reveal(
-        heroEl,
-        (tl) => {
-          tl.to(hm('hero-bg'), { scale: 1, duration: 3, ease: 'power3.out' }, 0)
-            .to('.hh .pn-nav', { opacity: 1, y: 0, duration: 1.4 }, 0.3)
-            .to(hm('hero-srk'), { opacity: 1, yPercent: 0, scale: 1, duration: 2.2, ease: EASE_SOFT }, 0.5)
-            .to(hm('hero-line'), { yPercent: 0, duration: 1.6, stagger: 0.14 }, 0.45)
-            .to(hm('hero-fade'), { opacity: 1, y: 0, duration: 1.3, stagger: 0.14, ease: EASE_SOFT }, 0.9)
-            .to(hm('hero-proof'), { opacity: 1, y: 0, duration: 1.4, ease: EASE_SOFT }, 1.4);
-        },
-        'top 60%',
-        'bottom 8%'
-      );
+      gsap
+        .timeline({ defaults: { ease: EASE_OUT } })
+        .to(hm('hero-bg'), { scale: 1, duration: 3, ease: 'power3.out' }, 0)
+        .to('.hh .pn-nav', { opacity: 1, y: 0, duration: 1.4 }, 0.3)
+        .to(hm('hero-srk'), { opacity: 1, yPercent: 0, scale: 1, duration: 2.2, ease: EASE_SOFT }, 0.5)
+        .to(hm('hero-line'), { yPercent: 0, duration: 1.6, stagger: 0.14 }, 0.45)
+        .to(hm('hero-fade'), { opacity: 1, y: 0, duration: 1.3, stagger: 0.14, ease: EASE_SOFT }, 0.9)
+        .to(hm('hero-proof'), { opacity: 1, y: 0, duration: 1.4, ease: EASE_SOFT }, 1.4);
     })
   );
 
