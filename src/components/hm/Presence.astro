@@ -1,0 +1,324 @@
+---
+// "Nationwide presence. Local expertise.", from the client's design: the words and six figures on the left, India beside
+// them with three audience notes floating over it. The map is two layers: the outline and town pins are one light picture
+// (assets/home/india-map.svg), and the warehouses are drawn over it so that they can drop in one by one.
+import { presence } from '../../data/home';
+import map from '../../assets/home/india-map.svg?url';
+import marker from '../../assets/home/india-warehouse.svg?raw';
+
+// the marker, drawn around the centre of its disc, and the seven places it stands (units of the client's map)
+const glyph = marker.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '');
+const warehouses = [
+  [1261, 1187],
+  [2506, 1634],
+  [509, 2067],
+  [1042, 2059],
+  [2688, 2063],
+  [1453, 3022],
+  [1185, 4055],
+];
+
+const icons: Record<string, string> = {
+  home: '<path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v11.5h13V9M9.5 20.5v-6h5v6"/>',
+  helmet: '<path d="M3 18.5h18M5 18.5V16a7 7 0 0 1 14 0v2.5M9.5 9.6V6.5h5v3.1"/>',
+  window: '<path d="M4.5 3.5h15v17h-15zM9 6.5h6v11H9zM3 20.5h18"/>',
+};
+---
+
+<section class="np" aria-labelledby="np-title">
+  <div class="np__inner">
+    <div class="np__copy">
+      <p class="np__eyebrow" data-hm="np-fade">{presence.eyebrow}</p>
+      <h2 id="np-title" data-hm="np-fade">{presence.title.map((line) => <span>{line} </span>)}</h2>
+      <p class="np__intro" data-hm="np-fade">{presence.intro}</p>
+      <a class="np__cta" href="#contact" data-np-join={presence.cta.interest} data-hm="np-fade">
+        {presence.cta.label} <i aria-hidden="true">↗</i>
+      </a>
+      <ul class="np__stats" data-hm="np-fade">
+        {
+          presence.stats.map((s) => (
+            <li>
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="np__figure">
+      <div class="np__map" role="img" aria-label={presence.mapLabel} data-hm="np-map">
+        <img src={map} alt="" width="4252" height="4747" loading="lazy" decoding="async" />
+        <svg viewBox="0 0 4252.2 4747" aria-hidden="true">
+          <defs><g id="np-warehouse" set:html={glyph} /></defs>
+          {
+            warehouses.map(([x, y]) => (
+              <g data-hm="np-pin">
+                <use href="#np-warehouse" x={x} y={y} />
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+
+      <ul class="np__who">
+        {
+          presence.audiences.map((a) => (
+            <li class={`np__note np__note--${a.spot}`} data-hm="np-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[a.icon]} />
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  // "Join us" leads to the enquiry form with the partnership interest already chosen
+  document.querySelectorAll<HTMLAnchorElement>('[data-np-join]').forEach((link) =>
+    link.addEventListener('click', () => {
+      const interest = document.querySelector<HTMLSelectElement>('#lead select[name="interest"]');
+      if (interest) interest.value = link.dataset.npJoin ?? '';
+    })
+  );
+</script>
+
+<style is:global>
+  .np {
+    background: #fff;
+    padding: clamp(4rem, 6vw, 5.75rem) clamp(1.25rem, 5.4vw, 5rem) clamp(5rem, 8vw, 7.5rem);
+    color: #1c2f33;
+    font-family: var(--font-sans);
+  }
+  /* copy and map share one cell: the map's empty western side runs in behind the words */
+  .np__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1310px;
+    margin-inline: auto;
+  }
+  .np__copy {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: center;
+    z-index: 1;
+    width: 35.4%;
+  }
+  .np__figure {
+    grid-area: 1 / 1;
+    justify-self: end;
+    position: relative;
+    width: 73.3%;
+  }
+  .np__eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #2f9e44;
+  }
+  .np .np__copy h2 {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(2.1rem, 3.45vw, 3.3rem);
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+    color: #1c2f33;
+  }
+  .np__copy h2 span {
+    display: block;
+    white-space: nowrap;
+  }
+  .np__intro {
+    margin: 1.75rem 0 0;
+    max-width: 19rem;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: #2d3738;
+  }
+  .np__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: min(100%, 18.75rem);
+    min-height: 3.75rem;
+    margin-top: 1.75rem;
+    background: #0e6b98;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: background-color 0.2s;
+  }
+  .np__cta:hover {
+    background: #0a5679;
+  }
+  .np__cta i {
+    font-style: normal;
+    transition: translate 0.2s;
+  }
+  .np__cta:hover i {
+    translate: 2px -2px;
+  }
+  .np__stats {
+    display: grid;
+    grid-template-columns: 1.27fr 1fr 1.38fr;
+    margin: 3.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .np__stats li:nth-child(-n + 3) {
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid #e4e7e8;
+  }
+  .np__stats li:nth-child(n + 4) {
+    padding-top: 2.25rem;
+  }
+  .np__stats strong {
+    display: block;
+    font-weight: 200;
+    font-size: clamp(1.9rem, 2.9vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #1c2f33;
+  }
+  .np__stats span {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #4a5354;
+  }
+
+  .np__map {
+    position: relative;
+  }
+  .np__map img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .np__map > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .np__who {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .np__note {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 0.8rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f5f7f9;
+  }
+  .np__note svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: #1c2524;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .np .np__note h3 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(0.85rem, 1.12vw, 1.05rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: #1c2524;
+  }
+  .np__note p {
+    grid-column: 2;
+    margin: 0.55rem 0 0;
+    font-size: clamp(0.75rem, 0.93vw, 0.875rem);
+    line-height: 1.45;
+    color: #55605f;
+  }
+  @media (min-width: 1280px) {
+    .np__note {
+      position: absolute;
+    }
+    .np__note--home {
+      left: 54.3%;
+      top: 15.8%;
+      width: 23.6%;
+    }
+    .np__note--builder {
+      left: 71.8%;
+      top: 58.1%;
+      width: 26.6%;
+    }
+    .np__note--fabricator {
+      left: 55.1%;
+      top: 74.8%;
+      width: 23.2%;
+    }
+  }
+
+  /* too narrow for notes to float: they line up under the map */
+  @media (max-width: 1279px) {
+    .np__who {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+  }
+  /* and the words and the map each get their own side */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .np__copy {
+      width: 34%;
+    }
+    .np__figure {
+      width: 63%;
+      align-self: center;
+    }
+  }
+
+  /* narrower screens: words, then the map, then the three notes in a row or a column */
+  @media (max-width: 1023px) {
+    .np__copy,
+    .np__figure {
+      grid-area: auto;
+      justify-self: stretch;
+      width: auto;
+    }
+    .np__intro {
+      max-width: 32rem;
+    }
+    .np__stats {
+      max-width: 32rem;
+      margin-top: 3rem;
+    }
+    .np__figure {
+      margin-top: 3.5rem;
+    }
+    .np__map {
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 700px) {
+    .np__who {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

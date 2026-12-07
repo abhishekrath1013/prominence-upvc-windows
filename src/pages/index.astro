@@ -1,8 +1,8 @@
 ---
 // Home page — the aluminium site's homepage structure, rebuilt for uPVC in a light theme:
 //   hero (+ proof strip) → trusted by 700+ fabricators → "Let Life In. Keep the Worries Out." → frame collection (brochure sections) → statement + factory
-//   → 20-year warranty → in-house expertise → every component has a purpose → tested to the limit → contact
-//   → footer (BaseLayout)
+//   → 20-year warranty → in-house expertise → every component has a purpose → tested to the limit → nationwide presence
+//   → contact → footer (BaseLayout)
 // Copy lives in src/data/home.ts (sourced from docs/Prominance-Website-Content.docx and the brochures).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/hm/Hero.astro';
@@ -14,6 +14,7 @@ import Warranty from '../components/hm/Warranty.astro';
 import Infrastructure from '../components/hm/Infrastructure.astro';
 import Anatomy from '../components/hm/Anatomy.astro';
 import Lab from '../components/hm/Lab.astro';
+import Presence from '../components/hm/Presence.astro';
 import Contact from '../components/hm/Contact.astro';
 ---
 
@@ -34,6 +35,7 @@ import Contact from '../components/hm/Contact.astro';
   <Infrastructure />
   <Anatomy />
   <Lab />
+  <Presence />
   <Contact />
 
   <script>

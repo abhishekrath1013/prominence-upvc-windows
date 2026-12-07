@@ -89,6 +89,11 @@ function init() {
   gsap.set(hm('hl-fade'), { opacity: 0, y: 26 });
   gsap.set(hm('hl-rail'), { opacity: 0, y: 80 });
 
+  gsap.set(hm('np-fade'), { opacity: 0, y: 26 });
+  gsap.set(hm('np-map'), { opacity: 0, y: 40 });
+  gsap.set(hm('np-pin'), { opacity: 0, y: -220 });
+  gsap.set(hm('np-note'), { opacity: 0, y: 30 });
+
   gsap.set('.cta__copy > *', { opacity: 0, y: 30 });
   gsap.set('.cta-card', { opacity: 0, y: 60 });
 
@@ -173,6 +178,19 @@ function init() {
       .to(hm('hl-fade'), { opacity: 1, y: 0, duration: 1.2, ease: EASE_SOFT }, 0.7)
       .to(hm('hl-rail'), { opacity: 1, y: 0, duration: 1.7, ease: EASE_SOFT }, 0.7);
   });
+
+  /* ---------------- nationwide presence: the country first, then the warehouses land on it ---------------- */
+  reveal(
+    $$('.np')[0],
+    (tl) => {
+      tl.to(hm('np-fade'), { opacity: 1, y: 0, duration: 1.2, stagger: 0.09, ease: EASE_SOFT }, 0)
+        .to(hm('np-map'), { opacity: 1, y: 0, duration: 1.4, ease: EASE_SOFT }, 0.1)
+        .to(hm('np-pin'), { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'back.out(1.6)' }, 0.7)
+        .to(hm('np-note'), { opacity: 1, y: 0, duration: 1.2, stagger: 0.14, ease: EASE_SOFT }, 1.1);
+    },
+    'top 70%',
+    'bottom top'
+  );
 
   /* ---------------- contact ---------------- */
   reveal(

@@ -464,6 +464,33 @@ export const lab = {
   ],
 };
 
+/* ------------------------------------------------- 7b · nationwide presence */
+// Copy and figures are from the client's design of this section; the map is the client's map.svg.
+// CONFIRM: every figure, and the intro, which repeats the "Let Life In" paragraph and says nothing about the network.
+export const presence = {
+  eyebrow: 'Our nationwide presence',
+  title: ['Nationwide', 'presence. Local', 'expertise.'],
+  intro:
+    'The best things about home are the moments you enjoy inside it. Prominance uPVC windows are designed to create a more comfortable environment, helping protect your spaces from outside noise, harsh weather and everyday disturbances.',
+  // jumps to the enquiry form with this interest already chosen (one of cta.form.interests)
+  cta: { label: 'Join us', interest: 'Dealer / fabricator partnership' },
+  stats: [
+    { value: '3+', label: 'Union Territories' },
+    { value: '7', label: 'Warehouses' },
+    { value: '12,000', label: 'Homes / month installed' },
+    { value: '700+', label: 'Fabricators' },
+    { value: '28', label: 'States' },
+    { value: '860+', label: 'Cities' },
+  ],
+  mapLabel: 'Map of India showing our seven warehouses and the towns and cities we reach',
+  // spot: where the card floats over the map on a wide screen
+  audiences: [
+    { icon: 'home', spot: 'home', title: 'Homeowners', text: 'Looking to upgrade your windows.' },
+    { icon: 'helmet', spot: 'builder', title: 'Builders', text: 'High-performance, energy-efficient windows for your next project.' },
+    { icon: 'window', spot: 'fabricator', title: 'Fabricators & window installers', text: 'Great value, market-leading windows.' },
+  ],
+};
+
 /* ------------------------------------------------------------- 8 · contact CTA */
 export const cta = {
   eyebrow: 'Let’s build something better',
