@@ -1,15 +1,15 @@
-/* Room-side view of a uPVC casement window in a wall. Geometry comes from scripts/designer/designer.ts; everything here
-   is material and light. --mm is one millimetre of the 3150 × 2300 wall. */
+/* Room-side view of a uPVC window. Geometry comes from scripts/designer/designer.ts; everything here is material and
+   light. The element is the window itself, 1816 × 1400 mm (data/windowTypes.ts); --mm is one millimetre of it. */
 
 .wn {
   position: relative;
   width: 100%;
-  aspect-ratio: 3150 / 2300;
+  aspect-ratio: 1816 / 1400;
   container-type: inline-size;
   isolation: isolate;
 }
 .wn__scene {
-  --mm: calc(100cqw / 3150);
+  --mm: calc(100cqw / 1816);
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -22,40 +22,57 @@
   display: none;
 }
 .wn__view {
-  overflow: hidden;
-  background: #9db8cf;
+  inset: 0;
+  background: #bcd5ee;
+}
+.wn__view img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 70% 50%;
+  filter: saturate(0.7) brightness(1.13) contrast(0.86);
 }
 .wn__windows,
 .wn-model {
   inset: 0;
   pointer-events: none;
 }
-
-/* the wall's thin return around the frame: a ring, its middle cut out so the view shows */
-.wn-recess {
-  background: #5f605f;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 calc(var(--mm) * 8) calc(var(--mm) * 26) rgb(0 0 0 / 0.3);
-  clip-path: polygon(evenodd, -10% -10%, 110% -10%, 110% 110%, -10% 110%, -10% -10%,
-    calc(var(--mm) * 18) calc(var(--mm) * 18), calc(100% - var(--mm) * 18) calc(var(--mm) * 18),
-    calc(100% - var(--mm) * 18) calc(100% - var(--mm) * 18), calc(var(--mm) * 18) calc(100% - var(--mm) * 18),
-    calc(var(--mm) * 18) calc(var(--mm) * 18));
+/* the room's warm light falls on the profiles */
+.wn-model {
+  filter: brightness(0.99) sepia(0.06);
+}
+/* the head and sides of the wall's opening shade the window a little */
+.wn__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(70 52 36 / 0.22),
+    inset 0 calc(var(--mm) * 9) calc(var(--mm) * 18) calc(var(--mm) * -4) rgb(70 52 36 / 0.26),
+    inset calc(var(--mm) * 6) 0 calc(var(--mm) * 14) calc(var(--mm) * -4) rgb(70 52 36 / 0.14);
 }
 
 /* profiles: painted on canvases over a backing of the same colour */
 .wn-back {
-  background: var(--frame, #f4f4f2);
+  background: var(--frame, #e7e8e8);
 }
 .wn__scene .wn-paint {
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.wn-gasket {
-  background: #17191b;
-}
+/* a sash sits in its frame, or against its neighbour, with a fine dark joint */
 .wn-sash {
-  box-shadow: 0 0 calc(var(--mm) * 6) rgb(0 0 0 / 0.3);
+  box-shadow:
+    0 0 0 calc(var(--mm) * 1.6) rgb(0 0 0 / 0.28),
+    calc(var(--mm) * 3) calc(var(--mm) * 5) calc(var(--mm) * 10) rgb(0 0 0 / 0.2);
   backface-visibility: hidden;
+}
+.wn-sash--front {
+  box-shadow: calc(var(--mm) * -12) 0 calc(var(--mm) * 20) rgb(0 0 0 / 0.3);
 }
 .wn__scene .wn-solid {
   inset: 0;
@@ -63,44 +80,26 @@
   height: 100%;
 }
 
-/* the pane: the view stays clear, with the key light across it in one soft diagonal wedge */
+/* the pane: the view stays clear, with a soft diagonal light across it */
 .wn-glass {
-  background: linear-gradient(180deg, rgb(8 16 24 / 0.02), rgb(8 16 24 / 0.05));
-  box-shadow:
-    inset 0 0 calc(var(--mm) * 14) calc(var(--mm) * 2) rgb(0 0 0 / 0.26),
-    inset 0 calc(var(--mm) * -7) 0 calc(var(--mm) * -3) rgb(214 230 244 / 0.55);
+  box-shadow: inset 0 0 calc(var(--mm) * 12) rgb(0 0 0 / 0.18);
 }
 .wn-glass::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(147deg, rgb(235 244 255 / 0.25) 0, rgb(235 244 255 / 0.12) 19%, rgb(235 244 255 / 0.06) 27%, transparent 30%);
+  background: linear-gradient(147deg, rgb(255 255 255 / 0.2) 0, rgb(255 255 255 / 0.09) 19%, rgb(255 255 255 / 0.04) 27%, transparent 30%);
 }
 
-/* fittings: white handle and hinges */
-.wn-handle {
-  filter: drop-shadow(calc(var(--mm) * 5) calc(var(--mm) * 8) calc(var(--mm) * 6) rgb(0 0 0 / 0.4));
-}
-.wn-handle__plate {
-  left: 8%;
-  right: 8%;
-  top: 0;
-  height: 58%;
-  border-radius: calc(var(--mm) * 9);
-  background: linear-gradient(90deg, #c3c6ca, #ffffff 35%, #e8eaec 70%, #a9adb2);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.16);
-}
-.wn-handle__lever {
-  left: 22%;
-  right: 22%;
-  top: 24%;
-  bottom: 0;
-  border-radius: calc(var(--mm) * 12);
-  background: linear-gradient(90deg, #a2a6ac, #ffffff 34%, #e2e4e7 66%, #8d9197);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+/* fittings: the photographed handle, and slim hinge caps in the colour of the profile */
+.wn__scene .wn-handle {
+  max-width: none;
+  filter: drop-shadow(calc(var(--mm) * 4) calc(var(--mm) * 7) calc(var(--mm) * 6) rgb(0 0 0 / 0.34));
 }
 .wn-hinge {
   border-radius: calc(var(--mm) * 6);
-  background: linear-gradient(90deg, #b4b8bd, #ffffff 38%, #d9dce0 70%, #979ba1);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14);
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.22) 40%, rgb(0 0 0 / 0.04) 70%, rgb(0 0 0 / 0.28)),
+    var(--frame, #e7e8e8);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.22);
 }

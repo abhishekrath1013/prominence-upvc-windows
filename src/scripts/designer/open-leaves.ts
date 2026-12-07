@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { drawEdge, drawRing, type Finish, type RingPaint } from "./upvc-finish";
+import { drawEdge, drawRing, HANDLE, type Finish, type RingPaint } from "./upvc-finish";
 
 /* ==========================================================================
    The opening sashes of the designer's window, drawn as solid bodies.
@@ -26,12 +26,12 @@ export interface LeafSpec {
   y: number;
   /** profile widths */
   s: Widths;
-  /** how much black gasket shows between the profile and the glass */
-  seal: number;
   /** which side the sash turns about */
   hinge: "left" | "right";
-  /** centre of the handle, in the sash's own millimetres */
-  handle: { x: number; y: number };
+  /** centre of the handle, in the sash's own millimetres, if it has one */
+  handle?: { x: number; y: number };
+  /** show the hinges on the hinged edge */
+  hinges?: boolean;
 }
 
 export interface LeafPose {
@@ -70,13 +70,14 @@ const DEPTH = 70;
 const GLASS = 24;
 const JAMB = 92;
 
-/** the handle and hinges: white powder coat, with the light on one side */
+/** the hinges: caps in the colour of the profile, with the light on one side */
 const FITTING = ["#a9adb2", "#dfe1e4", "#ffffff", "#e6e8ea", "#9b9fa5"];
 
 function canvasTexture(image: HTMLCanvasElement) {
   const t = new THREE.CanvasTexture(image);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = THREE.RepeatWrapping;
+  // mirrored: the photographed strip repeats along long edges without a seam
+  t.wrapS = THREE.MirroredRepeatWrapping;
   t.anisotropy = 8;
   return t;
 }
@@ -145,16 +146,6 @@ function planar(f: Faces, outer: Rect, inner: Rect, z: number, shade: number) {
   }
 }
 
-/** a flat ring between two rectangles, for the gasket */
-function ring(f: Faces, outer: Rect, inner: Rect, z: number) {
-  const o = corners(outer);
-  const n = corners(inner);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    f.quad([at(o[i], z), at(o[j], z), at(n[j], z), at(n[i], z)], [[0, 1], [1, 1], [1, 0], [0, 0]]);
-  }
-}
-
 /** the four faces running from a rectangle at depth z0 back to depth z1 */
 function walls(f: Faces, r: Rect, z0: number, z1: number, shades: number[]) {
   const c = corners(r);
@@ -204,9 +195,11 @@ export interface OpenLeaves {
   draw(spec: SolidSpec, open: number): void;
   /** put the flat drawing back */
   release(spec: SolidSpec): void;
+  /** forget a window that has been rebuilt */
+  dispose(spec: SolidSpec): void;
 }
 
-export function createOpenLeaves(): OpenLeaves {
+export function createOpenLeaves(handleSrc: string): OpenLeaves {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -229,14 +222,18 @@ export function createOpenLeaves(): OpenLeaves {
   }
 
   const basic = (opts: THREE.MeshBasicMaterialParameters) => new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, ...opts });
-  const gasketMaterial = basic({ color: "#17191b", vertexColors: true });
   const fittingMaterial = basic({ vertexColors: true });
+  /* the handle is the same photograph the closed window shows */
+  const handleMap = new THREE.TextureLoader().load(handleSrc);
+  handleMap.colorSpace = THREE.SRGBColorSpace;
+  handleMap.anisotropy = 8;
+  const handleMaterial = basic({ map: handleMap, transparent: true, alphaTest: 0.05 });
 
   function leaf(spec: LeafSpec): Body {
     const group = new THREE.Group();
     const x0 = spec.hinge === "left" ? 0 : -spec.w;
     const outer: Rect = { x0, x1: x0 + spec.w, y0: 0, y1: spec.h };
-    const { s, seal } = spec;
+    const { s } = spec;
     const inner: Rect = { x0: outer.x0 + s.l, x1: outer.x1 - s.r, y0: s.t, y1: spec.h - s.b };
 
     const face = basic({ vertexColors: true });
@@ -251,15 +248,9 @@ export function createOpenLeaves(): OpenLeaves {
     // edges: top, right, bottom, left
     const side = basic({ map: edgeMap, vertexColors: true });
     const edges = new Faces();
-    walls(edges, outer, 0, -DEPTH, [1.1, 0.86, 0.78, 1.06]);
+    walls(edges, outer, 0, -DEPTH, [1.05, 0.8, 0.72, 0.9]);
     walls(edges, inner, 0, -GLASS, [0.72, 0.85, 1.02, 0.85]);
     group.add(edges.mesh(side));
-
-    const gasket = new Faces();
-    const lip: Rect = { x0: inner.x0 + seal, x1: inner.x1 - seal, y0: inner.y0 + seal, y1: inner.y1 - seal };
-    ring(gasket, inner, lip, -GLASS + 3);
-    ring(gasket, inner, lip, -DEPTH + 6);
-    group.add(gasket.mesh(gasketMaterial));
 
     const pane = new Faces();
     pane.quad(corners(inner).map((p) => at(p, -GLASS)), [[0, 1], [1, 1], [1, 0], [0, 0]]);
@@ -268,20 +259,22 @@ export function createOpenLeaves(): OpenLeaves {
     mesh.renderOrder = 1;
     group.add(mesh);
 
-    const fitting = (g: THREE.BufferGeometry, x: number, y: number, z: number, flatten = 1) => {
+    const fitting = (g: THREE.BufferGeometry, x: number, y: number, z: number) => {
       const m = new THREE.Mesh(shaded(g), fittingMaterial);
       m.position.set(x0 + x, -y, z);
-      m.scale.z = flatten;
       group.add(m);
     };
-    const { x, y } = spec.handle;
-    fitting(new THREE.CapsuleGeometry(13, 80, 6, 24), x, y - 38, 5, 0.45); // back plate
-    const neck = new THREE.CylinderGeometry(9, 9, 26, 24);
-    neck.rotateX(Math.PI / 2);
-    fitting(neck, x, y - 36, 22);
-    fitting(new THREE.CapsuleGeometry(8.5, 120, 6, 24), x, y + 22, 36); // lever
-    for (const top of [180, spec.h - 270]) {
-      fitting(new THREE.CylinderGeometry(9, 9, 90, 24), spec.hinge === "left" ? 3 : spec.w - 3, top + 45, 5);
+    if (spec.handle) {
+      const { x, y } = spec.handle;
+      const grip = new THREE.Mesh(new THREE.PlaneGeometry(HANDLE.w, HANDLE.h), handleMaterial);
+      grip.position.set(x0 + x, -y, 12);
+      grip.renderOrder = 2;
+      group.add(grip);
+    }
+    if (spec.hinges) {
+      for (const top of [180, spec.h - 270]) {
+        fitting(new THREE.CylinderGeometry(9, 9, 90, 24), spec.hinge === "left" ? 3 : spec.w - 3, top + 45, 5);
+      }
     }
 
     return { group, skins: [face, side], glass };
@@ -315,13 +308,27 @@ export function createOpenLeaves(): OpenLeaves {
     return model;
   }
 
+  const release = (spec: SolidSpec) => {
+    for (const el of spec.flat) el.style.visibility = "";
+    if (surface.parentElement === spec.host) surface.remove();
+  };
+
   return {
-    release(spec) {
-      for (const el of spec.flat) el.style.visibility = "";
-      if (surface.parentElement === spec.host) surface.remove();
+    release,
+    dispose(spec) {
+      release(spec);
+      const model = models.get(spec);
+      if (!model) return;
+      model.scene.traverse((o) => o instanceof THREE.Mesh && o.geometry.dispose());
+      for (const m of model.materials) {
+        if (paintings.delete(m)) m.map?.dispose();
+        m.dispose();
+      }
+      models.delete(spec);
     },
     setFinish(next) {
       finish = next;
+      fittingMaterial.color.set(finish.colour);
       drawEdge(edgeCanvas, finish);
       edgeMap.needsUpdate = true;
       for (const [m, shape] of paintings) repaint(m, shape);
