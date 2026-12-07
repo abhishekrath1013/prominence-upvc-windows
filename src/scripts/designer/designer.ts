@@ -6,20 +6,24 @@
    – the profiles and glass are layered DOM, drawn to proportion in millimetres;
      styling lives in window-scene.css
    – profiles are painted on canvases from photographs of each finish (upvc-finish.ts)
-   – while a casement or slide-and-fold window is open, its sashes are drawn as
-     solid bodies (open-leaves.ts), fetched only when the visitor first shows
-     interest in opening
+   – while a casement, tilt-and-turn or slide-and-fold unit is open, its sashes
+     are drawn as solid bodies (open-leaves.ts), fetched only when the visitor
+     first shows interest in opening
+   – the same designer draws a window or, in a taller opening, a door
    ========================================================================== */
 
 import type { OpenLeaves, SolidSpec, LeafSpec, Widths } from "./open-leaves";
 import { drawRing, HANDLE, type Finish, type Part, type RingPaint } from "./upvc-finish";
-import { WINDOW, FRAME, START_TYPE, type TypeKey, types } from "../../data/windowTypes";
+import { scenes, FRAME, type SceneKey, type TypeKey } from "../../data/windowTypes";
 
 /** viewer distance used for the perspective of opening sashes */
 const PERSP = 3600;
 /** how far a casement sash swings open, and a folding leaf turns (degrees) */
 const SWING = 58;
 const FOLD = 74;
+/** how far a tilt-and-turn sash leans in from its bottom edge, and swings into the room (degrees) */
+const TILT = 13;
+const TURN_IN = 32;
 /** depth of a sash profile (mm) */
 const DEPTH = 70;
 
@@ -29,16 +33,27 @@ const even = (n: number): Widths => ({ t: n, r: n, b: n, l: n });
 
 type Paint = (finish: Finish, scale: number) => void;
 
+type Mode = "tilt" | "turn";
+
 interface Built {
   group: HTMLElement;
   paints: Paint[];
   painted: string;
   solid?: SolidSpec;
+  /** a tilt-and-turn sash opens two ways: chosen before it moves */
+  setMode?: (mode: Mode) => void;
   update: (open: number) => void;
 }
 
-/** the profile faces that go with a visible frame width */
-const faces = (v: number) => ({ frame: v * 0.6, sash: v * 0.68, bead: v * 0.31 });
+/** the photographs of the fittings */
+interface Fittings {
+  handle: string;
+  plate: string;
+  lever: string;
+}
+
+/** the profile faces that go with a visible frame width; a door's sash is a heavier section */
+const faces = (v: number, door: boolean) => ({ frame: v * 0.6, sash: v * (door ? 1 : 0.68), bead: v * 0.31 });
 
 function el<K extends keyof HTMLElementTagNameMap>(parent: Element, tag: K, cls: string) {
   const d = document.createElement(tag);
@@ -67,12 +82,13 @@ function ring(parent: Element, paints: Paint[], kind: Part, x: number, y: number
   paints.push((finish, scale) => drawRing(canvas, shape, finish, scale));
 }
 
-/** a handle centred at (x, y) */
-function handle(parent: Element, src: string, x: number, y: number) {
-  const img = el(parent, "img", "wn-handle");
+/** a handle (or one of its parts) centred at (x, y) */
+function handle(parent: Element, src: string, x: number, y: number, cls = "wn-handle") {
+  const img = el(parent, "img", cls);
   img.src = src;
   img.alt = "";
   Object.assign(img.style, { left: mm(x - HANDLE.w / 2), top: mm(y - HANDLE.h / 2), width: mm(HANDLE.w), height: mm(HANDLE.h) });
+  return img;
 }
 
 /** an opening sash: glass, gasket and the uPVC profile around them */
@@ -86,21 +102,24 @@ function sash(parent: Element, paints: Paint[], x: number, y: number, w: number,
 }
 
 /** a container whose sashes share one vanishing point at the middle of the window */
-function perspective(parent: Element) {
-  const p = box(parent, "wn-persp", 0, 0, WINDOW.w, WINDOW.h);
+function perspective(parent: Element, w: number, h: number) {
+  const p = box(parent, "wn-persp", 0, 0, w, h);
   p.style.perspective = mm(PERSP);
   p.style.perspectiveOrigin = "50% 50%";
   return p;
 }
 
-function build(layer: Element, type: TypeKey, v: number, grips: string): Built {
+function build(layer: Element, type: TypeKey, v: number, art: Fittings, scene: SceneKey): Built {
   const group = el(layer, "div", "wn-model");
   const paints: Paint[] = [];
-  const { w: W, h: H } = WINDOW;
-  const f = faces(v);
+  const { w: W, h: H } = scenes[scene];
+  const door = scene === "door";
+  const f = faces(v, door);
   const iw = W - 2 * f.frame;
   const ih = H - 2 * f.frame;
-  const grip = ih / 2 + 40;
+  /* the handle's height: a little below the middle of a window, about a metre off the floor on a door */
+  const grip = door ? ih - 960 : ih / 2 + 40;
+  const hingesAt = door ? [200, ih / 2 - 45, ih - 290] : [180, ih - 270];
   const outer = () => ring(group, paints, "frame", 0, 0, W, H, even(f.frame));
   const base = { group, paints, painted: "" };
 
@@ -113,17 +132,68 @@ function build(layer: Element, type: TypeKey, v: number, grips: string): Built {
 
   if (type === "sliding") {
     outer();
-    /* where the two sashes cross, their stiles sit one behind the other */
-    const sw = (iw + f.sash) / 2;
-    sash(group, paints, f.frame, f.frame, sw, ih, f.sash);
-    const front = sash(group, paints, f.frame + iw - sw, f.frame, sw, ih, f.sash);
-    front.classList.add("wn-sash--front");
-    handle(front, grips, f.sash / 2, grip);
-    return { ...base, update: (open) => (front.style.transform = `translateX(${mm(-open * (iw - sw - 50))})`) };
+    /* a window has two shutters, a door three; where they cross, their stiles sit one behind the other */
+    const n = door ? 3 : 2;
+    const sw = (iw + (n - 1) * f.sash) / n;
+    const step = sw - f.sash;
+    const shutters = Array.from({ length: n }, (_, i) => sash(group, paints, f.frame + i * step, f.frame, sw, ih, f.sash));
+    shutters.slice(1).forEach((s) => s.classList.add("wn-sash--front"));
+    handle(shutters[n - 1], art.handle, f.sash / 2, grip);
+    return {
+      ...base,
+      update: (open) => shutters.forEach((s, i) => i && (s.style.transform = `translateX(${mm(-open * i * (step - 50))})`)),
+    };
+  }
+
+  if (type === "tilt") {
+    outer();
+    const w = iw / 2;
+    /* the left light stays put; the right one tilts or turns into the room, on hinges at its right */
+    sash(group, paints, f.frame, f.frame, w, ih, f.sash);
+    const persp = perspective(group, W, H);
+    const s = sash(persp, paints, f.frame + w, f.frame, w, ih, f.sash);
+    const at = { x: f.sash / 2, y: grip };
+    handle(s, art.plate, at.x, at.y);
+    const lever = handle(s, art.lever, at.x, at.y, "wn-handle wn-lever");
+    for (const top of hingesAt) box(s, "wn-hinge", w - 12, top, 18, 90);
+
+    let mode: Mode = "tilt";
+    /* the handle turns first, then the sash moves; closing runs the other way round */
+    const handleAt = (open: number) => Math.min(1, open / 0.3) * (mode === "turn" ? -90 : -180);
+    const sashAt = (open: number) => Math.max(0, (open - 0.3) / 0.7);
+    const solid: SolidSpec = {
+      host: persp,
+      w: W,
+      h: H,
+      pad: 150,
+      jambs: [{ x0: f.frame + w, x1: f.frame + iw, y0: f.frame, y1: f.frame + ih }],
+      flat: [s],
+      leaves: [{ w, h: ih, y: f.frame, s: even(f.sash), hinge: "right", handle: at, lever: true, hinges: hingesAt }],
+      pose: (open) => [
+        {
+          x: f.frame + iw,
+          z: 0,
+          turn: mode === "turn" ? rad(sashAt(open) * TURN_IN) : 0,
+          tilt: mode === "tilt" ? rad(sashAt(open) * TILT) : 0,
+          lever: rad(handleAt(open)),
+        },
+      ],
+    };
+    return {
+      ...base,
+      solid,
+      setMode: (next) => (mode = next),
+      update: (open) => {
+        lever.style.transform = open ? `rotate(${handleAt(open)}deg)` : "";
+        s.style.transformOrigin = mode === "tilt" ? "50% 100%" : "100% 50%";
+        const a = sashAt(open);
+        s.style.transform = !a ? "" : mode === "tilt" ? `rotateX(${-a * TILT}deg)` : `rotateY(${a * TURN_IN}deg)`;
+      },
+    };
   }
 
   outer();
-  const persp = perspective(group);
+  const persp = perspective(group, W, H);
   const folding = type === "fold";
   const n = folding ? 3 : 2;
   const w = iw / n;
@@ -135,10 +205,11 @@ function build(layer: Element, type: TypeKey, v: number, grips: string): Built {
     s.style.transformOrigin = hinge === "left" ? "0 50%" : "100% 50%";
     /* a casement pair has a handle on each meeting stile; a folding set has one, on its leading leaf */
     const at = !folding || i === n - 1 ? { x: folding || hinge === "left" ? w - f.sash / 2 : f.sash / 2, y: grip } : undefined;
-    if (at) handle(s, grips, at.x, at.y);
-    if (!folding) for (const top of [180, ih - 270]) box(s, "wn-hinge", hinge === "left" ? -6 : w - 12, top, 18, 90);
+    if (at) handle(s, art.handle, at.x, at.y);
+    const hinges = folding ? [] : hingesAt;
+    for (const top of hinges) box(s, "wn-hinge", hinge === "left" ? -6 : w - 12, top, 18, 90);
     flat.push(s);
-    leaves.push({ w, h: ih, y: f.frame, s: even(f.sash), hinge, handle: at, hinges: !folding });
+    leaves.push({ w, h: ih, y: f.frame, s: even(f.sash), hinge, handle: at, hinges });
   }
 
   const solid: SolidSpec = {
@@ -182,7 +253,9 @@ export function mountDesigner(root: HTMLElement) {
   const layer = wall.querySelector<HTMLElement>("[data-wn-windows]")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slider = root.querySelector<HTMLInputElement>("[data-cw-frame]")!;
-  const grips = root.dataset.cwHandle!;
+  const art: Fittings = { handle: root.dataset.cwHandle!, plate: root.dataset.cwPlate!, lever: root.dataset.cwLever! };
+  const scene = (root.dataset.cwScene ?? "window") as SceneKey;
+  const startType = root.dataset.cwStart as TypeKey;
 
   /* ---------- finishes ---------- */
   const finishButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cw-finish]"));
@@ -208,22 +281,25 @@ export function mountDesigner(root: HTMLElement) {
   const loadLeaves = () =>
     (loading ??= import("./open-leaves")
       .then((m) => {
-        leaves = m.createOpenLeaves(grips);
+        leaves = m.createOpenLeaves(art.handle, art.plate, art.lever);
         leaves.setFinish(finish);
       })
       .catch((e) => console.warn("Solid window drawing unavailable, using the flat one:", e)));
 
   /* ---------- drawing ---------- */
   const built = new Map<TypeKey, Built>();
-  let current: TypeKey = START_TYPE;
+  let current: TypeKey = startType;
   let width = Number(slider.value);
   let openTarget = 0;
   let openCur = 0;
+  /** the way a tilt-and-turn sash is open, and the way it goes to once it has shut */
+  let mode: Mode = "tilt";
+  let next: Mode | null = null;
   let raf = 0;
   let last = 0;
 
   /** canvas pixels to the millimetre: a little finer than the screen, so the fine lines stay even */
-  const fineness = () => Math.min(1.3, Math.max(0.35, (wall.clientWidth / WINDOW.w) * Math.min(devicePixelRatio, 2) * 1.25));
+  const fineness = () => Math.min(1.3, Math.max(0.35, (wall.clientWidth / scenes[scene].w) * Math.min(devicePixelRatio, 2) * 1.25));
 
   function varnish() {
     const b = built.get(current);
@@ -247,7 +323,7 @@ export function mountDesigner(root: HTMLElement) {
   function show(type: TypeKey) {
     let b = built.get(type);
     if (!b) {
-      b = build(layer, type, width, grips);
+      b = build(layer, type, width, art, scene);
       built.set(type, b);
     }
     built.forEach((x) => {
@@ -255,6 +331,7 @@ export function mountDesigner(root: HTMLElement) {
       if (x !== b && x.solid) leaves?.release(x.solid);
     });
     current = type;
+    b.setMode?.(mode);
     varnish();
     paint();
   }
@@ -266,6 +343,13 @@ export function mountDesigner(root: HTMLElement) {
     openCur += (openTarget - openCur) * (1 - Math.exp(-dt * 4.5));
     if (reduced || Math.abs(openTarget - openCur) < 0.001) openCur = openTarget;
     paint();
+    if (openCur === openTarget && next) {
+      // shut in one position: turn the handle the other way and open again
+      mode = next;
+      next = null;
+      built.get(current)?.setMode?.(mode);
+      openTarget = 1;
+    }
     raf = openCur === openTarget ? 0 : requestAnimationFrame(step);
   }
   function animate() {
@@ -276,14 +360,34 @@ export function mountDesigner(root: HTMLElement) {
 
   const openBtn = root.querySelector<HTMLButtonElement>("[data-cw-open]")!;
   const openLabel = openBtn.querySelector<HTMLElement>("[data-cw-open-label]")!;
+  /** the button says what pressing it will do: Open / Close, or Tilt, Turn, Close */
+  function label() {
+    const opening = openTarget > 0 || next !== null;
+    const turns = current === "tilt";
+    const tilted = opening && turns && next === null && mode === "tilt";
+    openLabel.textContent = !opening ? (turns ? "Tilt" : "Open") : tilted ? "Turn" : "Close";
+    openBtn.setAttribute("aria-pressed", String(opening && !tilted));
+  }
   function setOpen(v: number) {
     openTarget = v;
-    openLabel.textContent = v ? "Close" : "Open";
-    openBtn.setAttribute("aria-pressed", String(!!v));
+    next = null;
+    label();
   }
   for (const type of ["pointerenter", "focus", "touchstart"]) openBtn.addEventListener(type, () => void loadLeaves(), { once: true, passive: true });
   openBtn.addEventListener("click", async () => {
-    setOpen(openTarget ? 0 : 1);
+    const open = openTarget > 0 || next !== null;
+    if (current !== "tilt") setOpen(open ? 0 : 1);
+    else if (!open) {
+      if (openCur === 0) {
+        mode = "tilt";
+        built.get(current)?.setMode?.(mode);
+        setOpen(1);
+      } else setOpen(mode === "tilt" ? 1 : 0); // still closing: carry on, or reopen the way it was
+    } else if (mode === "tilt" && next === null) {
+      openTarget = 0;
+      next = "turn";
+      label();
+    } else setOpen(0);
     await loadLeaves(); // start moving only once the sashes can be drawn properly
     animate();
   });
@@ -302,16 +406,19 @@ export function mountDesigner(root: HTMLElement) {
   }
   typeButtons.forEach((b) =>
     b.addEventListener("click", () => {
-      const type = types.find((t) => t.key === b.dataset.cwType)!;
+      const type = b.dataset.cwType as TypeKey;
       press(typeButtons, b);
-      system.textContent = type.system;
+      system.textContent = b.dataset.system!;
       seg.classList.add("is-moving");
       placeThumb();
-      openBtn.disabled = type.key === "fixed";
+      openBtn.disabled = type === "fixed";
       // the new window starts closed
-      setOpen(0);
       openCur = 0;
-      show(type.key);
+      mode = "tilt";
+      openTarget = 0;
+      next = null;
+      show(type);
+      label();
     })
   );
   // a resize moves the buttons: follow them at once, without the slide
@@ -362,7 +469,7 @@ export function mountDesigner(root: HTMLElement) {
 
   /* ---------- reset ---------- */
   root.querySelector<HTMLButtonElement>("[data-cw-reset]")!.addEventListener("click", () => {
-    typeButtons.find((b) => b.dataset.cwType === START_TYPE)!.click();
+    typeButtons.find((b) => b.dataset.cwType === startType)!.click();
     void pickFinish(startFinish);
     slider.value = String(FRAME.start);
     slider.dispatchEvent(new Event("input"));

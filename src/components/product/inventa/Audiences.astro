@@ -2,11 +2,12 @@
 // What the system offers each of the people who buy it, three columns ruled off from one another.
 interface Props {
   items: { title: string; text: string }[];
+  label?: string;
 }
-const { items } = Astro.props;
+const { items, label = 'Who Inventa casement is for' } = Astro.props;
 ---
 
-<section class="au" aria-label="Who Inventa casement is for">
+<section class="au" aria-label={label}>
   <div class="au__wrap">
     {
       items.map((it) => (

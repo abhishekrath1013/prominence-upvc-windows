@@ -1,18 +1,17 @@
-/* Room-side view of a uPVC window. Geometry comes from scripts/designer/designer.ts; everything here is material and
-   light. The element is the window itself, 1816 × 1400 mm (data/windowTypes.ts); --mm is one millimetre of it. */
+/* Room-side view of a uPVC window or door. Geometry comes from scripts/designer/designer.ts; everything here is material
+   and light. The element is the unit itself, --wn-w × --wn-h millimetres (data/windowTypes.ts); --mm is one of them. */
 
 .wn {
   position: relative;
   width: 100%;
-  aspect-ratio: 1816 / 1400;
+  aspect-ratio: var(--wn-w, 1816) / var(--wn-h, 1400);
   container-type: inline-size;
   isolation: isolate;
 }
 .wn__scene {
-  --mm: calc(100cqw / 1816);
+  --mm: calc(100cqw / var(--wn-w, 1816));
   position: absolute;
   inset: 0;
-  overflow: hidden;
 }
 .wn__scene * {
   position: absolute;
@@ -23,6 +22,7 @@
 }
 .wn__view {
   inset: 0;
+  overflow: hidden;
   background: #bcd5ee;
 }
 .wn__view img {
@@ -74,10 +74,9 @@
 .wn-sash--front {
   box-shadow: calc(var(--mm) * -12) 0 calc(var(--mm) * 20) rgb(0 0 0 / 0.3);
 }
+/* placed and sized by open-leaves.ts: it may reach past the frame */
 .wn__scene .wn-solid {
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  max-width: none;
 }
 
 /* the pane: the view stays clear, with a soft diagonal light across it */
@@ -95,6 +94,10 @@
 .wn__scene .wn-handle {
   max-width: none;
   filter: drop-shadow(calc(var(--mm) * 4) calc(var(--mm) * 7) calc(var(--mm) * 6) rgb(0 0 0 / 0.34));
+}
+/* the lever of a tilt-and-turn handle turns about its boss */
+.wn__scene .wn-lever {
+  transform-origin: 50.4% 39.84%;
 }
 .wn-hinge {
   border-radius: calc(var(--mm) * 6);

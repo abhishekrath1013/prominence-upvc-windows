@@ -3,11 +3,30 @@
 // three columns (a tall card, two wide ones stacked, a tall card). Each photograph fades softly into its card.
 import { Image } from 'astro:assets';
 import { comfort } from '../../data/home';
+import poster from '../../assets/home/video-poster.jpg';
 
 const shots = import.meta.glob('../../assets/home/comfort/*.jpg', { eager: true, import: 'default' }) as Record<string, any>;
 const shot = (n: string) => shots[`../../assets/home/comfort/${n}.jpg`];
 const [first, second] = comfort.title;
 ---
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-hc-video]').forEach((link) =>
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.hcVideo}?autoplay=1&rel=0`;
+      frame.title = link.dataset.title ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      link.parentElement?.classList.add('is-playing');
+      link.replaceWith(frame);
+      frame.focus();
+    }),
+  );
+</script>
 
 <section class="hc" aria-labelledby="hc-title">
   <div class="hc__head">
@@ -22,6 +41,24 @@ const [first, second] = comfort.title;
         <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg>
       </a>
     </p>
+  </div>
+
+  <!-- the film: a still with a play button; the player is only loaded once asked for -->
+  <div class="hc__video" data-hm="uq-card">
+    <a
+      class="hc__play"
+      href={`https://youtu.be/${comfort.video.id}`}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Play video: ${comfort.video.title}`}
+      data-hc-video={comfort.video.id}
+      data-title={comfort.video.title}
+    >
+      <Image src={poster} alt="" widths={[640, 960, 1320, 1920]} sizes="(max-width: 1440px) 90vw, 1320px" loading="lazy" />
+      <span class="hc__button" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+      </span>
+    </a>
   </div>
 
   <ul class="hc__grid">
@@ -106,6 +143,76 @@ const [first, second] = comfort.title;
   .hc__cta:hover {
     gap: 1.3em;
     border-color: #0661a4;
+  }
+
+  /* ---------- the film ---------- */
+  .hc__video {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 1320px;
+    aspect-ratio: 1920 / 958;
+    margin: clamp(1.75rem, 5.5svh, 3.5rem) auto 0;
+    border-radius: clamp(12px, 1.6vw, 22px);
+    background: #0f2441;
+    box-shadow: 0 30px 60px -36px rgb(15 36 65 / 0.5);
+  }
+  /* the player gets its own 16:9 shape, so that none of its controls are cropped */
+  .hc__video.is-playing {
+    aspect-ratio: 16 / 9;
+  }
+  .hc__video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .hc__play {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .hc__play img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 1.4s var(--ease-smooth);
+  }
+  .hc__play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(8 16 28 / 0.18);
+    transition: background-color 0.4s;
+  }
+  .hc__play:hover img {
+    transform: scale(1.02);
+  }
+  .hc__play:hover::after {
+    background: rgb(8 16 28 / 0.08);
+  }
+  .hc__button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: clamp(3.75rem, 7.5vw, 6.5rem);
+    aspect-ratio: 1.45;
+    border-radius: 24%;
+    background: rgb(12 16 22 / 0.74);
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s, transform 0.4s var(--ease-smooth);
+  }
+  .hc__button svg {
+    width: 38%;
+    fill: #fff;
+  }
+  .hc__play:hover .hc__button {
+    background: #0661a4;
+    transform: translate(-50%, -50%) scale(1.06);
   }
 
   /* ---------- the four cards ---------- */

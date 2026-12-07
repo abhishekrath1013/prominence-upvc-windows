@@ -79,6 +79,9 @@ function init() {
   gsap.set("[data-hm='hw-word'] > *", { opacity: 0, y: 14 });
   gsap.set(hm('hw-copy'), { opacity: 0, y: 30 });
 
+  gsap.set(hm('hi-fade'), { opacity: 0, y: 26 });
+  gsap.set(hm('hi-card'), { opacity: 0, y: 60 });
+
   gsap.set(hm('hl-line'), { yPercent: 118 });
   gsap.set(hm('hl-photo'), { opacity: 0, scale: 1.06, transformOrigin: '70% 40%' });
   gsap.set(hm('hl-fade'), { opacity: 0, y: 26 });
@@ -142,6 +145,17 @@ function init() {
         .to(hm('hw-copy'), { opacity: 1, y: 0, duration: 1.3, stagger: 0.14, ease: EASE_SOFT }, 0.75);
     },
     'top 62%'
+  );
+
+  /* ---------------- in-house expertise: the section is taller than the screen, so it stays until it has left ---------------- */
+  reveal(
+    $$('.hi')[0],
+    (tl) => {
+      tl.to(hm('hi-fade'), { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: EASE_SOFT }, 0)
+        .to(hm('hi-card'), { opacity: 1, y: 0, duration: 1.4, stagger: 0.12, ease: EASE_SOFT }, 0.2);
+    },
+    'top 72%',
+    'bottom top'
   );
 
   /* ---------------- tested to the limit ---------------- */

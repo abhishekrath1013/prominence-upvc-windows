@@ -1,29 +1,45 @@
 ---
-// "Casement uPVC Windows Designs", as drawn in the client's page design: a bright living room with the window on the left
-// and a frosted control panel on the right. The window itself is live (scripts/designer/designer.ts), ported from the
-// Prominance aluminium site's designer: type, finish, frame width, open / close and reset.
+// "… uPVC Windows Designs" on the product pages, as drawn in the client's casement page design: a bright living room with
+// the window or door on the left and a frosted control panel on the right. The unit itself is live
+// (scripts/designer/designer.ts), ported from the Prominance aluminium site's designer: type, finish, frame width,
+// open / close and reset.
 //
 // Layers, bottom to top: the room photograph (assets/designer/room.jpg), the city view and the drawn window in the wall's
-// opening, and the arm of the sofa (sofa.png), which stands in front of the window. The room is the photograph from the
-// client's design, upscaled with Magnific; the city view, the handle and the window photographed in each finish
+// opening, and the arm of the sofa (sofa.png), which stands in front of the window. The door scene is the same room with
+// the window taken out of its wall (room-door.jpg) and a view from a balcony (view-door.jpg). The room is the photograph
+// from the client's design, upscaled with Magnific; the views, the handle and the window photographed in each finish
 // (assets/designer/profiles, which the live window is painted from) were made with Magnific.
 // Positions are in the design's own units: its section is 1326 x 823.5, and --s is one of those units on screen.
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import './window-scene.css';
-import room from '../../assets/designer/room.jpg';
-import view from '../../assets/designer/view.jpg';
+import roomWindow from '../../assets/designer/room.jpg';
+import roomDoor from '../../assets/designer/room-door.jpg';
+import viewWindow from '../../assets/designer/view.jpg';
+import viewDoor from '../../assets/designer/view-door.jpg';
 import sofa from '../../assets/designer/sofa.png';
 import handle from '../../assets/designer/handle.webp';
+import handlePlate from '../../assets/designer/handle-plate.webp';
+import handleLever from '../../assets/designer/handle-lever.webp';
 import { resolveImage } from '../../data/images';
-import { types, finishIds, FRAME, START_TYPE, START_FINISH } from '../../data/windowTypes';
+import { types, scenes, finishIds, FRAME, START_FINISH, type SceneKey, type TypeKey } from '../../data/windowTypes';
 
 interface Props {
   eyebrow: string;
   title: string;
   system: string;
+  /** a window in the wall, or a door down to the floor */
+  scene?: SceneKey;
+  /** the types offered, and the one shown first */
+  offer?: TypeKey[];
+  start?: TypeKey;
 }
-const { eyebrow, title, system } = Astro.props;
+const { eyebrow, title, system, scene = 'window', offer = ['sliding', 'casement', 'fold', 'fixed'], start = 'casement' } = Astro.props;
+const door = scene === 'door';
+const unit = door ? 'door' : 'window';
+const room = door ? roomDoor : roomWindow;
+const view = door ? viewDoor : viewWindow;
+const size = scenes[scene];
 
 // the window photographed in each finish, and its average colour, shown while the photograph loads
 const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/designer/profiles/*.webp', { eager: true });
@@ -49,12 +65,11 @@ const finishes = await Promise.all(
     };
   })
 );
-const startType = types.find((t) => t.key === START_TYPE)!;
 const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
 ---
 
-<section class="cwd" aria-labelledby="cwd-title">
-  <div class="cw" data-cw data-cw-handle={handle.src}>
+<section class={`cwd${door ? ' cwd--door' : ''}`} aria-labelledby="cwd-title">
+  <div class="cw" data-cw data-cw-scene={scene} data-cw-start={start} data-cw-handle={handle.src} data-cw-plate={handlePlate.src} data-cw-lever={handleLever.src}>
     <header class="cw__head">
       <p class="cw__eyebrow">{eyebrow}</p>
       <h2 id="cwd-title">{title}</h2>
@@ -64,7 +79,7 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
       <div class="cw__photo">
         <Image src={room} alt="" class="cw__room" widths={[1280, 1920, 2560, 3840]} sizes="(max-width: 700px) 370vw, (max-width: 1099px) 200vw, 166vw" quality={84} loading="lazy" />
         <div class="cw__win">
-          <div class="wn" data-wn>
+          <div class="wn" data-wn style={`--wn-w:${size.w};--wn-h:${size.h}`}>
             <div class="wn__scene" aria-hidden="true">
               <div class="wn__view">
                 <Image src={view} alt="" widths={[700, 1100, 1600]} sizes="(max-width: 700px) 85vw, 45vw" quality={86} loading="lazy" />
@@ -73,22 +88,22 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
             </div>
           </div>
         </div>
-        <Image src={sofa} alt="" class="cw__sofa" loading="lazy" />
+        {!door && <Image src={sofa} alt="" class="cw__sofa" loading="lazy" />}
       </div>
     </div>
 
-    <div class="cw__bar" role="group" aria-label="Configure your window">
+    <div class="cw__bar" role="group" aria-label={`Configure your ${unit}`}>
       <div class="cw__info" aria-live="polite">
-        <p class="cw__cap">Configure your window</p>
+        <p class="cw__cap">Configure your {unit}</p>
         <p class="cw__title">{system}</p>
-        <p class="cw__sub" data-cw-system>{startType.system}</p>
+        <p class="cw__sub" data-cw-system>{types[start].system[scene]}</p>
       </div>
 
       <div class="cw__actions">
         <button type="button" class="cw-btn" data-cw-open aria-pressed="false">
           <svg class="cw-btn__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v15H4zM4 4.5l7.5 3v9L4 19.5M9.4 11v2"></path></svg>
           <svg class="cw-btn__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v15H4zM12 4.5v15M9.8 11v2M14.2 11v2"></path></svg>
-          <span data-cw-open-label>Open</span><span class="sr-only"> window</span>
+          <span data-cw-open-label>{start === 'tilt' ? 'Tilt' : 'Open'}</span><span class="sr-only"> {unit}</span>
         </button>
         <button type="button" class="cw-btn" data-cw-reset>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 4.9a7.5 7.5 0 1 1-5.2 0M11.6 2.2 14.8 5l-3 2.9"></path></svg>
@@ -97,9 +112,15 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
       </div>
 
       <p class="cw__cap cw__cap--type">Type</p>
-      <div class="cw-seg" data-cw-seg role="group" aria-label="Window type">
+      <div class="cw-seg" data-cw-seg role="group" aria-label={`${door ? 'Door' : 'Window'} type`}>
         <span class="cw-seg__thumb" aria-hidden="true"></span>
-        {types.map((t) => <button type="button" class="cw-seg__btn" data-cw-type={t.key} aria-pressed={t.key === START_TYPE ? 'true' : 'false'}>{t.label}</button>)}
+        {
+          offer.map((key) => (
+            <button type="button" class="cw-seg__btn" data-cw-type={key} data-system={types[key].system[scene]} aria-pressed={key === start ? 'true' : 'false'}>
+              {types[key].label}
+            </button>
+          ))
+        }
       </div>
 
       <p class="cw__cap cw__cap--finish">Finish</p>
@@ -177,6 +198,25 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
     height: calc(102.9 * var(--s));
     max-width: none;
     pointer-events: none;
+  }
+
+  /* the door stands on the floor, in a plain reveal in the same wall */
+  .cwd--door .cw__win {
+    left: calc(604 * var(--s));
+    top: calc(215 * var(--s));
+    width: calc(418 * var(--s));
+  }
+  .cwd--door .cw__win::before {
+    content: '';
+    position: absolute;
+    inset: calc(-8 * var(--s)) calc(-8 * var(--s)) 0;
+    border: solid;
+    border-width: calc(8 * var(--s)) calc(8 * var(--s)) 0;
+    border-color: #cbbfb2 #ece4dc #ece4dc #d8cdc1;
+    box-shadow: 0 0 calc(10 * var(--s)) rgb(90 70 50 / 0.18);
+  }
+  .cwd--door .wn__view img {
+    object-position: 50% 100%;
   }
 
   /* the heading, on the ceiling */
@@ -486,6 +526,13 @@ const fill = ((FRAME.start - FRAME.min) / (FRAME.max - FRAME.min)) * 100;
     .cw__photo {
       top: calc(-165 * var(--s));
       left: calc(-579.8 * var(--s));
+    }
+    .cwd--door .cw__scene {
+      height: calc(520 * var(--s));
+    }
+    .cwd--door .cw__photo {
+      top: calc(-190 * var(--s));
+      left: calc(-523 * var(--s));
     }
     .cw__bar {
       margin-inline: 12px;

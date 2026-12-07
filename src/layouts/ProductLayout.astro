@@ -1,14 +1,20 @@
 ---
+// Every product page, in the order of the client's Inventa casement page: banner → overview beside the unit → why choose
+// it → a closer look → specifications → the designer → who it is for → closing. Profile drawings and sizing tables are
+// only on the casement window page, the one product the client has supplied them for.
 import { getEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import ProductHero from '../components/product/ProductHero.astro';
+import PageHero from '../components/page/PageHero.astro';
+import Overview from '../components/product/inventa/Overview.astro';
 import ProductStory from '../components/product/ProductStory.astro';
 import ProductGallery from '../components/product/ProductGallery.astro';
 import SeriesToggle from '../components/product/SeriesToggle.astro';
-import ProductFAQ from '../components/product/ProductFAQ.astro';
-import RelatedProducts from '../components/product/RelatedProducts.astro';
+import WindowDesigner from '../components/designer/WindowDesigner.astro';
+import Audiences from '../components/product/inventa/Audiences.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
 import { resolveImage } from '../data/images';
+import { productPages } from '../data/productPages';
+import { audiences } from '../data/inventaCasement';
 
 interface Props {
   category: 'window' | 'door';
@@ -16,30 +22,51 @@ interface Props {
 }
 const { category, style } = Astro.props;
 
-const id = `${category === 'window' ? 'windows' : 'doors'}/${style}`;
+const section = category === 'window' ? 'windows' : 'doors';
+const id = `${section}/${style}`;
 const entry = await getEntry('products', id);
-if (!entry) throw new Error(`Product not found: ${id}`);
+const page = productPages[id];
+if (!entry || !page) throw new Error(`Product not found: ${id}`);
 const p = entry.data;
 
-const categoryLabel = category === 'window' ? 'uPVC Window' : 'uPVC Door';
+const kind = category === 'window' ? 'Windows' : 'Doors';
+/** "Sliding", "Tilt & Turn": the name as it reads inside a sentence */
+const name = p.shortName.toLowerCase();
+const eyebrow = `Inventa ${name} system`;
 
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: p.title,
   description: p.whatIsIt,
-  category: categoryLabel,
+  category: `uPVC ${kind.slice(0, -1)}`,
   brand: { '@type': 'Brand', name: 'Prominance' },
   material: 'uPVC',
 };
 ---
 
 <BaseLayout title={p.title} description={p.whyChooseIt} structuredData={productSchema}>
-  <ProductHero categoryLabel={categoryLabel} title={p.title} shortName={p.shortName} whatIsIt={p.whatIsIt} heroImage={resolveImage(p.banner.image)} heroPos={p.banner.pos} heroAlt={p.banner.alt} idealFor={p.idealFor} />
-  <ProductStory heading={`Why homeowners choose ${p.shortName.toLowerCase()}`} lead={p.whyChooseIt} benefits={p.benefits} />
+  <PageHero
+    product
+    crumbs={[{ label: `uPVC ${kind}`, href: `/${section}/` }, { label: p.shortName, href: `/${id}/` }, { label: page.series }]}
+    title={page.hero}
+    titleLabel={page.hero.join(' ')}
+    sub={p.whatIsIt}
+    ctas={[
+      { label: 'Get a Quote', href: '/quote/', variant: 'secondary' },
+      { label: 'View Specifications', href: '#specs', variant: 'ghost' },
+    ]}
+    bg={resolveImage(p.banner.image)}
+    bgPos={p.banner.pos}
+    bgAlt={p.banner.alt}
+    showcase
+    facts={p.idealFor.slice(0, 2)}
+  />
+  <Overview eyebrow={`${p.shortName} uPVC ${kind.toLowerCase()} overview`} {...page.overview} />
+  <ProductStory heading={page.why.heading} lead={page.why.lead} benefits={p.benefits} />
   <ProductGallery heading="A closer look" items={p.gallery} />
   <SeriesToggle series={p.series} designOptions={p.designOptions} />
-  <ProductFAQ slugs={p.relatedFaqSlugs} />
-  <RelatedProducts category={category} excludeStyle={style} />
-  <FinalCTA />
+  <WindowDesigner eyebrow={eyebrow} title={`${p.shortName} uPVC ${kind} Designs`} system="Inventa" {...page.designer} />
+  <Audiences items={audiences} label={`Who Inventa ${name} ${kind.toLowerCase()} are for`} />
+  <FinalCTA {...page.closing} />
 </BaseLayout>

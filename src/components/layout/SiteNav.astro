@@ -1,6 +1,6 @@
 ---
 // The Prominance top bar — same layout and menus as the aluminium site (three links, centred logo, "Get a Quote"),
-// in the light theme. On phones it folds into a menu that also lists the rest of the site.
+// in the light theme. On phones the same links fold into a menu.
 //   variant="home"  → transparent, sits inside the hero and scrolls away with it
 //   variant="page"  → frosted white bar on every other page; tucks away on the way down, returns on the way up
 import { Image } from 'astro:assets';
@@ -16,16 +16,6 @@ const mainLinks = [
   { label: 'Products', href: '/products/' },
   { label: 'About us', href: '/why-prominance/' },
   { label: 'Resources', href: '/resources/' },
-];
-const moreLinks = [
-  { label: 'Windows', href: '/windows/' },
-  { label: 'Doors', href: '/doors/' },
-  { label: 'Finishes', href: '/colours/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Compare materials', href: '/compare/' },
-  { label: 'Questions', href: '/resources/faqs/' },
-  { label: 'Downloads', href: '/resources/downloads/' },
-  { label: 'Contact us', href: '/contact/' },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
@@ -47,7 +37,7 @@ const isActive = (href: string) => path.startsWith(href);
 
   <div id="pn-nav-menu" class="pn-nav__menu" hidden>
     <ul>
-      {[...mainLinks, ...moreLinks].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {mainLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       <li class="pn-nav__menu-cta"><a href="/quote/">Get a Quote</a></li>
     </ul>
   </div>
@@ -177,9 +167,8 @@ const isActive = (href: string) => path.startsWith(href);
       max-height: calc(100svh - 88px);
       overflow-y: auto;
       padding: 0.5rem 1.25rem 1rem;
-      background: rgb(255 255 255 / 0.98);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      background: #fff;
+      color: var(--color-brand-navy);
       border: 1px solid rgb(13 31 45 / 0.08);
       border-radius: 14px;
       box-shadow: 0 30px 60px -24px rgb(13 31 45 / 0.35);

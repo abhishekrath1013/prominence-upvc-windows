@@ -30,8 +30,10 @@ export interface LeafSpec {
   hinge: "left" | "right";
   /** centre of the handle, in the sash's own millimetres, if it has one */
   handle?: { x: number; y: number };
-  /** show the hinges on the hinged edge */
-  hinges?: boolean;
+  /** the handle's lever turns on its backplate (tilt & turn) */
+  lever?: boolean;
+  /** tops of the hinges on the hinged edge, in the sash's own millimetres */
+  hinges?: number[];
 }
 
 export interface LeafPose {
@@ -40,6 +42,10 @@ export interface LeafPose {
   z: number;
   /** radians, same sign as CSS rotateY */
   turn: number;
+  /** radians about the bottom edge; the top comes into the room */
+  tilt?: number;
+  /** the lever's angle in radians, same sign as CSS rotate */
+  lever?: number;
 }
 
 export interface Rect {
@@ -60,12 +66,16 @@ export interface SolidSpec {
   jambs: Rect[];
   /** the flat drawing that this replaces while open */
   flat: HTMLElement[];
+  /** how far the drawing reaches past the host, for a sash that comes into the room (mm) */
+  pad?: number;
 }
 
 /** viewer distance, equal to the CSS perspective */
 const PERSP = 3600;
 /** depth of a sash profile */
 const DEPTH = 70;
+/** how far above the middle of the handle its lever turns, as a share of the handle's height */
+export const LEVER_RISE = 0.1016;
 /** how far behind the sash face the glass sits */
 const GLASS = 24;
 const JAMB = 92;
@@ -176,7 +186,9 @@ function shaded(geometry: THREE.BufferGeometry) {
 
 /* ------------------------------ the drawing ------------------------------ */
 interface Body {
-  group: THREE.Group;
+  /** stands on the bottom of the hinged edge; the sash turns and tilts about it */
+  pivot: THREE.Group;
+  lever?: THREE.Mesh;
   /** darkened as the sash turns away from the room's light */
   skins: THREE.MeshBasicMaterial[];
   glass: THREE.MeshBasicMaterial;
@@ -199,7 +211,7 @@ export interface OpenLeaves {
   dispose(spec: SolidSpec): void;
 }
 
-export function createOpenLeaves(handleSrc: string): OpenLeaves {
+export function createOpenLeaves(handleSrc: string, plateSrc: string, leverSrc: string): OpenLeaves {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -224,10 +236,15 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
   const basic = (opts: THREE.MeshBasicMaterialParameters) => new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, ...opts });
   const fittingMaterial = basic({ vertexColors: true });
   /* the handle is the same photograph the closed window shows */
-  const handleMap = new THREE.TextureLoader().load(handleSrc);
-  handleMap.colorSpace = THREE.SRGBColorSpace;
-  handleMap.anisotropy = 8;
-  const handleMaterial = basic({ map: handleMap, transparent: true, alphaTest: 0.05 });
+  let redraw = () => {};
+  const fittingPhoto = (src: string) => {
+    const map = new THREE.TextureLoader().load(src, () => redraw());
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 8;
+    return basic({ map, transparent: true, alphaTest: 0.05 });
+  };
+  const photos = new Map<string, THREE.MeshBasicMaterial>();
+  const photo = (src: string) => photos.get(src) ?? photos.set(src, fittingPhoto(src)).get(src)!;
 
   function leaf(spec: LeafSpec): Body {
     const group = new THREE.Group();
@@ -264,20 +281,32 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
       m.position.set(x0 + x, -y, z);
       group.add(m);
     };
+    let lever: THREE.Mesh | undefined;
     if (spec.handle) {
       const { x, y } = spec.handle;
-      const grip = new THREE.Mesh(new THREE.PlaneGeometry(HANDLE.w, HANDLE.h), handleMaterial);
+      const grip = new THREE.Mesh(new THREE.PlaneGeometry(HANDLE.w, HANDLE.h), photo(spec.lever ? plateSrc : handleSrc));
       grip.position.set(x0 + x, -y, 12);
       grip.renderOrder = 2;
       group.add(grip);
-    }
-    if (spec.hinges) {
-      for (const top of [180, spec.h - 270]) {
-        fitting(new THREE.CylinderGeometry(9, 9, 90, 24), spec.hinge === "left" ? 3 : spec.w - 3, top + 45, 5);
+      if (spec.lever) {
+        // the lever turns about its own boss, a little above the middle of the plate
+        const rise = HANDLE.h * LEVER_RISE;
+        const plane = new THREE.PlaneGeometry(HANDLE.w, HANDLE.h);
+        plane.translate(0, -rise, 0);
+        lever = new THREE.Mesh(plane, photo(leverSrc));
+        lever.position.set(x0 + x, -y + rise, 20);
+        lever.renderOrder = 3;
+        group.add(lever);
       }
     }
+    for (const top of spec.hinges ?? []) {
+      fitting(new THREE.CylinderGeometry(9, 9, 90, 24), spec.hinge === "left" ? 3 : spec.w - 3, top + 45, 5);
+    }
 
-    return { group, skins: [face, side], glass };
+    const pivot = new THREE.Group();
+    group.position.y = spec.h;
+    pivot.add(group);
+    return { pivot, lever, skins: [face, side], glass };
   }
 
   const models = new Map<SolidSpec, Model>();
@@ -285,8 +314,9 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
     let model = models.get(spec);
     if (model) return model;
     const scene = new THREE.Scene();
-    const fov = THREE.MathUtils.radToDeg(2 * Math.atan(spec.h / 2 / PERSP));
-    const camera = new THREE.PerspectiveCamera(fov, spec.w / spec.h, 200, 12000);
+    const pad = spec.pad ?? 0;
+    const fov = THREE.MathUtils.radToDeg(2 * Math.atan((spec.h / 2 + pad) / PERSP));
+    const camera = new THREE.PerspectiveCamera(fov, (spec.w + 2 * pad) / (spec.h + 2 * pad), 200, 12000);
     camera.position.set(spec.w / 2, -spec.h / 2, PERSP);
 
     const materials: THREE.MeshBasicMaterial[] = [];
@@ -299,7 +329,7 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
 
     const bodies = spec.leaves.map((l) => {
       const body = leaf(l);
-      scene.add(body.group);
+      scene.add(body.pivot);
       materials.push(...body.skins, body.glass);
       return body;
     });
@@ -309,6 +339,7 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
   }
 
   const release = (spec: SolidSpec) => {
+    redraw = () => {};
     for (const el of spec.flat) el.style.visibility = "";
     if (surface.parentElement === spec.host) surface.remove();
   };
@@ -335,9 +366,20 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
     },
     draw(spec, open) {
       const model = build(spec);
-      const w = Math.max(1, spec.host.offsetWidth);
-      const h = Math.max(1, spec.host.offsetHeight);
+      const pad = spec.pad ?? 0;
+      const perMm = Math.max(1, spec.host.offsetWidth) / spec.w;
+      const w = Math.max(1, Math.round((spec.w + 2 * pad) * perMm));
+      const h = Math.max(1, Math.round((spec.h + 2 * pad) * perMm));
       if (surface.parentElement !== spec.host) spec.host.appendChild(surface);
+      const across = (n: number, of: number) => `${(100 * n) / of}%`;
+      Object.assign(surface.style, {
+        left: across(-pad, spec.w),
+        top: across(-pad, spec.h),
+        width: across(spec.w + 2 * pad, spec.w),
+        height: across(spec.h + 2 * pad, spec.h),
+      });
+      // a fitting's photograph may arrive after the sash has stopped moving
+      redraw = () => renderer.render(model.scene, model.camera);
       // drawn a little finer than the screen, so thin slanted edges stay clean
       const ratio = Math.min(Math.max(devicePixelRatio * 1.25, 1.5), 2.5);
       if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
@@ -347,9 +389,10 @@ export function createOpenLeaves(handleSrc: string): OpenLeaves {
       const poses = spec.pose(open);
       model.bodies.forEach((body, i) => {
         const p = poses[i];
-        body.group.position.set(p.x, -spec.leaves[i].y, p.z);
-        body.group.rotation.y = p.turn;
-        const away = Math.abs(Math.sin(p.turn));
+        body.pivot.position.set(p.x, -(spec.leaves[i].y + spec.leaves[i].h), p.z);
+        body.pivot.rotation.set(p.tilt ?? 0, p.turn, 0);
+        if (body.lever) body.lever.rotation.z = -(p.lever ?? 0);
+        const away = Math.abs(Math.sin(p.turn || (p.tilt ?? 0)));
         const light = Math.pow(1 - 0.14 * away, 2.2);
         for (const m of body.skins) m.color.setScalar(light);
         // glass seen at an angle reflects more

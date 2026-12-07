@@ -4,6 +4,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import QuoteWizard from '../components/forms/QuoteWizard.astro';
+import Breadcrumbs from '../components/page/Breadcrumbs.astro';
 import pointing from '../assets/srk/point-both-hips.webp';
 import { contact } from '../data/brand';
 
@@ -22,7 +23,7 @@ const promises = [
     <div class="qp__lines" aria-hidden="true"></div>
     <div class="qp__inner">
       <div class="qp__copy">
-        <p class="qp__eyebrow">Get a Quote</p>
+        <Breadcrumbs />
         <h1 id="qp-title" class="qp__title">Tell us about <span>your home.</span></h1>
         <p class="qp__sub">Five quick questions, and we will take it from there. No obligation, no pressure.</p>
         <ul class="qp__list">
@@ -78,14 +79,6 @@ const promises = [
   .qp__copy {
     align-self: start;
     padding-bottom: 3rem;
-  }
-  .qp__eyebrow {
-    margin: 0 0 1.2rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #8fe39a;
   }
   .qp h1.qp__title {
     margin: 0;

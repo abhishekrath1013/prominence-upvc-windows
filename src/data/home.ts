@@ -39,6 +39,8 @@ export const comfort = {
   intro:
     'The best things about home are the moments you enjoy inside it. Prominance uPVC windows are designed to create a more comfortable environment, helping protect your spaces from outside noise, harsh weather and everyday disturbances.',
   cta: { label: 'Discover Everyday Comfort', href: '/windows/' },
+  // the brand film on YouTube; its still is assets/home/video-poster.jpg
+  video: { id: '4js3Kf5gRCk', title: 'Shah Rukh Khan x Prominance | Windows for the World You Deserve' },
   cards: [
     {
       photo: 'quiet',
@@ -221,6 +223,43 @@ export const warranty = {
   // CONFIRM: what is covered, who honours it, transferability, how to claim.
   small: '20-year warranty against colour degradation on profiles and laminates.',
   way: 'The Prominance way.',
+};
+
+/* ------------------------------- 5b · in-house expertise (from the Prominance Window Systems site) */
+// CONFIRM: 22,000 MT here, while other material says 30,000 MT.
+// photo: a name in assets/home/infra
+export const infra = {
+  eyebrow: 'Our infrastructure',
+  title: 'In-house expertise',
+  lead: 'From precision blending to rigorous testing, our in-house capabilities create uPVC profiles engineered for Indian conditions.',
+  capacity: { value: '22,000', label: 'MT annual production capacity', since: 'Manufacturing since 2011' },
+  note: 'Engineered for UV resistance and mechanical performance beyond EN 12608-1:2016 requirements.',
+  cards: [
+    {
+      photo: 'blending',
+      alt: 'Automated weighing and batching',
+      title: ['Precision in', 'every blend'],
+      text: 'PLC- and SCADA-controlled batching ensures accurate weighing, mixing and temperature control for a consistent blend.',
+    },
+    {
+      photo: 'tooling',
+      alt: 'Tool design and maintenance',
+      title: ['Expert tooling.', 'Lasting precision.'],
+      text: 'In-house die design and specialist maintenance keep high-grade steel tooling production-ready and dimensions precise.',
+    },
+    {
+      photo: 'extrusion',
+      alt: 'Extruders and downstream equipment',
+      title: ['European technology.', 'Consistent output.'],
+      text: 'Imported extruders, advanced calibration and purified chilled water deliver consistent profiles with accurate dimensions.',
+    },
+    {
+      photo: 'lab',
+      alt: 'Quality lab and research',
+      title: ['Tested rigorously.', 'Developed in-house.'],
+      text: 'European and Japanese lab equipment supports EN 12608 testing, backed by in-house R&D, 3D printing and prototyping.',
+    },
+  ],
 };
 
 /* -------------------------------------------- 6 · Every Component (APPROVED) */

@@ -61,8 +61,11 @@ const { eyebrow, title, paragraphs, image, alt } = Astro.props;
   }
   .ov__window :global(img) {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
+    max-height: 40rem;
+    margin-inline: auto;
   }
   @media (max-width: 860px) {
     .ov__wrap {

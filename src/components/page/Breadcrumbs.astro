@@ -1,0 +1,68 @@
+---
+// Home → section → page, in spaced green capitals, on a dark banner.
+import { crumbsFor, type Crumb } from '../../data/crumbs';
+
+interface Props {
+  /** leave out to build the trail from the page's address; the last entry is the current page */
+  items?: Crumb[];
+}
+const { items = crumbsFor(Astro.url.pathname) } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li>
+      <a href="/" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" /></svg>
+      </a>
+    </li>
+    {items.map((c, i) => <li>{c.href && i < items.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current={i === items.length - 1 ? 'page' : undefined}>{c.label}</span>}</li>)}
+  </ol>
+</nav>
+
+<style is:global>
+  .crumbs {
+    margin: 0 0 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8fe39a;
+  }
+  .crumbs ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.7rem;
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
+  }
+  .crumbs li + li::before {
+    content: '→';
+    margin-right: 0.7rem;
+    color: rgb(255 255 255 / 0.45);
+  }
+  .crumbs a:hover {
+    color: #fff;
+  }
+  .crumbs svg {
+    display: block;
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 600px) {
+    .crumbs {
+      letter-spacing: 0.18em;
+      font-size: 0.7rem;
+    }
+  }
+</style>
