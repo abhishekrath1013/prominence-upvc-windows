@@ -1,0 +1,145 @@
+---
+// Specifications: the sizing possibilities of the system, on navy.
+interface Props {
+  title: string;
+  system: string[];
+  summary: string;
+  caption: string;
+  rows: { label: string; min: number[]; max: number[] }[];
+  note: string;
+}
+const { title, system, summary, caption, rows, note } = Astro.props;
+---
+
+<section class="sz on-dark" id="specs" aria-labelledby="sz-title">
+  <div class="sz__wrap">
+    <div class="reveal">
+      <h2 id="sz-title">{title}</h2>
+      <p class="sz__system">{system.map((l) => <span>{l}</span>)}</p>
+      <p class="sz__summary">{summary}</p>
+    </div>
+
+    <div class="sz__tablewrap reveal">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <td rowspan="2"></td>
+            <th scope="colgroup" colspan="2">Minimum</th>
+            <th scope="colgroup" colspan="2">Maximum</th>
+          </tr>
+          <tr class="sz__sub">
+            <th scope="col">Width</th>
+            <th scope="col">Height</th>
+            <th scope="col">Width</th>
+            <th scope="col">Height</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {[...r.min, ...r.max].map((n) => <td>{n}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="sz__note">{note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sz {
+    padding: clamp(3.5rem, 10svh, 6.5rem) 0;
+    background: linear-gradient(120deg, #06202f 0%, #0b2f46 60%, #0a3a57 100%);
+    color: #fff;
+    scroll-margin-top: 4rem;
+  }
+  .sz__wrap {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .sz__system {
+    margin-top: 1.4rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #8fe39a;
+  }
+  .sz__system span {
+    display: block;
+  }
+  .sz__summary {
+    margin-top: 0.8rem;
+    max-width: 24rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .sz__tablewrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    padding-bottom: 1.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.7);
+  }
+  th,
+  td {
+    padding: 0.85rem 0.6rem;
+    text-align: left;
+    font-weight: 500;
+  }
+  thead th[colspan] {
+    font-size: 0.95rem;
+    color: #fff;
+  }
+  .sz__sub th {
+    font-size: 0.8rem;
+    color: rgb(255 255 255 / 0.55);
+    border-bottom: 1px solid rgb(255 255 255 / 0.28);
+  }
+  tbody th {
+    padding-left: 0;
+    white-space: nowrap;
+    color: rgb(255 255 255 / 0.85);
+  }
+  tbody tr {
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+  tbody td {
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+  }
+  .sz__note {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color: rgb(255 255 255 / 0.5);
+  }
+  @media (max-width: 860px) {
+    .sz__wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    th,
+    td {
+      padding-inline: 0.35rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>

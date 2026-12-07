@@ -1,0 +1,48 @@
+---
+// What the system offers each of the people who buy it, three columns ruled off from one another.
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="au" aria-label="Who Inventa casement is for">
+  <div class="au__wrap">
+    {
+      items.map((it) => (
+        <div class="au__item reveal">
+          <h2>{it.title}</h2>
+          <p>{it.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .au {
+    padding: clamp(3rem, 8svh, 5rem) 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .au__wrap {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+  .au__item h2 {
+    font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  }
+  .au__item p {
+    margin-top: 0.8rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+  }
+  @media (max-width: 760px) {
+    .au__wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

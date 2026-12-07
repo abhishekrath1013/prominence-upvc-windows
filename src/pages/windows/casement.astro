@@ -1,5 +1,60 @@
 ---
-import ProductLayout from '../../layouts/ProductLayout.astro';
+// The Inventa casement window page, built to the client's design for this page.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import Overview from '../../components/product/inventa/Overview.astro';
+import ProductStory from '../../components/product/ProductStory.astro';
+import ProductGallery from '../../components/product/ProductGallery.astro';
+import Sizing from '../../components/product/inventa/Sizing.astro';
+import CasementDesigner from '../../components/designer/CasementDesigner.astro';
+import Drawings from '../../components/product/inventa/Drawings.astro';
+import Audiences from '../../components/product/inventa/Audiences.astro';
+import FinalCTA from '../../components/home/FinalCTA.astro';
+import { getEntry } from 'astro:content';
+import { resolveImage } from '../../data/images';
+import { meta, hero, overview, why, sizing, audiences, closing } from '../../data/inventaCasement';
+import windowCutout from '../../assets/inventa/window.png';
+
+const entry = await getEntry('products', 'windows/casement');
+if (!entry) throw new Error('Product not found: windows/casement');
+const { banner, gallery } = entry.data;
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: meta.title,
+  description: meta.description,
+  category: 'uPVC Window',
+  brand: { '@type': 'Brand', name: 'Prominance' },
+  material: 'uPVC',
+};
+const system = 'Inventa casement system';
 ---
 
-<ProductLayout category="window" style="casement" />
+<BaseLayout title={meta.title} description={meta.description} structuredData={productSchema}>
+  <PageHero
+    crumbs={hero.crumbs}
+    title={hero.title}
+    titleLabel={meta.title}
+    sub={hero.sub}
+    ctas={[
+      { label: 'Get a Quote', href: '/quote/', variant: 'secondary' },
+      { label: 'View Specifications', href: '#specs', variant: 'ghost' },
+    ]}
+    bg={resolveImage(banner.image)}
+    bgPos={banner.pos}
+    bgAlt={banner.alt}
+    showcase
+    facts={hero.facts}
+  />
+  <Overview {...overview} image={windowCutout} alt="A white uPVC casement window with one sash open" />
+  <ProductStory heading={why.heading} lead={why.lead} benefits={why.benefits} />
+  <ProductGallery heading="A closer look" items={gallery} />
+  <Sizing {...sizing} />
+  <CasementDesigner eyebrow={system} title="Casement uPVC Windows Designs" system="Inventa" />
+  <Drawings set="profiles" eyebrow={system} title="Casement uPVC Windows Profile Drawings" columns={7} />
+  <Drawings set="sections" eyebrow={system} title="Casement uPVC Windows Section Details" columns={7} tinted />
+  <Drawings set="glass" eyebrow={system} title="Casement uPVC Windows Glass Possibilities" columns={5} />
+  <Audiences items={audiences} />
+  <FinalCTA title={closing.title} sub={closing.sub} />
+</BaseLayout>

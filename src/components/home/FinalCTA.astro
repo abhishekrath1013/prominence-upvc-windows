@@ -5,14 +5,23 @@ import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import present from '../../assets/srk/present-hips.webp';
 import { contact } from '../../data/brand';
+
+interface Props {
+  title?: string;
+  sub?: string;
+}
+const {
+  title = 'Ready to see what Prominance windows would cost for your home?',
+  sub = 'Tell us a little about your project. It takes under two minutes, and no site visit is needed to start.',
+} = Astro.props;
 ---
 
 <section class="fc on-dark" aria-labelledby="fc-title">
   <div class="fc__inner">
     <div class="fc__copy reveal">
       <p class="fc__eyebrow">Let’s build something better</p>
-      <h2 id="fc-title" class="fc__title">Ready to see what Prominance windows would cost for your home?</h2>
-      <p class="fc__sub">Tell us a little about your project. It takes under two minutes, and no site visit is needed to start.</p>
+      <h2 id="fc-title" class="fc__title">{title}</h2>
+      <p class="fc__sub">{sub}</p>
       <div class="fc__cta">
         <Button href="/quote/" variant="white" size="lg">Get a Quote</Button>
         <Button href={contact.tollFreeHref} variant="outline-light" size="lg">Talk to an Expert</Button>

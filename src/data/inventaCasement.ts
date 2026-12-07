@@ -1,0 +1,72 @@
+// Copy for the Inventa casement window page (src/pages/windows/casement.astro), as set out in the client's page design.
+
+export const meta = {
+  title: 'Inventa Casement uPVC Windows',
+  description:
+    'Inventa casement uPVC windows: twin gasket sealing and multi-point locking for thermal and acoustic comfort, with reinforced mullions for large openings.',
+};
+
+export const hero = {
+  crumbs: [
+    { label: 'uPVC Windows', href: '/windows/' },
+    { label: 'Casement', href: '/windows/casement/' },
+    { label: 'Inventa Series' },
+  ],
+  title: ['Inventa Casement', 'uPVC Windows'],
+  sub: 'Designed for more strength and better performance with twin gasket sealing. Multi-point locking ensures tight closure for thermal and acoustic comfort.',
+  facts: ['Homes facing busy and noisy streets', 'Large fixed glass · Better views · More light'],
+};
+
+export const overview = {
+  eyebrow: 'Casement uPVC windows overview',
+  title: ['Strength outside.', 'Comfort within.'],
+  paragraphs: [
+    'Inventa Casement uPVC Windows are designed for more strength and better performance with twin gasket sealing. It is very useful when both thermal and acoustic performance is of prime consideration.',
+    'Thicker mullion profiles with reinforcements ensure sturdiness against heavy wind load. Mullions and transoms with external strengthening bars allow large windows to be designed with the required wind-load resistance.',
+  ],
+};
+
+export const why = {
+  heading: 'Why choose Inventa casement',
+  lead: 'One of the strongest systems from Prominance against wind load, with a tight seal for quieter, more comfortable living.',
+  benefits: [
+    {
+      title: 'Twin gasket sealing',
+      description: 'The gasket sealing coupled with multi-point locking ensures tight closure with no gaps for proper sealing, thermal and acoustic performance.',
+      photo: { image: 'showcase:windows-casement/benefit-1', alt: 'The lower corner of an open white casement window, showing its seals and hinge' },
+    },
+    {
+      title: 'Built for strength',
+      description: 'Thicker mullion profiles with reinforcements provide sturdiness against heavy wind load. External strengthening bars support large-size windows.',
+      photo: { image: 'showcase:windows-casement/benefit-2', alt: 'Locking hardware along the edge of an open white window sash' },
+    },
+    {
+      title: 'More view. More light.',
+      description: 'Supports large-sized fixed glass, enabling better views and more light. Ideal for halls and bedrooms facing busy and noisy streets.',
+      photo: { image: 'showcase:windows-casement/benefit-3', alt: 'A white bedroom lit by a wide run of large windows' },
+    },
+  ],
+};
+
+export const sizing = {
+  title: 'Specifications',
+  system: ['Inventa Casement', 'uPVC Windows'],
+  summary: 'Built for strength, thermal and acoustic performance, with the flexibility to create large openings.',
+  caption: 'Sizing possibilities',
+  rows: [
+    { label: 'Window size', min: [1350, 900], max: [4100, 2400] },
+    { label: 'Sash size', min: [450, 450], max: [850, 1800] },
+  ],
+  note: 'All dimensions are in mm',
+};
+
+export const audiences = [
+  { title: 'For your home', text: 'Hi-tech design and engineering with the flexibility to create an individual appearance for every home.' },
+  { title: 'For fabricators', text: 'Design and technical services based on functional and aesthetic needs, with profiles manufactured under stringent conditions.' },
+  { title: 'For architects', text: 'Robust uPVC systems developed for strenuous Indian conditions through state-of-the-art manufacturing.' },
+];
+
+export const closing = {
+  title: 'Ready to see what Inventa windows would cost for your home?',
+  sub: 'Tell us a little about your project. Our team can help you choose the right casement window system.',
+};

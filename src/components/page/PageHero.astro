@@ -17,6 +17,8 @@ interface Stat {
 }
 interface Props {
   eyebrow?: string;
+  /** a breadcrumb trail above the headline, in place of the eyebrow; the last entry is the current page */
+  crumbs?: { label: string; href?: string }[];
   /** the headline, one string per line; the last line takes the brand gradient */
   title: string[];
   /** plain-text headline for assistive tech and search when `title` is split for design */
@@ -48,6 +50,7 @@ interface Props {
 
 const {
   eyebrow,
+  crumbs = [],
   title,
   titleLabel,
   sub,
@@ -80,6 +83,22 @@ const hasStats = stats.length > 0;
   <div class="ph__grid">
     <div class="ph__copy">
       {eyebrow && <p class="ph__eyebrow">{eyebrow}</p>}
+      {
+        crumbs.length > 0 && (
+          <nav class="ph__eyebrow ph__crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <a href="/" aria-label="Home">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" /></svg>
+                </a>
+              </li>
+              {crumbs.map((c, i) => (
+                <li>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
       <h1 id="ph-title" class="ph__title" aria-label={titleLabel ?? title.join(' ')}>
         {title.map((l) => <span class="ph__line" aria-hidden="true">{l}</span>)}
       </h1>
@@ -88,7 +107,7 @@ const hasStats = stats.length > 0;
         ctas.length > 0 && (
           <div class="ph__cta">
             {ctas.map((c, i) => (
-              <Button href={c.href} variant={i === 0 && c.variant !== 'ghost' ? 'white' : 'outline-light'} size="lg">
+              <Button href={c.href} variant={i === 0 && c.variant !== 'ghost' ? (c.variant === 'secondary' ? 'secondary' : 'white') : 'outline-light'} size="lg">
                 {c.label}
               </Button>
             ))}
@@ -233,6 +252,51 @@ const hasStats = stats.length > 0;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: #8fe39a;
+  }
+  .ph__crumbs ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.7rem;
+  }
+  .ph__crumbs li + li::before {
+    content: '→';
+    margin-right: 0.7rem;
+    color: rgb(255 255 255 / 0.45);
+  }
+  .ph__crumbs a:hover {
+    color: #fff;
+  }
+  .ph__crumbs svg {
+    display: block;
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ph__crumbs li {
+    display: flex;
+    align-items: center;
+  }
+  /* a product's full name keeps to two lines */
+  .ph .ph__crumbs + h1.ph__title {
+    font-size: clamp(2.2rem, 3.9vw, 3.9rem);
+  }
+  /* beside a breadcrumb trail the facts are plain lines, not chips */
+  .ph__crumbs ~ .ph__facts {
+    flex-direction: column;
+  }
+  .ph__crumbs ~ .ph__facts li {
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    font-weight: 500;
   }
   .ph h1.ph__title {
     margin: 0;

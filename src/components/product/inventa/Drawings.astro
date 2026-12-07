@@ -1,0 +1,119 @@
+---
+// One set of the system's technical drawings (profiles, sections or glazing), numbered as in the client's design.
+// The drawings are the files of assets/inventa/<set>/, shown in the order of their names; each opens at full size.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  set: 'profiles' | 'sections' | 'glass';
+  eyebrow: string;
+  title: string;
+  /** how many drawings to a row on a wide screen */
+  columns: number;
+  tinted?: boolean;
+}
+const { set, eyebrow, title, columns, tinted = false } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/inventa/{profiles,sections,glass}/*.png', { eager: true });
+const drawings = await Promise.all(
+  Object.keys(files)
+    .filter((path) => path.includes(`/inventa/${set}/`))
+    .sort()
+    .map(async (path, i) => {
+      const image = files[path].default;
+      return { image, full: (await getImage({ src: image })).src, number: String(i + 1).padStart(2, '0') };
+    })
+);
+const id = `dr-${set}`;
+---
+
+<section class:list={['dr', { 'dr--tinted': tinted }]} aria-labelledby={id}>
+  <div class="dr__wrap">
+    <header class="reveal">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+    </header>
+    <ul class="dr__grid reveal" style={`--cols:${columns}`}>
+      {
+        drawings.map((d) => (
+          <li>
+            <a href={d.full} target="_blank" rel="noopener" aria-label={`${title}: drawing ${d.number}, full size`}>
+              <span class="dr__art">
+                <Image src={d.image} alt="" widths={[200, 400].filter((w) => w < d.image.width).concat(d.image.width)} sizes="(max-width: 700px) 45vw, 220px" loading="lazy" />
+              </span>
+              <span class="dr__num">{d.number}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dr {
+    padding: clamp(3rem, 8svh, 5.5rem) 0;
+  }
+  .dr--tinted {
+    background: var(--color-bone);
+  }
+  .dr__wrap {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+  }
+  .dr h2 {
+    margin: 0.8rem 0 clamp(1.75rem, 4svh, 2.75rem);
+  }
+  .dr__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 1rem);
+  }
+  .dr__grid a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 0.9rem 0.7rem 0.7rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 0.6rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .dr__grid a:hover {
+    border-color: var(--color-brand-blue);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .dr__art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .dr__art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .dr__num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-stone);
+  }
+  @media (max-width: 1000px) {
+    .dr__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .dr__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
