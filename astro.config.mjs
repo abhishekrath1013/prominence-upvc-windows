@@ -34,5 +34,9 @@ export default defineConfig({
       cssVariable: '--font-poppins-raw',
       weights: ['200', '300', '400', '500', '600', '700', '800'],
     },
+    // The three faces of the About us design; only that page loads them.
+    { provider: fontProviders.google(), name: 'Inter', cssVariable: '--font-inter-raw', weights: ['400', '500', '600', '700'], styles: ['normal'] },
+    { provider: fontProviders.google(), name: 'Plus Jakarta Sans', cssVariable: '--font-jakarta-raw', weights: ['300', '400', '500', '600'], styles: ['normal'] },
+    { provider: fontProviders.google(), name: 'Montserrat', cssVariable: '--font-montserrat-raw', weights: ['300', '500', '700'], styles: ['normal'] },
   ],
 });

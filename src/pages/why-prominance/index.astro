@@ -1,297 +1,1363 @@
 ---
-import { Image } from 'astro:assets';
+// About us, built to the client's page design: plant photograph hero → our story + four figures → principles →
+// our team → raw materials / batching / tooling → social channels → locations → PWDS brands.
+// The enquiry block and the footer are the site's own (hm/Contact, BaseLayout).
+//
+// Sizes are the design's pixels on its 1440px artboard, written as calc(N * var(--u)) so the page keeps the design's
+// proportions at any desktop width. Under 1100px --u becomes 1px and the sections stack.
+import { Image, Font } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/ui/SectionHeading.astro';
-import PageHero from '../../components/page/PageHero.astro';
-import Button from '../../components/ui/Button.astro';
-import FinalCTA from '../../components/home/FinalCTA.astro';
-import { certifications, standards } from '../../data/brand';
-import heroImg from '../../assets/home/factory-plant.jpg';
-import mixing from '../../assets/home/factory/mixing.jpg';
-import measuring from '../../assets/home/factory/measuring.jpg';
-import accreditations from '../../assets/images/real/brand/accreditations-full.png';
+import Contact from '../../components/hm/Contact.astro';
+import heroImg from '../../assets/about/hero-plant.jpg';
+import storyImg from '../../assets/about/story-villa.jpg';
+import { stats, principles, team, built, channels, posts, locations, brands } from '../../data/about';
+import { contact } from '../../data/brand';
 ---
 
 <BaseLayout
-  title="Why Prominance"
-  description="25,000+ hours of weather testing, SKZ-Germany and BSI-UK certification, European raw materials and 13 years of manufacturing experience."
+  title="About Prominance"
+  description="India's largest manufacturer of weather-resistant, energy-efficient uPVC windows and doors. Operating since 2011, 22,000 MT annual capacity, 100% lead-free profiles."
 >
-  <PageHero
-    title={['Every claim here', 'has a test result.']}
-    titleLabel="Every claim here is backed by a test result."
-    sub="Not marketing language. Independent lab data from SKZ-Germany, BSI-UK, SGS and CIPET, behind a factory built for one standard."
-    ctas={[
-      { label: 'View full test results', href: '/why-prominance/quality-standards/' },
-      { label: 'See the factory', href: '/why-prominance/infrastructure/', variant: 'ghost' },
-    ]}
-    bg={heroImg}
-    bgPos="50% 55%"
-  />
+  <Fragment slot="head">
+    <Font cssVariable="--font-inter-raw" />
+    <Font cssVariable="--font-jakarta-raw" />
+    <Font cssVariable="--font-montserrat-raw" />
+  </Fragment>
 
-  <section class="bg-surface-alt py-16 sm:py-20">
-    <div class="container-prom flex flex-col gap-10">
-      <SectionHeading
-        heading="Certified by the labs that set the standard."
-        description="Four independent bodies test Prominance profiles against international benchmarks."
-      />
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {certifications.map((c, i) => (
-          <div class="reveal rounded-xl border border-border bg-white p-6" data-reveal-delay={i * 80}>
-            <span class="font-sans text-base font-bold text-brand-blue">{c.body}</span>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{c.detail}</p>
-          </div>
+  <div class="ab">
+    <!-- hero -->
+    <section class="ab-hero">
+      <Image src={heroImg} alt="The Prominance extrusion plant in Coimbatore, seen from above" class="ab-hero__img" widths={[900, 1400, 1867]} sizes="(min-width: 1100px) 146vw, 260vw" loading="eager" fetchpriority="high" quality={85} />
+      <div class="ab-hero__shade"></div>
+      <h1 class="ab-hero__title"><span>About </span><strong>Prominance</strong></h1>
+      <p class="ab-hero__sub">India's largest manufacturer of weather-resistant, energy-efficient uPVC <br />windows &amp; doors, designed for the harsh Indian climate.</p>
+    </section>
+
+    <!-- our story -->
+    <section class="ab-story">
+      <div class="ab-story__head reveal">
+        <p class="ab-tag ab-tag--warm">Our Story</p>
+        <h2>Prominance began operations in 2011 <br /><span>with ultra-modern extrusion technology</span> <br />and an annual capacity of 22,000 MT.</h2>
+      </div>
+      <div class="ab-story__row">
+        <div class="ab-story__copy reveal">
+          <p>Our profiles are 100% lead-free, made from raw materials sourced from European Fortune 500 companies, and exceed the EN12608-1:2016 standard for UV resistance and mechanical properties. Accredited by SKZ-Germany.</p>
+          <ul>
+            <li>EN12608-1:2016 Exceeded</li>
+            <li>SKZ-Germany Accredited</li>
+          </ul>
+        </div>
+        <figure class="ab-story__photo reveal" data-reveal-delay="120">
+          <Image src={storyImg} alt="A hillside villa with floor-to-ceiling glazing above an infinity pool" widths={[600, 900, 1024]} sizes="(min-width: 1100px) 44vw, 94vw" />
+        </figure>
+      </div>
+      <ul class="ab-stats" data-stagger="90">
+        {stats.map((s) => (
+          <li class="reveal">
+            <p class="ab-stats__value">{s.value}{s.plus && <sup>+</sup>}{s.unit && ` ${s.unit}`}</p>
+            <h3>{s.label}</h3>
+            <p class="ab-stats__text">{s.text}</p>
+          </li>
         ))}
-      </div>
-      <!-- The full accreditation strip from the brochure (BSI, SKZ, ift, ASTM, SGS, RoHS, lead-free, UWDMA, IGBC, CIPET, ISO 9001).
-           Wide screens show it as one row; phones show the same image as two rows so no logo is cut or shrunk to nothing. -->
-      <div class="reveal rounded-xl bg-white p-4 sm:p-6" role="group" aria-label="Accreditation marks">
-        <Image src={accreditations} alt="Accreditation marks: BSI United Kingdom, SKZ Germany, ift Rosenheim, ASTM International, SGS, RoHS compliant, lead-free, UWDMA member, Indian Green Building Council, CIPET and ISO 9001:2015" width={1800} height={157} widths={[900, 1400, 1800]} sizes="(min-width: 1320px) 1240px, 90vw" class="mx-auto hidden h-auto w-full max-w-[1240px] sm:block" />
-        <div class="flex flex-col gap-4 sm:hidden" aria-hidden="true">
-          <div class="overflow-hidden" style="aspect-ratio: 5.33">
-            <Image src={accreditations} alt="" width={1800} height={157} widths={[900, 1400]} sizes="90vw" class="block h-auto max-w-none" style="width: 215% !important" loading="lazy" />
-          </div>
-          <div class="overflow-hidden" style="aspect-ratio: 6.13">
-            <Image src={accreditations} alt="" width={1800} height={157} widths={[900, 1400]} sizes="90vw" class="block h-auto max-w-none" style="width: 186.9% !important; margin-left: -86.9%" loading="lazy" />
-          </div>
+      </ul>
+    </section>
+
+    <!-- principles -->
+    <section class="ab-pr">
+      <div class="ab-pr__head reveal">
+        <div>
+          <p class="ab-pr__pill">• Principles</p>
+          <h2>Guided by excellence. <br />Engineered for longevity.</h2>
         </div>
+        <p class="ab-pr__lead">Guided by manufacturing excellence, constant innovation, and long-term partner value across every profile we extrude.</p>
       </div>
-    </div>
-  </section>
+      <ul class="ab-pr__grid" data-stagger="110">
+        {principles.map((p) => (
+          <li class="ab-pr__card reveal">
+            <Image src={p.image} alt={p.alt} widths={[500, 800, 1100]} sizes="(min-width: 1100px) 30vw, 94vw" />
+            <p class="ab-pr__tag">{p.tag}</p>
+            <div class="ab-pr__body">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <!-- two things we never compromise on -->
-  <section class="wp-pillars">
-    <div class="container-prom">
-      <header class="wp-pillars__head reveal">
-        <p class="eyebrow">How it is made</p>
-        <h2>Two things we never compromise on.</h2>
-      </header>
-      <div class="wp-grid">
-        <article class="wp-tile wp-tile--photo wp-tile--a reveal">
-          <Image src={mixing} alt="The blending and batching plant" class="wp-tile__img" widths={[800, 1200, 1600]} sizes="(min-width: 1024px) 58vw, 94vw" />
-          <div class="wp-tile__shade"></div>
-          <div class="wp-tile__body">
-            <span class="wp-tile__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.2 9a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3" /><path d="M7.5 15h9" /></svg>
-            </span>
-            <h3>Built on European raw material</h3>
-            <p>
-              Profiles use European-sourced, 100% lead-free raw material on a Calcium-Zinc based formulation, not the recycled or lead-stabilised
-              compounds still common in the market. Every batch is weighed and mixed under PLC and SCADA control, so composition stays
-              consistent from the first metre to the millionth.
-            </p>
-            <ul class="wp-chips">
-              <li>100% lead-free</li>
-              <li>Calcium-Zinc formulation</li>
-              <li>PLC + SCADA batching</li>
-            </ul>
-            <Button href="/why-prominance/infrastructure/" variant="white">See the manufacturing process</Button>
-          </div>
-        </article>
+    <!-- our team -->
+    <section class="ab-team">
+      <div class="ab-team__intro reveal">
+        <p class="ab-tag">Our Team</p>
+        <h2>People building clarity <span>into every profile and system</span></h2>
+        <p class="ab-team__lead">Four specialized disciplines working in sequence — from market study and polymer science to precision extrusion.</p>
+      </div>
+      <ol class="ab-team__list" data-stagger="80">
+        {team.map((t, i) => (
+          <li class="reveal">
+            <span aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-        <article class="wp-tile wp-tile--photo wp-tile--b reveal" data-reveal-delay="90">
-          <Image src={measuring} alt="A profile section being checked on a measuring projector" class="wp-tile__img" widths={[700, 1000, 1400]} sizes="(min-width: 1024px) 40vw, 94vw" />
-          <div class="wp-tile__shade"></div>
-          <div class="wp-tile__body">
-            <span class="wp-tile__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9.5-4.1-1.6-7-5.3-7-9.5V6l7-3Z" /><path d="m8.8 12 2.4 2.4L15.4 10" /></svg>
-            </span>
-            <h3>Tested to standards, not marketing copy</h3>
-            <p>Covering weatherability, impact resistance, flexural strength and flammability, not just dimensional accuracy.</p>
-            <Button href="/why-prominance/quality-standards/" variant="white">View full test results</Button>
-          </div>
-        </article>
+    <!-- built for prominance -->
+    <section class="ab-built">
+      <div class="reveal">
+        <p class="ab-tag">Built for Prominance</p>
+        <h2>European raw materials, <span>automated batching &amp; DIN tooling</span></h2>
+      </div>
+      <ul class="ab-built__grid" data-stagger="110">
+        {built.map((b) => (
+          <li class="ab-built__card reveal">
+            <Image src={b.image} alt={b.alt} widths={[500, 800, 1100]} sizes="(min-width: 1100px) 30vw, 94vw" />
+            <div class="ab-built__panel">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-        <div class="wp-tile wp-tile--numbers reveal" data-reveal-delay="160">
+    <!-- social -->
+    <section class="ab-social">
+      <div class="ab-social__wrap">
+        <div class="ab-social__head reveal">
           <div>
-            <strong>100<small>%</small></strong>
-            <span>lead-free, Calcium-Zinc based</span>
+            <p class="ab-social__eyebrow">Social activity</p>
+            <h2>Latest from our channels.</h2>
           </div>
-          <div>
-            <strong>{standards.length}<small>+</small></strong>
-            <span>international standards referenced</span>
-          </div>
+          <ul>
+            {channels.map((c) => (
+              <li><a href={c.href} target="_blank" rel="noopener noreferrer">{c.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3.5 2H10v6.500" /></svg></a></li>
+            ))}
+          </ul>
         </div>
+        <ul class="ab-social__grid" data-stagger="80">
+          {posts.map((p) => (
+            <li class="reveal">
+              <a class="ab-post" href={`https://www.instagram.com/reel/${p.code}/`} target="_blank" rel="noopener noreferrer" data-reel={p.code} aria-label={`Play the Instagram reel by ${p.by}: ${p.text}`}>
+                <Image src={p.cover} alt="" widths={[300, 540]} sizes="(min-width: 1100px) 19vw, 250px" class="ab-post__cover" />
+                <span class="ab-post__top"><span>Instagram</span><span>{p.length}</span></span>
+                <span class="ab-post__play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" /></svg></span>
+                <span class="ab-post__foot">
+                  <span class="ab-post__text">{p.text}</span>
+                  <span class="ab-post__ago">@{p.by} · {p.date}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <p class="wp-standards reveal" aria-label="Standards referenced">
-        {standards.map((st) => <span>{st}</span>)}
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <FinalCTA />
+    <!-- locations -->
+    <section class="ab-loc">
+      <div class="ab-loc__wrap">
+        <div class="ab-loc__head reveal">
+          <h2>Our locations</h2>
+          <p>{locations.length} locations</p>
+        </div>
+        <ul class="ab-loc__grid">
+          {locations.map((l) => (
+            <li class="reveal">
+              <h3 class="font-display">{l.city}</h3>
+              <p class:list={['ab-loc__area', l.hq && 'is-hq']}>{l.area}</p>
+              <address>{l.address}</address>
+              {l.tollFree && <p class="ab-loc__phone">Toll-free: <a href={contact.tollFreeHref}>{contact.tollFree}</a></p>}
+            </li>
+          ))}
+        </ul>
+        <a class="ab-loc__btn" href="/contact/">Find a dealer near you <svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 7h13M8.500 1.500L14 7l-5.500 5.500" /></svg></a>
+      </div>
+    </section>
+
+    <!-- our creative brands -->
+    <section class="ab-brands">
+      <div class="ab-brands__stage">
+        <p class="ab-brands__kicker">PWDS</p>
+        <h2>Our Creative <strong>Brands</strong></h2>
+        <ul>
+          {brands.map((b) => (
+            <li style={`--x:${b.x};--y:${b.y};--w:${b.w};--h:${b.h}`}>
+              <img src={b.logo.src} alt={b.name} width={b.w} height={b.h} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- a reel plays here, in Instagram's own player; nothing is loaded from Instagram until a card is pressed -->
+  <dialog class="ab-player" data-player aria-label="Instagram reel">
+    <button type="button" data-player-close aria-label="Close video">×</button>
+    <div data-player-frame></div>
+  </dialog>
+
+  <Contact />
 </BaseLayout>
 
-<style is:global>
-  /* ---- two things we never compromise on ---- */
-  .wp-pillars {
-    padding: clamp(4rem, 9vw, 7rem) 0;
-    background: #f3f5f7;
+<script>
+  const player = document.querySelector<HTMLDialogElement>('[data-player]');
+  const frame = player?.querySelector<HTMLElement>('[data-player-frame]');
+  if (player && frame && typeof player.showModal === 'function') {
+    const lenis = () => (window as any).__lenis;
+    document.querySelectorAll<HTMLAnchorElement>('[data-reel]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        // a modified click still opens the reel on Instagram in a new tab
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const video = document.createElement('iframe');
+        video.src = `https://www.instagram.com/reel/${card.dataset.reel}/embed/`;
+        video.title = card.getAttribute('aria-label') ?? 'Instagram reel';
+        video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        video.allowFullscreen = true;
+        frame.replaceChildren(video);
+        player.showModal();
+        lenis()?.stop();
+        document.documentElement.style.overflow = 'hidden';
+      });
+    });
+    player.querySelector('[data-player-close]')?.addEventListener('click', () => player.close());
+    player.addEventListener('click', (e) => e.target === player && player.close()); // a press on the dimmed page
+    player.addEventListener('close', () => {
+      frame.replaceChildren(); // stops the sound
+      lenis()?.start();
+      document.documentElement.style.overflow = '';
+    });
   }
-  .wp-pillars__head {
-    margin-bottom: clamp(1.75rem, 4vw, 3rem);
-    max-width: 40rem;
+</script>
+
+<style>
+  .ab {
+    --inter: var(--font-inter-raw), 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --jakarta: var(--font-jakarta-raw), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    --montserrat: var(--font-montserrat-raw), 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    container-type: inline-size;
+    padding-top: 76px; /* the header floats over the page; the design starts below it */
+    font-family: var(--inter);
+    background: #fff;
   }
-  .wp-pillars__head .eyebrow {
-    margin-bottom: 0.9rem;
-  }
-  .wp-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    gap: 1.25rem;
-  }
-  .wp-tile {
+  .ab > section {
+    --u: min(100cqw / 1440, 1.25px);
     position: relative;
+  }
+  .ab address {
+    font-style: normal;
+  }
+
+  /* ---------------- hero ---------------- */
+  .ab > .ab-hero {
+    height: calc(767 * var(--u));
     overflow: hidden;
-    border-radius: 14px;
     color: #fff;
-    isolation: isolate;
   }
-  .wp-tile--a {
-    grid-column: 1 / span 7;
-    grid-row: 1 / span 2;
-    min-height: 36rem;
+  .ab-hero__img {
+    position: absolute;
+    left: -22.78%;
+    top: calc(-178 * var(--u));
+    width: 145.55%;
+    max-width: none;
+    height: auto;
   }
-  .wp-tile--b {
-    grid-column: 8 / span 5;
-    grid-row: 1;
-    min-height: 22rem;
+  .ab-hero__shade {
+    position: absolute;
+    inset: calc(358 * var(--u)) 0 0;
+    background: linear-gradient(180deg, rgb(28 121 170 / 0) 0%, rgb(8 108 167) 80%);
   }
-  .wp-tile__img {
+  .ab-hero__title {
+    position: absolute;
+    left: calc(64 * var(--u));
+    top: calc(437 * var(--u));
+    font-family: var(--inter);
+    color: #fff;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ab-hero__title span {
+    display: block;
+    font-size: calc(86 * var(--u));
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  .ab-hero__title strong {
+    display: block;
+    margin: calc(-16 * var(--u)) 0 0 calc(-8 * var(--u));
+    font-size: calc(147.8 * var(--u));
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
+  .ab-hero__sub {
+    position: absolute;
+    left: calc(64 * var(--u));
+    top: calc(648 * var(--u));
+    font-size: max(calc(16.9 * var(--u)), 13px);
+    line-height: 1.54;
+  }
+
+  .ab-tag {
+    display: inline-flex;
+    align-items: center;
+    height: calc(27 * var(--u));
+    padding-inline: calc(14 * var(--u));
+    border-radius: calc(6 * var(--u));
+    background: #ebedf2;
+    font-size: max(calc(13.5 * var(--u)), 12px);
+    font-weight: 500;
+    color: #4b5462;
+  }
+  .ab-tag--warm {
+    background: #ececec;
+    color: #424242;
+  }
+
+  /* ---------------- our story ---------------- */
+  .ab > .ab-story {
+    padding: calc(90 * var(--u)) 0 calc(144 * var(--u));
+  }
+  .ab-story__head {
+    padding-left: calc(56 * var(--u));
+  }
+  .ab-story h2 {
+    margin-top: calc(17 * var(--u));
+    font-family: var(--inter);
+    font-weight: 400;
+    font-size: calc(38.2 * var(--u));
+    line-height: calc(47 * var(--u));
+    letter-spacing: -0.022em;
+    color: #494949;
+  }
+  .ab-story h2 span {
+    color: #7e7e7e;
+  }
+  .ab-story__row {
+    display: grid;
+    grid-template-columns: calc(665 * var(--u)) calc(632 * var(--u));
+    align-items: center;
+    margin-top: calc(42 * var(--u));
+    padding-left: calc(56 * var(--u));
+  }
+  .ab-story__copy > p {
+    max-width: calc(610 * var(--u));
+    font-size: max(calc(19.1 * var(--u)), 15px);
+    line-height: 1.52;
+    color: #484848;
+  }
+  .ab-story__copy ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(11 * var(--u));
+    margin-top: calc(31 * var(--u));
+  }
+  .ab-story__copy li {
+    display: flex;
+    align-items: center;
+    height: max(calc(34 * var(--u)), 28px);
+    padding-inline: calc(15 * var(--u));
+    border: 1px solid #aaa;
+    border-radius: calc(7 * var(--u));
+    font-size: max(calc(13.5 * var(--u)), 12px);
+    font-weight: 500;
+    color: #434343;
+  }
+  .ab-story__photo {
+    height: calc(475 * var(--u));
+    overflow: hidden;
+    border: 1px solid #aaa;
+    border-radius: calc(16 * var(--u));
+  }
+  .ab-story__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ab .ab-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: calc(83 * var(--u));
+    padding-inline: calc(45 * var(--u)) calc(10 * var(--u));
+  }
+  .ab-stats__value {
+    font-family: var(--jakarta);
+    font-weight: 500;
+    font-size: calc(45 * var(--u));
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: #494949;
+    white-space: nowrap;
+  }
+  .ab-stats__value sup {
+    font-size: 0.7em;
+    position: relative;
+    top: -0.26em;
+    vertical-align: baseline;
+    line-height: 0;
+  }
+  .ab-stats h3 {
+    margin-top: calc(12 * var(--u));
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: max(calc(16.9 * var(--u)), 14px);
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: #494949;
+  }
+  .ab .ab-stats__text {
+    max-width: calc(300 * var(--u));
+    margin-top: calc(13 * var(--u));
+    font-size: max(calc(14.6 * var(--u)), 12.5px);
+    line-height: 1.54;
+    color: #484848;
+  }
+
+  /* ---------------- principles ---------------- */
+  .ab > .ab-pr {
+    padding: calc(89 * var(--u)) 0;
+    border-bottom: 2px solid #262d3b;
+    background: #f2f6ff;
+  }
+  .ab-pr__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    width: calc(1306 * var(--u));
+    margin-inline: auto;
+    translate: calc(23 * var(--u)); /* the design's block sits right of centre: 90 left, 44 right */
+  }
+  .ab .ab-pr__pill {
+    display: inline-flex;
+    align-items: center;
+    height: calc(32 * var(--u));
+    padding-inline: calc(17 * var(--u));
+    border: 1px solid #262d3b;
+    border-radius: 999px;
+    background: #1f2636;
+    font-size: max(calc(13.5 * var(--u)), 12px);
+    font-weight: 400;
+    color: #fff;
+  }
+  .ab-pr h2 {
+    margin-top: calc(17 * var(--u));
+    font-family: var(--jakarta);
+    font-weight: 500;
+    font-size: calc(46.5 * var(--u));
+    line-height: calc(51 * var(--u));
+    letter-spacing: -0.035em;
+    color: #373737;
+  }
+  .ab .ab-pr__lead {
+    width: calc(524 * var(--u));
+    font-size: max(calc(17 * var(--u)), 14px);
+    line-height: 1.58;
+    color: #151515;
+  }
+  .ab .ab-pr__grid {
+    display: grid;
+    grid-template-columns: repeat(3, calc(425 * var(--u)));
+    gap: calc(15.5 * var(--u));
+    width: calc(1306 * var(--u));
+    margin: calc(54 * var(--u)) auto 0;
+    translate: calc(23 * var(--u));
+  }
+  .ab-pr__card {
+    position: relative;
+    height: calc(430 * var(--u));
+    overflow: hidden;
+    border: 1px solid #262d3b;
+    border-radius: calc(22 * var(--u));
+    background: #0a0e13;
+    color: #fff;
+  }
+  .ab-pr__card img,
+  .ab-built__card img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 1.2s var(--ease-smooth);
+  }
+  .ab-pr__card:hover img,
+  .ab-built__card:hover img {
+    transform: scale(1.04);
+  }
+  .ab-pr__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(10 14 19 / 0.8) 0%, rgb(10 14 19 / 0.35) 50%, rgb(10 14 19) 100%);
+  }
+  .ab .ab-pr__tag {
+    position: absolute;
+    z-index: 1;
+    top: calc(32 * var(--u));
+    left: calc(32 * var(--u));
+    font-size: max(calc(13.5 * var(--u)), 11.5px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(244 246 249 / 0.9);
+  }
+  .ab-pr__body {
+    position: absolute;
+    z-index: 1;
+    inset: auto calc(30 * var(--u)) calc(31 * var(--u)) calc(32 * var(--u));
+  }
+  .ab-pr__body h3 {
+    font-family: var(--jakarta);
+    font-weight: 500;
+    font-size: calc(27 * var(--u));
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #f4f6f9;
+  }
+  .ab-pr__body p {
+    margin-top: calc(5 * var(--u));
+    font-size: max(calc(14.6 * var(--u)), 12.5px);
+    line-height: 1.54;
+    color: rgb(255 255 255 / 0.79);
+  }
+
+  /* ---------------- our team ---------------- */
+  .ab > .ab-team {
+    display: grid;
+    grid-template-columns: calc(562 * var(--u)) calc(734 * var(--u));
+    align-items: start;
+    padding: calc(98 * var(--u)) 0 calc(129 * var(--u)) calc(54 * var(--u));
+  }
+  .ab-team h2 {
+    margin-top: calc(16 * var(--u));
+    font-family: var(--inter);
+    font-weight: 500;
+    font-size: calc(30 * var(--u));
+    line-height: calc(36 * var(--u));
+    letter-spacing: -0.015em;
+    color: #111316;
+  }
+  .ab-team h2 span,
+  .ab-built h2 span {
+    display: block;
+    color: #4b5462;
+  }
+  .ab .ab-team__lead {
+    max-width: calc(405 * var(--u));
+    margin-top: calc(29 * var(--u));
+    font-size: max(calc(16.9 * var(--u)), 14px);
+    line-height: 1.54;
+    color: #4b5462;
+  }
+  .ab-team__list li {
+    display: grid;
+    grid-template-columns: calc(45 * var(--u)) 1fr;
+    padding: calc(28 * var(--u)) 0 calc(26 * var(--u));
+    border-bottom: 2px solid #e2e4eb;
+  }
+  .ab-team__list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .ab-team__list li > span {
+    margin-top: calc(7 * var(--u));
+    font-size: max(calc(13.5 * var(--u)), 12px);
+    font-weight: 500;
+    color: #4b5462;
+  }
+  .ab-team__list h3 {
+    font-family: var(--inter);
+    font-weight: 600;
+    font-size: max(calc(17 * var(--u)), 15px);
+    line-height: 1.3;
+    color: #111316;
+  }
+  .ab .ab-team__list p {
+    max-width: calc(600 * var(--u));
+    margin-top: calc(6 * var(--u));
+    font-size: max(calc(17 * var(--u)), 14px);
+    line-height: 1.53;
+    color: #4b5462;
+  }
+
+  /* ---------------- built for prominance ---------------- */
+  .ab > .ab-built {
+    padding: calc(64 * var(--u)) calc(54 * var(--u)) calc(63 * var(--u));
+    border-block: 1px solid #e2e4eb;
+    background: #f6f8f9;
+  }
+  .ab-built h2 {
+    margin-top: calc(18 * var(--u));
+    font-family: var(--inter);
+    font-weight: 500;
+    font-size: calc(38 * var(--u));
+    line-height: calc(47 * var(--u));
+    letter-spacing: -0.022em;
+    color: #111316;
+  }
+  .ab-built h2 span {
+    color: #59606d;
+  }
+  .ab .ab-built__grid {
+    display: grid;
+    grid-template-columns: repeat(3, calc(422 * var(--u)));
+    gap: calc(16 * var(--u));
+    margin-top: calc(44 * var(--u));
+  }
+  .ab-built__card {
+    position: relative;
+    height: calc(455 * var(--u));
+    overflow: hidden;
+    border: 1px solid #2a2f36;
+    border-radius: calc(18 * var(--u));
+    color: #fff;
+  }
+  .ab-built__panel {
+    position: absolute;
+    inset: auto 0 0;
+    min-height: calc(137 * var(--u));
+    padding: calc(27 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(28 * var(--u));
+    background: rgb(22 28 36 / 0.5);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .ab-built__panel h3 {
+    font-family: var(--inter);
+    font-weight: 400;
+    font-size: calc(21 * var(--u));
+    line-height: 1.33;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .ab-built__panel p {
+    max-width: calc(350 * var(--u));
+    margin-top: calc(11 * var(--u));
+    font-size: max(calc(14.6 * var(--u)), 12.5px);
+    line-height: 1.54;
+    color: #9ca3af;
+  }
+  .ab-built__card:first-child p {
+    color: #fff;
+  }
+  .ab-built__card p {
+    transition: color 0.3s;
+  }
+  .ab-built__card:hover p {
+    color: #fff;
+  }
+
+  /* ---------------- social ---------------- */
+  .ab > .ab-social {
+    padding: calc(28 * var(--u)) 0 calc(26 * var(--u));
+    border-bottom: 1px solid #dfe2e9;
+    font-family: var(--jakarta);
+  }
+  .ab-social__wrap {
+    width: calc(1134 * var(--u));
+    margin-inline: auto;
+  }
+  .ab-social__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .ab .ab-social__eyebrow {
+    font-weight: 500;
+    font-size: max(calc(13.5 * var(--u)), 11.5px);
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #904b26;
+  }
+  .ab-social h2 {
+    margin-top: calc(6 * var(--u));
+    font-family: var(--jakarta);
+    font-weight: 600;
+    font-size: calc(46 * var(--u));
+    line-height: calc(54 * var(--u));
+    letter-spacing: -0.035em;
+    color: #111315;
+  }
+  .ab-social__head ul {
+    display: flex;
+    gap: calc(12 * var(--u));
+  }
+  .ab-social__head a {
+    display: flex;
+    align-items: center;
+    gap: calc(13 * var(--u));
+    height: calc(40 * var(--u));
+    padding-inline: calc(19 * var(--u));
+    border: 1px solid #d8d8d4;
+    border-radius: 999px;
+    font-size: max(calc(13.5 * var(--u)), 12px);
+    font-weight: 500;
+    color: #111315;
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+  .ab-social__head svg {
+    width: max(calc(11 * var(--u)), 10px);
+    height: max(calc(11 * var(--u)), 10px);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .ab-social__head a:hover {
+    border-color: #111315;
+  }
+  .ab .ab-social__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(27.5 * var(--u));
+    margin-top: calc(45 * var(--u));
+  }
+  .ab-post {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(495 * var(--u));
+    padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u));
+    border-radius: calc(22 * var(--u));
+    background: #111315;
+    color: #fff;
+    font-size: max(calc(13.5 * var(--u)), 12px);
+    font-weight: 400;
+    transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+  }
+  .ab-post__cover {
+    position: absolute;
+    inset: 0;
     z-index: -2;
-    transition: transform 1.2s var(--ease-smooth, ease);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .wp-tile:hover .wp-tile__img {
-    transform: scale(1.05);
-  }
-  .wp-tile__shade {
+  .ab-post::before {
+    content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(0deg, rgb(6 24 37 / 0.94) 0%, rgb(6 24 37 / 0.72) 42%, rgb(6 24 37 / 0.18) 100%);
+    background: linear-gradient(180deg, rgb(17 19 21 / 0.45) 0%, rgb(17 19 21 / 0) 22%, rgb(17 19 21 / 0) 45%, rgb(17 19 21 / 0.75) 68%, rgb(17 19 21 / 0.96) 100%);
   }
-  .wp-tile__body {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
+  .ab-post:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 40px -24px rgb(17 19 21 / 0.6);
+  }
+  .ab-post__top {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    justify-content: space-between;
+    line-height: calc(27 * var(--u));
   }
-  .wp-tile__icon {
+  .ab-post__top span {
+    padding-inline: calc(13 * var(--u));
+    border-radius: 999px;
+    background: rgb(17 19 21 / 0.75);
+  }
+  .ab-post__play {
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid rgb(255 255 255 / 0.35);
+    flex: none;
+    width: calc(54 * var(--u));
+    height: calc(54 * var(--u));
+    margin: auto;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.12);
-    backdrop-filter: blur(8px);
+    background: #fff;
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.3);
   }
-  .wp-tile__icon svg {
-    width: 1.4rem;
-    height: 1.4rem;
+  .ab-post__play svg {
+    width: calc(12 * var(--u));
+    height: calc(14 * var(--u));
+    margin-left: calc(3 * var(--u));
+    fill: #111315;
   }
-  .wp-tile .wp-tile__body h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    color: #fff;
+  .ab-post__foot {
+    padding-inline: calc(5 * var(--u));
   }
-  .wp-tile__body p {
-    margin: 0;
-    max-width: 38rem;
-    font-size: 0.98rem;
-    line-height: 1.7;
-    color: rgb(255 255 255 / 0.84);
+  .ab-post__text {
+    display: block;
+    font-size: max(calc(14.6 * var(--u)), 12.5px);
+    font-weight: 400;
+    line-height: 1.54;
   }
-  .wp-chips {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .wp-chips li {
-    padding: 0.4rem 0.85rem;
-    border: 1px solid rgb(255 255 255 / 0.3);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.1);
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .wp-tile--numbers {
-    grid-column: 8 / span 5;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background:
-      radial-gradient(ellipse 80% 120% at 100% 0%, rgb(124 210 255 / 0.3), transparent 60%),
-      linear-gradient(135deg, #0b2b40 0%, #076ea1 100%);
-  }
-  .wp-tile--numbers > div {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-  .wp-tile--numbers > div + div {
-    border-left: 1px solid rgb(255 255 255 / 0.2);
-  }
-  .wp-tile--numbers strong {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(3rem, 5.6vw, 5rem);
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-  .wp-tile--numbers small {
-    font-size: 0.45em;
-    font-weight: 500;
-    margin-left: 0.1em;
-    color: #8fe39a;
-  }
-  .wp-tile--numbers span {
-    font-size: 0.88rem;
-    line-height: 1.4;
+  .ab-post__ago {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-top: calc(4 * var(--u));
+    font-size: max(calc(12 * var(--u)), 11px);
+    line-height: 1.35;
     color: rgb(255 255 255 / 0.8);
   }
-  .wp-standards {
-    margin: 1.4rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .wp-standards span {
-    padding: 0.4rem 0.85rem;
-    border: 1px solid rgb(11 43 64 / 0.18);
-    border-radius: 999px;
+
+  /* the reel player: Instagram's embed is a 54px header, a 4:5 video and about 100px of actions */
+  .ab-player {
+    --w: min(400px, 92vw, (90vh - 160px) / 1.25);
+    width: max(var(--w), 326px);
+    max-width: 96vw;
+    height: min(calc(max(var(--w), 326px) * 1.25 + 160px), 92vh);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
     background: #fff;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: rgb(11 43 64 / 0.75);
+    overflow: visible;
+  }
+  .ab-player::backdrop {
+    background: rgb(7 18 32 / 0.86);
+  }
+  .ab-player div,
+  .ab-player :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+  }
+  .ab-player button {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+    font-size: 22px;
+    line-height: 1;
+    color: #111315;
+  }
+  @media (max-width: 480px) {
+    .ab-player button {
+      top: -44px;
+      right: 0;
+    }
+    .ab-player {
+      max-height: 84vh;
+    }
   }
 
-  @media (max-width: 1000px) {
-    .wp-tile--a,
-    .wp-tile--b,
-    .wp-tile--numbers {
-      grid-column: 1 / -1;
-      grid-row: auto;
+  /* ---------------- locations ---------------- */
+  .ab > .ab-loc {
+    padding: calc(89 * var(--u)) 0 calc(68 * var(--u));
+    font-family: var(--jakarta);
+  }
+  .ab-loc__wrap {
+    width: calc(1314 * var(--u));
+    margin-inline: auto;
+    text-align: left;
+  }
+  .ab-loc__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: calc(22 * var(--u));
+    border-bottom: 2px solid #dfe2e9;
+  }
+  .ab-loc h2 {
+    font-family: var(--jakarta);
+    font-weight: 400;
+    font-size: calc(44 * var(--u));
+    line-height: calc(54 * var(--u));
+    letter-spacing: -0.035em;
+    color: #111318;
+  }
+  .ab-loc__head p {
+    font-size: max(calc(12.5 * var(--u)), 11px);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #525766;
+  }
+  .ab .ab-loc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(64 * var(--u));
+    margin-top: calc(47 * var(--u));
+  }
+  .ab-loc__grid li {
+    padding: calc(24 * var(--u)) 0 calc(28 * var(--u));
+    border-bottom: 2px solid #dfe2e9;
+  }
+  .ab-loc__grid h3 {
+    font-family: var(--jakarta);
+    font-weight: 300;
+    font-size: calc(30 * var(--u));
+    line-height: calc(38 * var(--u));
+    letter-spacing: -0.01em;
+    color: #111318;
+  }
+  .ab .ab-loc__area {
+    margin-top: calc(7 * var(--u));
+    font-size: max(calc(12.3 * var(--u)), 11px);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #525766;
+  }
+  .ab .ab-loc__area.is-hq {
+    color: #006b99;
+  }
+  .ab-loc address {
+    margin-top: calc(12 * var(--u));
+    font-size: max(calc(14.6 * var(--u)), 13px);
+    line-height: 1.37;
+    color: #525766;
+  }
+  .ab .ab-loc__phone {
+    margin-top: calc(9 * var(--u));
+    font-size: max(calc(15 * var(--u)), 13px);
+    line-height: 1.47;
+    color: #111318;
+  }
+  .ab-loc__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(14 * var(--u));
+    width: max(calc(257 * var(--u)), 230px);
+    height: max(calc(50 * var(--u)), 44px);
+    margin: calc(52 * var(--u)) auto 0;
+    border: 1px solid rgb(17 19 24 / 0.25);
+    border-radius: 5px;
+    font-size: max(calc(15 * var(--u)), 13px);
+    font-weight: 500;
+    color: #111318;
+    transition: border-color 0.25s;
+  }
+  .ab-loc__btn svg {
+    width: max(calc(15 * var(--u)), 13px);
+    height: max(calc(13 * var(--u)), 12px);
+    fill: none;
+    stroke: #006b99;
+    stroke-width: 1.8;
+    transition: transform 0.3s var(--ease-smooth);
+  }
+  .ab-loc__btn:hover {
+    border-color: #006b99;
+  }
+  .ab-loc__btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* ---------------- our creative brands ---------------- */
+  .ab > .ab-brands {
+    background: #071220;
+    font-family: var(--montserrat);
+    color: #fff;
+  }
+  .ab-brands__stage {
+    position: relative;
+    width: calc(1440 * var(--u));
+    height: calc(467 * var(--u));
+    margin-inline: auto;
+  }
+  .ab-brands__kicker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(109 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: max(calc(17 * var(--u)), 12px);
+    line-height: calc(22 * var(--u));
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+    color: #e2bd74;
+  }
+  .ab-brands__kicker::before,
+  .ab-brands__kicker::after {
+    content: '';
+    width: calc(308 * var(--u));
+    height: 2px;
+    background: linear-gradient(90deg, rgb(226 189 116 / 0), #e2bd74);
+  }
+  .ab-brands__kicker::before {
+    margin-right: calc(29 * var(--u));
+  }
+  .ab-brands__kicker::after {
+    margin-left: calc(29 * var(--u));
+    rotate: 180deg;
+  }
+  .ab-brands h2 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(151 * var(--u));
+    font-family: var(--montserrat);
+    font-weight: 300;
+    font-size: calc(58 * var(--u));
+    line-height: 1;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+    color: #fff;
+  }
+  .ab-brands h2 strong {
+    font-weight: 700;
+  }
+  .ab-brands li {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+  }
+  .ab-brands img {
+    width: 100%;
+    height: 100%;
+  }
+  /* the hairlines between the logos */
+  .ab-brands li + li::before {
+    content: '';
+    position: absolute;
+    top: calc((276 - var(--y)) * var(--u));
+    height: calc(54 * var(--u));
+    width: 1px;
+    background: rgb(255 255 255 / 0.22);
+  }
+  .ab-brands li:nth-child(2)::before {
+    left: calc((464 - var(--x)) * var(--u));
+  }
+  .ab-brands li:nth-child(3)::before {
+    left: calc((780 - var(--x)) * var(--u));
+  }
+  .ab-brands li:nth-child(4)::before {
+    left: calc((1064 - var(--x)) * var(--u));
+  }
+
+  /* ---------------- under 1100px: real pixels, stacked ---------------- */
+  @container (max-width: 1099px) {
+    .ab > section {
+      --u: 1px;
     }
-    .wp-tile--a {
-      min-height: 34rem;
+    .ab > .ab-hero {
+      height: clamp(440px, 80cqw, 700px);
+    }
+    .ab-hero__img {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 50%;
+    }
+    .ab-hero__shade {
+      top: 30%;
+    }
+    .ab-hero__title,
+    .ab-hero__sub {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+    }
+    .ab-hero__title {
+      top: auto;
+      bottom: 104px;
+    }
+    .ab-hero__title span {
+      font-size: min(8cqw, 72px);
+    }
+    .ab-hero__title strong {
+      margin: -0.05em 0 0;
+      font-size: min(13cqw, 130px);
+    }
+    .ab-hero__sub {
+      top: auto;
+      bottom: 30px;
+      max-width: 36em;
+      font-size: 14px;
+    }
+    .ab-hero__sub br {
+      display: none;
+    }
+
+    .ab > .ab-story {
+      padding: 56px 24px;
+    }
+    .ab-story__head,
+    .ab-story__row {
+      padding-left: 0;
+    }
+    .ab-story h2 {
+      font-size: clamp(25px, 4.6cqw, 38px);
+      line-height: 1.25;
+    }
+    .ab-story h2 br {
+      display: none;
+    }
+    .ab-story__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      margin-top: 28px;
+    }
+    .ab-story__copy > p {
+      max-width: 38em;
+      font-size: 16px;
+    }
+    .ab-story__copy ul {
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .ab-story__photo {
+      height: auto;
+      aspect-ratio: 632 / 475;
+    }
+    .ab .ab-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 20px;
+      margin-top: 48px;
+      padding: 0;
+    }
+    .ab-stats__value {
+      font-size: clamp(28px, 6cqw, 45px);
+    }
+
+    .ab > .ab-pr {
+      padding: 56px 24px;
+    }
+    .ab-pr__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      width: auto;
+      translate: none;
+    }
+    .ab-pr h2 {
+      font-size: clamp(28px, 5cqw, 46px);
+      line-height: 1.12;
+    }
+    .ab .ab-pr__lead {
+      width: auto;
+      max-width: 34em;
+      font-size: 15px;
+    }
+    .ab .ab-pr__grid {
+      grid-template-columns: minmax(0, 425px);
+      justify-content: center;
+      gap: 16px;
+      width: auto;
+      margin-top: 32px;
+      translate: none;
+    }
+    .ab-pr__card {
+      height: auto;
+      aspect-ratio: 425 / 430;
+      border-radius: 20px;
+    }
+    .ab-pr__tag {
+      font-size: 12px;
+    }
+    .ab-pr__body {
+      inset: auto 24px 24px;
+    }
+    .ab-pr__body h3 {
+      font-size: 25px;
+    }
+    .ab-pr__body p {
+      font-size: 14px;
+    }
+
+    .ab > .ab-team {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 56px 24px;
+    }
+    .ab-team h2 {
+      font-size: 28px;
+      line-height: 1.22;
+    }
+    .ab .ab-team__lead {
+      max-width: 32em;
+      margin-top: 16px;
+    }
+    .ab-team__list li {
+      grid-template-columns: 40px 1fr;
+      padding: 20px 0;
+    }
+
+    .ab > .ab-built {
+      padding: 56px 24px;
+    }
+    .ab-built h2 {
+      font-size: clamp(27px, 5cqw, 38px);
+      line-height: 1.22;
+    }
+    .ab .ab-built__grid {
+      grid-template-columns: minmax(0, 425px);
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .ab-built__card {
+      height: auto;
+      aspect-ratio: 422 / 455;
+      border-radius: 18px;
+    }
+    .ab-built__panel {
+      min-height: 0;
+      padding: 20px 22px 22px;
+    }
+    .ab-built__panel h3 {
+      font-size: 19px;
+    }
+    .ab-built__panel p {
+      margin-top: 8px;
+      max-width: none;
+    }
+
+    .ab > .ab-social {
+      padding: 48px 0 40px;
+    }
+    .ab-social__wrap {
+      width: auto;
+    }
+    .ab-social__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      padding-inline: 24px;
+    }
+    .ab-social h2 {
+      font-size: clamp(28px, 6cqw, 44px);
+      line-height: 1.15;
+    }
+    .ab-social__head ul {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ab-social__head a {
+      gap: 10px;
+      height: 40px;
+      padding-inline: 16px;
+    }
+    /* the four posts become a row to swipe */
+    .ab .ab-social__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 250px;
+      gap: 14px;
+      margin-top: 28px;
+      padding: 0 24px 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 24px;
+    }
+    .ab-social__grid li {
+      scroll-snap-align: start;
+    }
+    .ab-post {
+      height: 440px;
+    }
+
+    .ab > .ab-loc {
+      padding: 56px 24px;
+    }
+    .ab-loc__wrap {
+      width: auto;
+    }
+    .ab-loc__head {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 18px;
+    }
+    .ab-loc h2 {
+      font-size: 34px;
+      line-height: 1.2;
+    }
+    .ab .ab-loc__grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      column-gap: 40px;
+      margin-top: 12px;
+    }
+    .ab-loc__grid h3 {
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    .ab-loc__btn {
+      margin-top: 32px;
+    }
+
+    .ab-brands__stage {
+      width: auto;
+      height: auto;
+      padding: 60px 20px;
+    }
+    .ab-brands__kicker,
+    .ab-brands h2 {
+      position: static;
+    }
+    .ab-brands__kicker::before,
+    .ab-brands__kicker::after {
+      width: min(22cqw, 200px);
+    }
+    .ab-brands h2 {
+      margin-top: 14px;
+      font-size: clamp(26px, 7cqw, 52px);
+      line-height: 1.2;
+      white-space: normal;
+    }
+    .ab .ab-brands ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 32px 40px;
+      margin-top: 36px;
+    }
+    .ab-brands li {
+      position: static;
+      height: auto;
+      aspect-ratio: var(--w) / var(--h);
+      width: calc(var(--w) * 0.8px);
+    }
+    .ab-brands li + li::before {
+      display: none;
+    }
+  }
+
+  /* tablet: the two sets of cards still stand three across */
+  @container (min-width: 700px) and (max-width: 1099px) {
+    .ab .ab-pr__grid,
+    .ab .ab-built__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ab-pr__card,
+    .ab-built__card {
+      height: 400px;
+      aspect-ratio: auto;
+    }
+    .ab-pr__tag {
+      top: 20px;
+      left: 18px;
+    }
+    .ab-pr__body {
+      inset: auto 16px 18px 18px;
+    }
+    .ab-pr__body h3 {
+      font-size: 21px;
+    }
+    .ab-pr__body p,
+    .ab-built__panel p {
+      font-size: 12.5px;
+    }
+    .ab-built__panel {
+      padding: 16px;
+    }
+    .ab-built__panel h3 {
+      font-size: 16px;
     }
   }
 </style>
