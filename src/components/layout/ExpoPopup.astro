@@ -62,23 +62,18 @@ const { lift = false } = Astro.props;
   const big = document.querySelector<HTMLDialogElement>('[data-expo-big]');
 
   if (root && big) {
-    const KEY = 'pn-expo-hidden-until';
-    const now = Date.now();
     const lenis = () => (window as any).__lenis;
 
-    // past the last day of the show, or closed within the last day: stay away
+    // shown on every load until the last day of the show
     const until = root.dataset.until ? new Date(root.dataset.until + 'T23:59:59').getTime() : Infinity;
-    const hiddenUntil = Number(localStorage.getItem(KEY) || 0);
 
-    if (now < until && now > hiddenUntil) {
+    if (Date.now() < until) {
       const show = () => {
         root.hidden = false;
         requestAnimationFrame(() => requestAnimationFrame(() => root.setAttribute('data-open', '')));
       };
       const hide = () => {
         root.removeAttribute('data-open');
-        // back off for a day, so it doesn't greet the same visitor on every page
-        localStorage.setItem(KEY, String(Date.now() + 24 * 3600 * 1000));
         setTimeout(() => (root.hidden = true), 500);
       };
 
@@ -89,7 +84,6 @@ const { lift = false } = Astro.props;
       root.addEventListener('keydown', (e) => {
         if ((e as KeyboardEvent).key === 'Escape') hide();
       });
-      root.querySelector('.expo__cta')?.addEventListener('click', () => localStorage.setItem(KEY, String(Date.now() + 24 * 3600 * 1000)));
 
       // the poster has small print: a tap opens it large
       root.querySelector('[data-expo-open]')?.addEventListener('click', () => {
