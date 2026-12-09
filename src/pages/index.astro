@@ -1,12 +1,13 @@
 ---
 // Home page — the aluminium site's homepage structure, rebuilt for uPVC in a light theme:
-//   hero (+ proof strip) → trusted by 700+ fabricators → "Let Life In. Keep the Worries Out." → frame collection (brochure sections) → laminate finishes → statement + factory
+//   hero (+ proof strip) → trusted by 700+ fabricators → expo announcement strip → "Let Life In. Keep the Worries Out." → frame collection (brochure sections) → laminate finishes → statement + factory
 //   → 20-year warranty → in-house expertise → every component has a purpose → tested to the limit → nationwide presence
 //   → contact → footer (BaseLayout)
 // Copy lives in src/data/home.ts (sourced from docs/Prominance-Website-Content.docx and the brochures).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/hm/Hero.astro';
 import Trusted from '../components/hm/Trusted.astro';
+import ExpoStrip from '../components/hm/ExpoStrip.astro';
 import Comfort from '../components/hm/Comfort.astro';
 import Frames from '../components/hm/Frames.astro';
 import Finishes from '../components/hm/Finishes.astro';
@@ -28,6 +29,7 @@ import Contact from '../components/hm/Contact.astro';
   <div class="hm-stack">
     <Hero />
     <Trusted />
+    <ExpoStrip />
     <Comfort />
   </div>
   <Frames />

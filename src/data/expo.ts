@@ -5,7 +5,7 @@
  */
 export const expo = {
   enabled: true,
-  until: null as string | null,
+  until: '2026-12-12' as string | null,
   event: 'ZAK Doors & Windows Expo',
   hall: 'Hall No: 2',
   stall: 'Stall DB1 & DB2',
