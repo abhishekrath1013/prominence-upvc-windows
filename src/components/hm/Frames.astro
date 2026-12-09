@@ -181,7 +181,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
   }
   .fr__item {
     /* every frame is drawn at the same height, so a wide window needs a wider column than a door */
-    width: max(15.5rem, calc(var(--plinth) * var(--ratio) + 3rem));
+    width: max(17rem, calc(var(--plinth) * var(--ratio) + 3rem));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -257,7 +257,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     color: #14304f;
   }
   .fr__words p {
-    margin: 0.4rem 0 0;
+    margin: 0.4rem 0 0.85rem;
     max-width: 18.5rem;
     min-height: 2.9em;
     font-size: clamp(0.84rem, 0.98vw, 0.92rem);
@@ -269,7 +269,8 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    margin-top: 0.85rem;
+    /* the words differ in length from one product to the next; the buttons share one line along the bottom */
+    margin-top: auto;
     padding: 0.55rem 1.25rem;
     border: 1px solid rgb(20 48 79 / 0.55);
     border-radius: 999px;
