@@ -3,25 +3,28 @@
 // in the light theme. On phones the same links fold into a menu.
 //   variant="home"  → transparent, sits inside the hero and scrolls away with it
 //   variant="page"  → frosted white bar on every other page; tucks away on the way down, returns on the way up
+//   tone="dark"     → the same bar in black with white lettering, for a dark page (Contact us)
 import { Image } from 'astro:assets';
 import logo from '../../assets/images/real/brand/logo.png';
 import { brand } from '../../data/brand';
 
 interface Props {
   variant?: 'home' | 'page';
+  tone?: 'light' | 'dark';
 }
-const { variant = 'page' } = Astro.props;
+const { variant = 'page', tone = 'light' } = Astro.props;
 
 const mainLinks = [
   { label: 'Products', href: '/products/' },
   { label: 'About us', href: '/why-prominance/' },
   { label: 'Resources', href: '/resources/' },
+  { label: 'Contact us', href: '/contact/' },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
 ---
 
-<header class={`pn-nav pn-nav--${variant}`} {...(variant === 'page' ? { 'data-header': '' } : {})} data-pn-nav>
+<header class={`pn-nav pn-nav--${variant}${tone === 'dark' ? ' pn-nav--dark' : ''}`} {...(variant === 'page' ? { 'data-header': '' } : {})} data-pn-nav>
   <nav class="pn-nav__links" aria-label="Primary">
     {mainLinks.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
@@ -77,6 +80,16 @@ const isActive = (href: string) => path.startsWith(href);
   }
   .pn-nav--page.is-hidden {
     transform: translateY(-110%);
+  }
+  .pn-nav--dark,
+  .pn-nav--dark.is-scrolled {
+    color: #fff;
+    background: rgb(10 10 12 / 0.94);
+    border-bottom-color: transparent;
+  }
+  .pn-nav--dark .pn-nav__quote,
+  .pn-nav--dark .pn-nav__burger {
+    border-color: #fff;
   }
   .pn-nav__links {
     display: flex;
@@ -137,6 +150,18 @@ const isActive = (href: string) => path.startsWith(href);
   .pn-nav__burger,
   .pn-nav__menu {
     display: none;
+  }
+  /* four links beside a centred logo need to close up on a small tablet */
+  @media (min-width: 801px) and (max-width: 1040px) {
+    .pn-nav__links {
+      gap: 0.85rem;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .pn-nav__logo img {
+      width: 164px;
+    }
   }
   @media (max-width: 800px) {
     .pn-nav,

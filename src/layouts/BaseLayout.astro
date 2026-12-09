@@ -17,9 +17,11 @@ interface Props {
   structuredData?: Record<string, unknown>;
   /** "none" = the page draws its own top bar (the home page puts it inside the hero) */
   nav?: 'default' | 'none';
+  /** "dark" for a page on a black ground: the top bar turns black with it */
+  tone?: 'light' | 'dark';
 }
 
-const { title, description, noIndex = false, structuredData, nav = 'default' } = Astro.props;
+const { title, description, noIndex = false, structuredData, nav = 'default', tone = 'light' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 const pageTitle = title.includes(brand.name) ? title : `${title} | ${brand.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -94,13 +96,14 @@ const organizationSchema = {
     )}
 
     <TopStrip />
-    {nav !== 'none' && <SiteNav variant="page" />}
+    {nav !== 'none' && <SiteNav variant="page" tone={tone} />}
 
     <main id="main-content" class="relative z-[2] bg-surface">
       <slot />
     </main>
-    <SiteFooter />
-    {!isHome && <div class="h-[68px] lg:hidden" aria-hidden="true" />}
+    {/* a page may bring its own closing line in place of the site footer */}
+    <slot name="footer"><SiteFooter /></slot>
+    {!isHome && <div class:list={['h-[68px] lg:hidden', tone === 'dark' && 'bg-[#0a0a0c]']} aria-hidden="true" />}
 
     {!isHome && <StickyCTA />}
     {!isHome && <BrochureFab />}

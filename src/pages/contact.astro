@@ -1,75 +1,418 @@
 ---
+// Contact us, built to the client's page design: a black page with "Let's talk" and the ways to reach us, a full-width
+// photograph, then the head office beside a callback form, closed by a single line in place of the site footer.
+// The design carried the aluminium site's e-mail and number; the uPVC ones (src/data/brand.ts) are used here.
+//
+// Sizes are the design's pixels on its 1440px artboard, written as calc(N * var(--u)); under 1000px --u is 1px and
+// the columns stack.
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/page/PageHero.astro';
-import portrait from '../assets/srk/portrait-hips.webp';
-import bgPhoto from '../assets/images/stock/living-room-cozy-window.jpg';
-import ContactForm from '../components/forms/ContactForm.astro';
-import { contact, sampleCities } from '../data/brand';
+import terrace from '../assets/contact/terrace.jpg';
+import { brand, contact } from '../data/brand';
+import { cta } from '../data/home';
+
+const office = '538/2 Airport Service Road, Alagu Nagar, Civil Aerodrome Post, Coimbatore – 641014';
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${brand.legalName}, ${office}`)}`;
+const connect = [
+  { label: 'Facebook', href: contact.social.facebook },
+  { label: 'Instagram', href: contact.social.instagram },
+  { label: 'LinkedIn', href: contact.social.linkedin },
+];
+const year = new Date().getFullYear();
 ---
 
 <BaseLayout
   title="Contact Us"
-  description="Get in touch with Prominance — call our toll-free number, email us, or find your nearest regional office."
+  description="Talk to Prominance: call our toll-free number, e-mail us, visit the Coimbatore head office or request a callback."
+  tone="dark"
 >
-  <PageHero
-    title={['Let’s talk about', 'your home.']}
-    sub="Call, email, or send us a message. A Prominance team member will get back to you."
-    ctas={[
-      { label: 'Call ' + contact.tollFree, href: contact.tollFreeHref },
-      { label: 'Request your quote', href: '/quote/', variant: 'ghost' },
-    ]}
-    bg={bgPhoto}
-    srk={portrait}
-    srkAlt="Brand ambassador Shah Rukh Khan"
-  />
-
-  <section class="py-16 sm:py-24">
-    <div class="container-prom grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.1fr]">
-      <div class="flex flex-col gap-10">
-        <div class="flex flex-col gap-4">
-          <a href={contact.tollFreeHref} class="flex items-center gap-4 rounded-2xl border border-border bg-white p-5 transition-colors hover:border-primary-300">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
-              <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.5h2.5l1 3.5-1.5 1a8 8 0 0 0 4 4l1-1.5 3.5 1V13c0 .55-.45 1-1 1C6.5 14 2 9.5 2 3.5c0-.55.45-1 1-1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-            </span>
-            <div>
-              <span class="block text-sm text-ink-muted">Toll-free</span>
-              <span class="block text-lg font-bold text-ink">{contact.tollFree}</span>
-            </div>
-          </a>
-          <a href={`mailto:${contact.email}`} class="flex items-center gap-4 rounded-2xl border border-border bg-white p-5 transition-colors hover:border-primary-300">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
-              <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12v8H2z" stroke="currentColor" stroke-width="1.3"/><path d="m2.5 4.5 5.5 4.5 5.5-4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div>
-              <span class="block text-sm text-ink-muted">Email</span>
-              <span class="block text-lg font-bold text-ink">{contact.email}</span>
-            </div>
-          </a>
-          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
-              <svg class="h-5 w-5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.3 4.5 8.5 4.5 8.5s4.5-5.2 4.5-8.5c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
-            </span>
-            <div>
-              <span class="block text-sm text-ink-muted">Headquarters</span>
-              <span class="block text-[15px] font-semibold leading-snug text-ink">{contact.hq.line1}, {contact.hq.line2}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <span class="text-xs font-bold uppercase tracking-wide text-ink-muted">Also serving</span>
-          <div class="flex flex-wrap gap-2">
-            {sampleCities.map((c) => (
-              <a href={`/locations/${c.slug}/`} class="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm font-semibold text-ink-muted hover:border-primary-300 hover:text-primary-700">{c.name}</a>
-            ))}
-          </div>
-        </div>
+  <div class="ct">
+    <section class="ct-top">
+      <div class="ct-top__intro">
+        <h1>Let’s talk</h1>
+        <p>Whether you are building a villa, renovating a family home, or planning a facade, our team will walk you through every uPVC and aluminium system.</p>
       </div>
-
-      <div class="rounded-3xl border border-border bg-white p-6 sm:p-10">
-        <h2 class="mb-6">Send us a message</h2>
-        <ContactForm />
+      <div class="ct-top__reach">
+        <dl>
+          <div>
+            <dt>Email address</dt>
+            <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+          </div>
+          <div>
+            <dt>Phone Number</dt>
+            <dd><a href={contact.tollFreeHref}>{contact.tollFree}</a></dd>
+          </div>
+        </dl>
+        <p class="ct-label">Let’s connect</p>
+        <ul>
+          {connect.map((c) => <li><a href={c.href} target="_blank" rel="noopener noreferrer">{c.label}</a></li>)}
+        </ul>
       </div>
+    </section>
+
+    <div class="ct-photo">
+      <Image src={terrace} alt="A terrace outside a living room with floor-to-ceiling sliding doors" widths={[700, 1000, 1254]} sizes="100vw" loading="eager" />
     </div>
-  </section>
+
+    <section class="ct-bottom">
+      <div class="ct-office">
+        <h2>Head Office</h2>
+        <address>
+          <span>{brand.legalName}</span>
+          <span>{office}</span>
+        </address>
+        <a href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>
+      </div>
+
+      <form class="ct-form" data-callback data-to={contact.email} novalidate>
+        <h2>Request a Callback</h2>
+        <div class="ct-form__grid">
+          <label><span>Full name</span><input name="name" type="text" placeholder="Full name" autocomplete="name" required /></label>
+          <label><span>Mobile number</span><input name="phone" type="tel" placeholder="Mobile number (+91)" autocomplete="tel" required /></label>
+          <label><span>Email</span><input name="email" type="email" placeholder="Email" autocomplete="email" /></label>
+          <label><span>City</span><input name="city" type="text" placeholder="City" autocomplete="address-level2" /></label>
+          <label class="ct-form__wide">
+            <span>I’m interested in</span>
+            <select name="interest">
+              <option value="">I'm interested in</option>
+              {cta.form.interests.map((o) => <option>{o}</option>)}
+            </select>
+          </label>
+        </div>
+        <button type="submit">
+          <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" /></svg></i>
+          Submit request
+        </button>
+        <p class="ct-form__ok" role="status" aria-live="polite" hidden>Opening your email app so you can send this request — our team will call you back shortly.</p>
+      </form>
+    </section>
+  </div>
+
+  <footer slot="footer" class="ct-foot">
+    <p>© {year} {brand.legalName}</p>
+    <p>uPVC &amp; Aluminium Window Systems</p>
+  </footer>
 </BaseLayout>
+
+<script>
+  // no backend yet: hand the request to the visitor's email app (same behaviour as the rest of the site)
+  const form = document.querySelector<HTMLFormElement>('[data-callback]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const subject = encodeURIComponent(`Callback request — ${d.get('name')}`);
+    const body = encodeURIComponent(
+      `Name: ${d.get('name')}\nMobile: ${d.get('phone')}\nEmail: ${d.get('email') || '-'}\nCity: ${d.get('city') || '-'}\nInterested in: ${d.get('interest') || '-'}`
+    );
+    window.location.href = `mailto:${form.dataset.to}?subject=${subject}&body=${body}`;
+    form.querySelector<HTMLElement>('.ct-form__ok')!.hidden = false;
+  });
+</script>
+
+<style>
+  .ct,
+  .ct-foot {
+    background: #0a0a0c;
+    color: #f4f4f2;
+    font-family: var(--font-sans);
+  }
+  .ct {
+    container-type: inline-size;
+    padding-top: 76px; /* the header floats over the page; the design starts below it */
+  }
+  .ct > * {
+    --u: min(100cqw / 1440, 1.25px);
+  }
+  .ct h1,
+  .ct h2 {
+    font-family: var(--font-display);
+    color: #f4f4f2;
+  }
+
+  /* ---- let's talk ---- */
+  .ct-top {
+    display: grid;
+    grid-template-columns: calc(624 * var(--u)) minmax(0, 1fr);
+    height: calc(289 * var(--u));
+    padding: calc(34 * var(--u)) 0 0 calc(63 * var(--u));
+  }
+  .ct-top h1 {
+    font-weight: 600;
+    font-size: calc(85.5 * var(--u));
+    line-height: calc(112 * var(--u));
+    letter-spacing: -0.035em;
+  }
+  .ct-top__intro p {
+    max-width: calc(360 * var(--u));
+    margin-top: calc(23 * var(--u));
+    font-size: max(calc(14.6 * var(--u)), 13px);
+    line-height: 1.62;
+    color: #a1a1aa;
+  }
+  .ct-top__reach {
+    padding-top: calc(27 * var(--u));
+  }
+  .ct-top dl {
+    display: grid;
+    grid-template-columns: calc(363 * var(--u)) auto;
+    margin: 0;
+  }
+  .ct-top dt,
+  .ct-label {
+    font-size: max(calc(12.4 * var(--u)), 11.5px);
+    line-height: 1.45;
+    color: #a1a1aa;
+  }
+  .ct-top dd {
+    margin: calc(10 * var(--u)) 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: calc(24.8 * var(--u));
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .ct-label {
+    margin-top: calc(42 * var(--u));
+  }
+  .ct-top ul {
+    display: grid;
+    grid-template-columns: repeat(3, calc(201 * var(--u)));
+    margin-top: calc(13 * var(--u));
+    font-size: max(calc(14.6 * var(--u)), 13px);
+    font-weight: 500;
+  }
+  .ct a {
+    transition: color 0.2s, opacity 0.2s;
+  }
+  .ct-top a:hover {
+    color: #c89a74;
+  }
+
+  /* ---- the photograph ---- */
+  .ct-photo {
+    height: calc(428 * var(--u));
+    overflow: hidden;
+  }
+  .ct-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 69%;
+  }
+
+  /* ---- head office + callback ---- */
+  .ct-bottom {
+    display: grid;
+    grid-template-columns: calc(577 * var(--u)) calc(737 * var(--u));
+    padding: calc(75 * var(--u)) 0 calc(54 * var(--u)) calc(63 * var(--u));
+  }
+  .ct-bottom h2 {
+    font-weight: 500;
+    font-size: calc(22.5 * var(--u));
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .ct-office address {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--u));
+    max-width: calc(340 * var(--u));
+    margin-top: calc(24 * var(--u));
+    font-style: normal;
+    font-size: max(calc(14.6 * var(--u)), 13px);
+    line-height: 1.62;
+    color: #a1a1aa;
+  }
+  .ct-office a {
+    display: inline-block;
+    margin-top: calc(32 * var(--u));
+    font-size: max(calc(12.4 * var(--u)), 12px);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: #c89a74;
+  }
+  .ct-office a:hover {
+    color: #f4f4f2;
+  }
+  .ct-form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(27 * var(--u));
+    margin-top: calc(16 * var(--u));
+  }
+  .ct-form label {
+    display: block;
+  }
+  .ct-form label > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ct-form__wide {
+    grid-column: 1 / -1;
+  }
+  .ct-form input,
+  .ct-form select {
+    width: 100%;
+    height: max(calc(74.5 * var(--u)), 56px);
+    padding: calc(8 * var(--u)) 0 0;
+    border: 0;
+    border-bottom: 2px solid #26262a;
+    border-radius: 0;
+    background: transparent;
+    font: 400 max(calc(14.6 * var(--u)), 13px) var(--font-sans);
+    color: #f4f4f2;
+    outline: 0;
+    transition: border-color 0.2s;
+  }
+  .ct-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236b7280' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right calc(14 * var(--u)) center no-repeat;
+  }
+  .ct-form option {
+    color: #111;
+  }
+  .ct-form input::placeholder {
+    color: #a1a1aa;
+    opacity: 1;
+  }
+  .ct-form input:focus,
+  .ct-form select:focus {
+    border-bottom-color: #c89a74;
+  }
+  .ct-form input:user-invalid {
+    border-bottom-color: #e06a6a;
+  }
+  .ct-form button {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(19 * var(--u));
+    margin-top: calc(39 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: max(calc(14.6 * var(--u)), 13px);
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #f4f4f2;
+    cursor: pointer;
+  }
+  .ct-form i {
+    display: grid;
+    place-items: center;
+    width: max(calc(45 * var(--u)), 42px);
+    height: max(calc(45 * var(--u)), 42px);
+    border-radius: 50%;
+    background: #f4f4f2;
+    transition: background-color 0.25s;
+  }
+  .ct-form i svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #0a0a0c;
+    stroke-width: 1.7;
+    transition: transform 0.3s var(--ease-smooth);
+  }
+  .ct-form button:hover i {
+    background: #c89a74;
+  }
+  .ct-form button:hover svg {
+    transform: translateX(3px);
+  }
+  .ct-form__ok {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: #c89a74;
+  }
+
+  /* ---- closing line ---- */
+  .ct-foot {
+    position: relative;
+    z-index: 2;
+    border-top: 2px solid #26262a;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 1.65rem 4.4% 1.65rem;
+    font-size: 0.78rem;
+    color: #a1a1aa;
+  }
+  .ct-foot p {
+    margin: 0;
+  }
+
+  /* ---- under 1000px: real pixels, stacked ---- */
+  @container (max-width: 999px) {
+    .ct > * {
+      --u: 1px;
+    }
+    .ct-top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      height: auto;
+      padding: 32px 24px 48px;
+    }
+    .ct-top h1 {
+      font-size: clamp(46px, 12cqw, 80px);
+      line-height: 1.15;
+    }
+    .ct-top__intro p {
+      max-width: 34em;
+      margin-top: 12px;
+    }
+    .ct-top__reach {
+      padding-top: 0;
+    }
+    .ct-top dl {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+    .ct-top dd {
+      margin-top: 4px;
+      font-size: 22px;
+    }
+    .ct-label {
+      margin-top: 28px;
+    }
+    .ct-top ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-top: 10px;
+    }
+    .ct-photo {
+      height: clamp(240px, 56cqw, 428px);
+      object-position: 50% 69%;
+    }
+    .ct-bottom {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      padding: 48px 24px 56px;
+    }
+    .ct-bottom h2 {
+      font-size: 21px;
+    }
+    .ct-office address {
+      max-width: 30em;
+      margin-top: 16px;
+    }
+    .ct-office a {
+      margin-top: 20px;
+    }
+    .ct-form__grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      column-gap: 24px;
+    }
+    .ct-form button {
+      margin-top: 32px;
+    }
+  }
+</style>

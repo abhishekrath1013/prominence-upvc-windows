@@ -1,6 +1,7 @@
 ---
 // One set of the system's technical drawings (profiles, sections or glazing), numbered as in the client's design.
-// The drawings are the files of assets/inventa/<set>/, shown in the order of their names; each opens at full size.
+// The drawings are the files of assets/inventa/<set>/, shown in the order of their names; each opens at full size in a
+// lightbox that steps through its set (arrows, keyboard or swipe).
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -27,7 +28,7 @@ const drawings = await Promise.all(
 const id = `dr-${set}`;
 ---
 
-<section class:list={['dr', { 'dr--tinted': tinted }]} aria-labelledby={id}>
+<section class:list={['dr', { 'dr--tinted': tinted }]} aria-labelledby={id} data-dr>
   <div class="dr__wrap">
     <header class="reveal">
       <p class="eyebrow">{eyebrow}</p>
@@ -37,7 +38,8 @@ const id = `dr-${set}`;
       {
         drawings.map((d) => (
           <li>
-            <a href={d.full} target="_blank" rel="noopener" aria-label={`${title}: drawing ${d.number}, full size`}>
+            {/* the link is the fallback without JavaScript, and for opening a drawing in its own tab on purpose */}
+            <a href={d.full} target="_blank" rel="noopener" aria-label={`${title}: drawing ${d.number}, full size`} data-dr-item data-number={d.number} data-w={d.image.width} data-h={d.image.height}>
               <span class="dr__art">
                 <Image src={d.image} alt="" widths={[200, 400].filter((w) => w < d.image.width).concat(d.image.width)} sizes="(max-width: 700px) 45vw, 220px" loading="lazy" />
               </span>
@@ -48,7 +50,83 @@ const id = `dr-${set}`;
       }
     </ul>
   </div>
+
+  <dialog class="dr-box" data-dr-box aria-label={title}>
+    <div class="dr-box__panel">
+      <figure>
+        <img data-dr-img alt="" />
+        <figcaption>
+          <span>{title}</span>
+          <span aria-live="polite"><b data-dr-now></b> / {drawings.at(-1)?.number}</span>
+        </figcaption>
+      </figure>
+      <button type="button" class="dr-box__close" data-dr-close aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+      </button>
+      <button type="button" class="dr-box__step dr-box__step--prev" data-dr-step="-1" aria-label="Previous drawing">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+      </button>
+      <button type="button" class="dr-box__step dr-box__step--next" data-dr-step="1" aria-label="Next drawing">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+      </button>
+    </div>
+  </dialog>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dr]').forEach((section) => {
+    const box = section.querySelector<HTMLDialogElement>('[data-dr-box]');
+    const img = box?.querySelector<HTMLImageElement>('[data-dr-img]');
+    const now = box?.querySelector<HTMLElement>('[data-dr-now]');
+    const items = Array.from(section.querySelectorAll<HTMLAnchorElement>('[data-dr-item]'));
+    if (!box || !img || !now || typeof box.showModal !== 'function') return;
+
+    let index = 0;
+    const show = (i: number) => {
+      index = (i + items.length) % items.length;
+      const item = items[index];
+      img.width = Number(item.dataset.w);
+      img.height = Number(item.dataset.h);
+      img.src = item.href;
+      img.alt = item.getAttribute('aria-label') ?? '';
+      now.textContent = item.dataset.number ?? '';
+      // have the neighbours ready, so stepping is instant
+      [-1, 1].forEach((d) => (new Image().src = items[(index + d + items.length) % items.length].href));
+    };
+    const lenis = () => (window as any).__lenis;
+
+    items.forEach((item, i) =>
+      item.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        show(i);
+        box.showModal();
+        lenis()?.stop();
+        document.documentElement.style.overflow = 'hidden';
+      })
+    );
+    box.querySelectorAll<HTMLButtonElement>('[data-dr-step]').forEach((b) => b.addEventListener('click', () => show(index + Number(b.dataset.drStep))));
+    box.querySelector('[data-dr-close]')?.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => e.target === box && box.close()); // a press on the dimmed page
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      else if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    let from: number | null = null;
+    box.addEventListener('touchstart', (e) => (from = e.touches.length === 1 ? e.touches[0].clientX : null), { passive: true });
+    box.addEventListener('touchend', (e) => {
+      if (from === null) return;
+      const moved = e.changedTouches[0].clientX - from;
+      if (Math.abs(moved) > 45) show(index + (moved < 0 ? 1 : -1));
+      from = null;
+    });
+    box.addEventListener('close', () => {
+      lenis()?.start();
+      document.documentElement.style.overflow = '';
+      items[index].focus({ preventScroll: true });
+    });
+  });
+</script>
 
 <style>
   .dr {
@@ -106,6 +184,102 @@ const id = `dr-${set}`;
     letter-spacing: 0.12em;
     color: var(--color-stone);
   }
+  /* ---- the lightbox ---- */
+  .dr-box {
+    width: min(920px, 94vw);
+    max-width: none;
+    max-height: 94svh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0.9rem;
+    background: #fff;
+    overflow: visible;
+  }
+  .dr-box::backdrop {
+    background: rgb(7 18 32 / 0.86);
+  }
+  .dr-box figure {
+    margin: 0;
+    padding: clamp(0.75rem, 3vw, 2rem) clamp(0.75rem, 5vw, 4.5rem) 1rem;
+  }
+  .dr-box img {
+    display: block;
+    width: 100%;
+    height: min(64svh, 600px);
+    object-fit: contain;
+  }
+  .dr-box figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    color: var(--color-stone);
+  }
+  .dr-box figcaption span:last-child {
+    white-space: nowrap;
+  }
+  .dr-box figcaption b {
+    color: var(--color-brand-navy);
+  }
+  .dr-box button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-brand-navy);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .dr-box button:hover {
+    background: var(--color-brand-blue);
+    color: #fff;
+  }
+  .dr-box svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dr-box__close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  .dr-box__step {
+    top: calc(50% - 2.75rem);
+  }
+  .dr-box__step--prev {
+    left: 0.75rem;
+  }
+  .dr-box__step--next {
+    right: 0.75rem;
+  }
+  /* phone: the arrows move under the drawing so they don't cover it */
+  @media (max-width: 600px) {
+    .dr-box figure {
+      padding-top: 4rem;
+      padding-bottom: 4.5rem;
+    }
+    .dr-box__step {
+      top: auto;
+      bottom: 0.75rem;
+    }
+    .dr-box__step--prev {
+      left: calc(50% - 3.25rem);
+    }
+    .dr-box__step--next {
+      right: calc(50% - 3.25rem);
+    }
+  }
+
   @media (max-width: 1000px) {
     .dr__grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
