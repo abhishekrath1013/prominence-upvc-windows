@@ -27,8 +27,8 @@ const { lift = false } = Astro.props;
       <Image
         src={poster}
         alt="House of Prominance at the ZAK Doors & Windows Expo, Hall No 2, Stall DB1 and DB2. Think 10x growth: uPVC and aluminium windows, home interiors, sofas and ceiling systems."
-        widths={[260, 360, 520]}
-        sizes="(min-width: 640px) 300px, 232px"
+        widths={[360, 520, 728]}
+        sizes="(min-width: 640px) 364px, 252px"
         loading="lazy"
         class="expo__img"
       />
@@ -116,7 +116,7 @@ const { lift = false } = Astro.props;
     z-index: 46;
     right: 12px;
     bottom: 12px;
-    width: min(212px, calc(100vw - 32px));
+    width: min(252px, calc(100vw - 32px));
     opacity: 0;
     transform: translateX(28px) scale(0.98);
     transform-origin: bottom right;
@@ -145,7 +145,7 @@ const { lift = false } = Astro.props;
     .expo {
       right: 24px;
       bottom: 24px;
-      width: min(300px, calc(100dvh - 250px));
+      width: min(364px, calc(100dvh - 250px));
     }
   }
   @media (min-width: 1024px) {
@@ -156,7 +156,7 @@ const { lift = false } = Astro.props;
   /* short laptop screens: a smaller card keeps clear of the header */
   @media (min-width: 640px) and (max-height: 700px) {
     .expo {
-      width: min(240px, calc(100dvh - 250px));
+      width: min(290px, calc(100dvh - 250px));
     }
   }
 

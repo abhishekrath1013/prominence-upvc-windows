@@ -107,9 +107,9 @@ const organizationSchema = {
     {!isHome && <div class:list={['h-[68px] lg:hidden', tone === 'dark' && 'bg-[#0a0a0c]']} aria-hidden="true" />}
 
     {!isHome && <StickyCTA />}
-    {!isHome && <BrochureFab />}
+    <BrochureFab />
     {!isHome && <CustomCursor />}
-    <ExpoPopup lift={!isHome} />
+    <ExpoPopup lift />
     <script>
       import { initLenis } from '../scripts/site';
       import { initMotion } from '../utils/motion';

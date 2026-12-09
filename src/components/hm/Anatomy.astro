@@ -682,14 +682,13 @@ const pins = [
     const panel = root.querySelector<HTMLElement>('.cx__panel');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let inView = false;
-    let hovered: Element | null = null;
     let focused = false;
     let timer = 0;
 
-    // (re)starts the four-second wait; nothing runs while the panel is closed, off screen, or being pointed at
+    // (re)starts the four-second wait; nothing runs while the panel is closed or off screen. Pointing at it does not hold it.
     const schedule = () => {
       window.clearTimeout(timer);
-      const run = !still && inView && !hovered && !focused && !document.hidden && root.dataset.state === 'open';
+      const run = !still && inView && !focused && !document.hidden && root.dataset.state === 'open';
       // screen readers are only told about changes the visitor makes, not the automatic ones
       panel?.setAttribute('aria-live', run ? 'off' : 'polite');
       if (run) timer = window.setTimeout(() => show(i + 1), DWELL);
@@ -708,7 +707,6 @@ const pins = [
     };
     const close = () => {
       root.dataset.state = 'idle';
-      hovered = null;
       focused = false;
       schedule();
     };
@@ -728,23 +726,7 @@ const pins = [
       if (e.key === 'Escape') close();
     });
 
-    // hold while the pointer (or a finger) is on a pin, the component itself or its controls
-    root.querySelectorAll<HTMLElement>('.cx__pin, .cx__item, .cx__pager, .cx__chips').forEach((el) => {
-      const release = () => {
-        if (hovered !== el) return;
-        hovered = null;
-        schedule();
-      };
-      const hold = () => {
-        hovered = el;
-        schedule();
-      };
-      el.addEventListener('pointerenter', hold);
-      el.addEventListener('pointermove', () => hovered !== el && hold());
-      el.addEventListener('pointerleave', release);
-      el.addEventListener('pointercancel', release);
-    });
-    // the same for keyboard users (a mouse click also focuses a button, so only visible focus counts)
+    // keyboard users still get it held while a control has visible focus (a mouse click also focuses a button, so only visible focus counts)
     root.addEventListener('focusin', (e) => {
       focused = (e.target as Element).matches(':focus-visible');
       schedule();

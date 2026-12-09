@@ -33,6 +33,38 @@ import { contact } from '../../data/brand';
       <p class="ab-hero__sub">India's largest manufacturer of weather-resistant, energy-efficient uPVC <br />windows &amp; doors, designed for the harsh Indian climate.</p>
     </section>
 
+    <!-- social -->
+    <section class="ab-social">
+      <div class="ab-social__wrap">
+        <div class="ab-social__head reveal">
+          <div>
+            <p class="ab-social__eyebrow">Social activity</p>
+            <h2>Latest from our channels.</h2>
+          </div>
+          <ul>
+            {channels.map((c) => (
+              <li><a href={c.href} target="_blank" rel="noopener noreferrer">{c.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3.5 2H10v6.500" /></svg></a></li>
+            ))}
+          </ul>
+        </div>
+        <ul class="ab-social__grid" data-stagger="80">
+          {posts.map((p) => (
+            <li class="reveal">
+              <a class="ab-post" href={`https://www.instagram.com/reel/${p.code}/`} target="_blank" rel="noopener noreferrer" data-reel={p.code} aria-label={`Play the Instagram reel by ${p.by}: ${p.text}`}>
+                <Image src={p.cover} alt="" widths={[300, 540]} sizes="(min-width: 1100px) 19vw, 250px" class="ab-post__cover" />
+                <span class="ab-post__top"><span>Instagram</span><span>{p.length}</span></span>
+                <span class="ab-post__play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" /></svg></span>
+                <span class="ab-post__foot">
+                  <span class="ab-post__text">{p.text}</span>
+                  <span class="ab-post__ago">@{p.by} · {p.date}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
     <!-- our story -->
     <section class="ab-story">
       <div class="ab-story__head reveal">
@@ -48,7 +80,7 @@ import { contact } from '../../data/brand';
           </ul>
         </div>
         <figure class="ab-story__photo reveal" data-reveal-delay="120">
-          <Image src={storyImg} alt="A hillside villa with floor-to-ceiling glazing above an infinity pool" widths={[600, 900, 1024]} sizes="(min-width: 1100px) 44vw, 94vw" />
+          <Image src={storyImg} alt="A hillside villa at sunset with white uPVC casement windows and a sliding door beside an infinity pool" widths={[600, 900, 1024]} sizes="(min-width: 1100px) 44vw, 94vw" />
         </figure>
       </div>
       <ul class="ab-stats" data-stagger="90">
@@ -122,38 +154,6 @@ import { contact } from '../../data/brand';
           </li>
         ))}
       </ul>
-    </section>
-
-    <!-- social -->
-    <section class="ab-social">
-      <div class="ab-social__wrap">
-        <div class="ab-social__head reveal">
-          <div>
-            <p class="ab-social__eyebrow">Social activity</p>
-            <h2>Latest from our channels.</h2>
-          </div>
-          <ul>
-            {channels.map((c) => (
-              <li><a href={c.href} target="_blank" rel="noopener noreferrer">{c.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3.5 2H10v6.500" /></svg></a></li>
-            ))}
-          </ul>
-        </div>
-        <ul class="ab-social__grid" data-stagger="80">
-          {posts.map((p) => (
-            <li class="reveal">
-              <a class="ab-post" href={`https://www.instagram.com/reel/${p.code}/`} target="_blank" rel="noopener noreferrer" data-reel={p.code} aria-label={`Play the Instagram reel by ${p.by}: ${p.text}`}>
-                <Image src={p.cover} alt="" widths={[300, 540]} sizes="(min-width: 1100px) 19vw, 250px" class="ab-post__cover" />
-                <span class="ab-post__top"><span>Instagram</span><span>{p.length}</span></span>
-                <span class="ab-post__play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" /></svg></span>
-                <span class="ab-post__foot">
-                  <span class="ab-post__text">{p.text}</span>
-                  <span class="ab-post__ago">@{p.by} · {p.date}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
 
     <!-- locations -->
