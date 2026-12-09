@@ -9,15 +9,17 @@ interface Props {
   paragraphs: string[];
   image: ImageMetadata;
   alt: string;
+  /** an id for the heading, when a page carries more than one overview */
+  id?: string;
 }
-const { eyebrow, title, paragraphs, image, alt } = Astro.props;
+const { eyebrow, title, paragraphs, image, alt, id = 'ov-title' } = Astro.props;
 ---
 
-<section class="ov" aria-labelledby="ov-title">
+<section class="ov" aria-labelledby={id}>
   <div class="ov__wrap">
     <div class="reveal">
       <p class="eyebrow">{eyebrow}</p>
-      <h2 id="ov-title">{title.map((l) => <span>{l}</span>)}</h2>
+      <h2 id={id}>{title.map((l) => <span>{l}</span>)}</h2>
       {paragraphs.map((p) => <p class="ov__text">{p}</p>)}
     </div>
     <figure class="ov__window reveal">

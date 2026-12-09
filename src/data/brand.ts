@@ -108,11 +108,11 @@ export const sampleCities = [
 
 export const legacyRedirects: Record<string, string> = {
   '/upvc-windows/': '/windows/',
-  '/upvc-windows/inventa-casement-window-system/': '/windows/casement/',
-  '/upvc-windows/upvc-inventa-sliding-window-system/': '/windows/sliding/',
+  '/upvc-windows/inventa-casement-window-system/': '/windows/casement/#inventa',
+  '/upvc-windows/upvc-inventa-sliding-window-system/': '/windows/sliding/#inventa',
   '/upvc-windows/inventa-tilt-and-turn-window-system/': '/windows/tilt-turn/',
-  '/upvc-windows/optima-casement-window-system/': '/windows/casement/',
-  '/upvc-windows/optima-sliding-window-system/': '/windows/sliding/',
+  '/upvc-windows/optima-casement-window-system/': '/windows/casement/#optima',
+  '/upvc-windows/optima-sliding-window-system/': '/windows/sliding/#optima',
   '/upvc-windows/prominance-upvc-windows-laminates-options/': '/colours/',
   '/upvc-doors/': '/doors/',
   '/upvc-doors/upvc-door-inventa-casement-style-system/': '/doors/casement/',

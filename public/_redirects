@@ -1,10 +1,10 @@
 # Legacy prominance.com URLs -> new site structure (generated from src/data/brand.ts legacyRedirects)
 /upvc-windows/  /windows/  301
-/upvc-windows/inventa-casement-window-system/  /windows/casement/  301
-/upvc-windows/upvc-inventa-sliding-window-system/  /windows/sliding/  301
+/upvc-windows/inventa-casement-window-system/  /windows/casement/#inventa  301
+/upvc-windows/upvc-inventa-sliding-window-system/  /windows/sliding/#inventa  301
 /upvc-windows/inventa-tilt-and-turn-window-system/  /windows/tilt-turn/  301
-/upvc-windows/optima-casement-window-system/  /windows/casement/  301
-/upvc-windows/optima-sliding-window-system/  /windows/sliding/  301
+/upvc-windows/optima-casement-window-system/  /windows/casement/#optima  301
+/upvc-windows/optima-sliding-window-system/  /windows/sliding/#optima  301
 /upvc-windows/prominance-upvc-windows-laminates-options/  /colours/  301
 /upvc-doors/  /doors/  301
 /upvc-doors/upvc-door-inventa-casement-style-system/  /doors/casement/  301

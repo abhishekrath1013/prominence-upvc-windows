@@ -1,0 +1,109 @@
+---
+// Opens the Inventa or the Optima part of a page: the series' name and what it is for, and a link across to the other
+// one. Its id is where the series bar and the cards on the home page land.
+interface Props {
+  id: 'inventa' | 'optima';
+  name: string;
+  tagline: string;
+  description: string;
+  other: { name: string; id: 'inventa' | 'optima' };
+}
+const { id, name, tagline, description, other } = Astro.props;
+---
+
+<section {id} class="band on-dark" aria-labelledby={`${id}-title`}>
+  <div class="band__in">
+    <div class="reveal">
+      <p class="band__eyebrow">The series</p>
+      <h2 id={`${id}-title`}>{name} <span>Series</span></h2>
+    </div>
+    <div class="band__copy reveal">
+      <p class="band__tag">{tagline}</p>
+      <p>{description}</p>
+      <a href={`#${other.id}`} class="band__other">
+        See the {other.name} series
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10m0 0 4-4m-4 4L3 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    background: var(--color-brand-navy);
+    color: #fff;
+    padding: clamp(2.75rem, 7svh, 4.5rem) 0;
+    scroll-margin-top: 0;
+  }
+  .band__in {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+  .band__eyebrow {
+    margin: 0 0 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8fe39a;
+  }
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+    line-height: 1.02;
+  }
+  h2 span {
+    font-weight: 300;
+    color: rgb(255 255 255 / 0.7);
+  }
+  .band__copy p {
+    margin: 0;
+    max-width: 36rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .band__copy .band__tag {
+    margin-bottom: 0.55rem;
+    font-family: var(--font-display, inherit);
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-weight: 600;
+    color: #8fe39a;
+  }
+  .band__other {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.35);
+    padding-bottom: 0.2rem;
+    transition: border-color 0.25s;
+  }
+  .band__other svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.25s;
+  }
+  .band__other:hover {
+    border-color: #fff;
+  }
+  .band__other:hover svg {
+    transform: translateY(2px);
+  }
+  @media (max-width: 860px) {
+    .band__in {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+</style>

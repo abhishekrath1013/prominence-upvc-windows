@@ -20,8 +20,12 @@ interface Variant {
 interface Props {
   series: Variant[];
   designOptions: string;
+  /** show just this series (the page has a section for each) */
+  only?: Variant['series'];
+  id?: string;
 }
-const { series, designOptions } = Astro.props;
+const { series: all, designOptions, only, id = 'specs' } = Astro.props;
+const series = only ? all.filter((s) => s.series === only) : all;
 
 const specLabels: Record<keyof SpecBlock, string> = {
   wallThickness: 'Profile wall thickness',
@@ -37,10 +41,10 @@ const specLabels: Record<keyof SpecBlock, string> = {
 };
 ---
 
-<section id="specs" class="on-dark bg-[var(--color-brand-navy)] py-16 text-white sm:py-24">
+<section {id} class="on-dark bg-[var(--color-brand-navy)] py-16 text-white sm:py-24">
   <div class="mx-auto grid w-full max-w-[1480px] grid-cols-1 gap-10 px-5 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20 lg:px-16">
     <div class="reveal flex flex-col gap-5 self-start">
-      <h2>Specifications</h2>
+      <h2>{only ? `${only} specifications` : 'Specifications'}</h2>
       <p class="max-w-md leading-relaxed text-white/75">{designOptions}</p>
       {series.length > 1 && (
         <div class="mt-3 flex w-fit gap-3" role="tablist" data-series-tabs>
@@ -63,10 +67,12 @@ const specLabels: Record<keyof SpecBlock, string> = {
     <div>
       {series.map((s, i) => (
         <div data-series-panel={s.series} class={`reveal flex flex-col gap-7 ${i === 0 ? '' : 'hidden'}`}>
-          <div>
-            <h3 class="font-display text-xl font-semibold text-[#8fe39a]! sm:text-2xl">{s.series} Series — {s.tagline}</h3>
-            <p class="mt-3 max-w-2xl leading-relaxed text-white/75">{s.description}</p>
-          </div>
+          {!only && (
+            <div>
+              <h3 class="font-display text-xl font-semibold text-[#8fe39a]! sm:text-2xl">{s.series} Series — {s.tagline}</h3>
+              <p class="mt-3 max-w-2xl leading-relaxed text-white/75">{s.description}</p>
+            </div>
+          )}
           <dl class="grid grid-cols-1 gap-x-12 sm:grid-cols-2">
             {(Object.keys(s.specs) as (keyof SpecBlock)[])
               .filter((k) => s.specs[k])

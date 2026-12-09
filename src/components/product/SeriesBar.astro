@@ -1,0 +1,143 @@
+---
+// "Choose your series": two links under the banner that land on the Inventa or the Optima section of the page, and
+// follow the reader down it. Used by the windows that come in both series (casement, sliding).
+interface Item {
+  key: 'inventa' | 'optima';
+  name: string;
+  line: string;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="sb" aria-label="Series" data-series-bar>
+  <div class="sb__in">
+    <p class="sb__label">Choose your series</p>
+    <ul>
+      {items.map((it, i) => (
+        <li>
+          <a href={`#${it.key}`} data-series-link={it.key} aria-current={i === 0 ? 'true' : undefined}>
+            <b>{it.name}</b>
+            <span>{it.line}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  import { scrollToEl } from '../../utils/motion';
+
+  const bar = document.querySelector<HTMLElement>('[data-series-bar]');
+  if (bar) {
+    const links = [...bar.querySelectorAll<HTMLAnchorElement>('[data-series-link]')];
+    const bands = links.map((l) => document.getElementById(l.dataset.seriesLink!)).filter(Boolean) as HTMLElement[];
+
+    // the link of the last series whose band has reached the top of the screen
+    const mark = () => {
+      let on = links[0];
+      bands.forEach((b, i) => {
+        if (b.getBoundingClientRect().top < window.innerHeight * 0.4) on = links[i];
+      });
+      links.forEach((l) => (l === on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+
+    // arriving from another page (a home card, a shared link) with #inventa or #optima in the address
+    const arrive = () => {
+      const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+      if (target && bands.includes(target)) scrollToEl(target, -84);
+    };
+    if (location.hash) {
+      if (document.readyState === 'complete') setTimeout(arrive, 350);
+      else window.addEventListener('load', () => setTimeout(arrive, 350), { once: true });
+    }
+  }
+</script>
+
+<style>
+  .sb {
+    background: #fff;
+    border-bottom: 1px solid rgb(13 31 45 / 0.08);
+  }
+  .sb__in {
+    max-width: 1480px;
+    margin-inline: auto;
+    padding: 1.1rem clamp(1.25rem, 4.5vw, 4.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 2.5rem;
+  }
+  .sb__label {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.7rem 1.35rem;
+    border: 1px solid rgb(13 31 45 / 0.16);
+    border-radius: 999px;
+    color: var(--color-brand-navy);
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+  }
+  a b {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  a span {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+    transition: color 0.25s;
+  }
+  a:hover {
+    border-color: var(--color-brand-navy);
+  }
+  a[aria-current] {
+    background: var(--color-brand-navy);
+    border-color: var(--color-brand-navy);
+    color: #fff;
+  }
+  a[aria-current] span {
+    color: rgb(255 255 255 / 0.72);
+  }
+  a:focus-visible {
+    outline: 2px solid #076ea1;
+    outline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    a {
+      flex-direction: column;
+      gap: 0.1rem;
+      border-radius: 18px;
+      padding: 0.6rem 1.1rem;
+    }
+    ul {
+      width: 100%;
+    }
+    li {
+      flex: 1 1 0;
+    }
+    a {
+      height: 100%;
+    }
+  }
+</style>

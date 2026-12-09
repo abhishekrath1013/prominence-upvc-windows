@@ -1,19 +1,18 @@
 // Copy for the Inventa casement window page (src/pages/windows/casement.astro), as set out in the client's page design.
 
 export const meta = {
-  title: 'Inventa Casement uPVC Windows',
+  title: 'Casement uPVC Windows: Inventa & Optima',
   description:
-    'Inventa casement uPVC windows: twin gasket sealing and multi-point locking for thermal and acoustic comfort, with reinforced mullions for large openings.',
+    'Casement uPVC windows in two series. Inventa: twin gasket sealing and multi-point locking, with reinforced mullions for large openings. Optima: 100% opening for small-to-medium openings.',
 };
 
 export const hero = {
   crumbs: [
     { label: 'uPVC Windows', href: '/windows/' },
-    { label: 'Casement', href: '/windows/casement/' },
-    { label: 'Inventa Series' },
+    { label: 'Casement' },
   ],
-  title: ['Inventa Casement', 'uPVC Windows'],
-  sub: 'Designed for more strength and better performance with twin gasket sealing. Multi-point locking ensures tight closure for thermal and acoustic comfort.',
+  title: ['Casement', 'uPVC Windows'],
+  sub: 'Twin gasket sealing and multi-point locking for tight closure and thermal and acoustic comfort. Choose Inventa for strength and large openings, or Optima for small-to-medium openings.',
   facts: ['Homes facing busy and noisy streets', 'Large fixed glass · Better views · More light'],
 };
 
