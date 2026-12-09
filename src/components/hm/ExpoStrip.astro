@@ -11,7 +11,7 @@ import { expo } from '../../data/expo';
 ---
 
 {expo.enabled && (
-  <section class="xs" aria-label={`${expo.event}: ${expo.hall}, ${expo.stall}`} data-expo-strip data-until={expo.until ?? ''}>
+  <section class="xs" aria-label={`${expo.event}: ${expo.hall}, ${expo.stall}`} data-expo-strip data-hide-at={expo.hideAt ?? ''}>
     <div class="xs__in">
       <div class="xs__house">
         <Image src={house} alt="House of Prominance" width={160} loading="eager" widths={[320, 480, 640]} sizes="160px" />
@@ -42,9 +42,13 @@ import { expo } from '../../data/expo';
 
 <script>
   const strip = document.querySelector<HTMLElement>('[data-expo-strip]');
-  const until = strip?.dataset.until;
-  // past the last day of the show
-  if (strip && until && Date.now() > new Date(until + 'T23:59:59').getTime()) strip.hidden = true;
+  const hideAt = strip?.dataset.hideAt;
+  // gone once the show is over (expo.hideAt); a page left open switches it off at that moment too
+  if (strip && hideAt) {
+    const left = new Date(hideAt).getTime() - Date.now();
+    if (left <= 0) strip.hidden = true;
+    else if (left < 2 ** 31) setTimeout(() => (strip.hidden = true), left);
+  }
 </script>
 
 <style>
