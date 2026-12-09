@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "handover": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && astro build && node scripts/make-handover.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

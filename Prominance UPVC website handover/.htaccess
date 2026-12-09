@@ -1,8 +1,50 @@
-# Optional. Used only if the host runs Apache (most cPanel hosting); other hosts ignore it.
+# Optional. Used only if the host runs Apache (most cPanel hosting); other hosts simply ignore this file.
 # The website itself needs nothing from the server: it is plain HTML, CSS, JavaScript and images.
 
-# Show our own 404 page for any address that does not exist
+# Our own "page not found" page
 ErrorDocument 404 /404.html
+
+# Old prominance.com addresses -> their new pages
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^about-prominance/?$ /why-prominance/ [R=301,L,NE]
+  RewriteRule ^about-prominance/prominance-infrastructure-upvc-window-profiles/?$ /why-prominance/infrastructure/ [R=301,L,NE]
+  RewriteRule ^about-prominance/quality-assurance-accreditation-bsi-skz/?$ /why-prominance/quality-standards/ [R=301,L,NE]
+  RewriteRule ^about-prominance/why-choose-prominance-upvc/?$ /why-prominance/ [R=301,L,NE]
+  RewriteRule ^prominance-contact-us/?$ /contact/ [R=301,L,NE]
+  RewriteRule ^prominance-upvc-windows-downloads/?$ /resources/downloads/ [R=301,L,NE]
+  RewriteRule ^resources/faqs/are-upvc-windows-safe/?$ /resources/faqs/#are-upvc-windows-safe [R=301,L,NE]
+  RewriteRule ^resources/faqs/are-upvc-windows-secure/?$ /resources/faqs/#are-upvc-windows-secure [R=301,L,NE]
+  RewriteRule ^resources/faqs/are-upvc-windows-soundproof/?$ /resources/faqs/#are-upvc-windows-soundproof [R=301,L,NE]
+  RewriteRule ^resources/faqs/are-upvc-windows-toxic-or-harmful-to-environment/?$ /resources/faqs/#are-upvc-windows-toxic-or-harmful-to-environment [R=301,L,NE]
+  RewriteRule ^resources/faqs/can-upvc-windows-be-painted/?$ /resources/faqs/#can-upvc-windows-be-painted [R=301,L,NE]
+  RewriteRule ^resources/faqs/can-upvc-windows-be-recycled/?$ /resources/faqs/#can-upvc-windows-be-recycled [R=301,L,NE]
+  RewriteRule ^resources/faqs/can-upvc-windows-be-repaired/?$ /resources/faqs/#can-upvc-windows-be-repaired [R=301,L,NE]
+  RewriteRule ^resources/faqs/how-long-do-upvc-windows-last/?$ /resources/faqs/#how-long-do-upvc-windows-last [R=301,L,NE]
+  RewriteRule ^resources/faqs/how-much-upvc-windows-cost/?$ /resources/faqs/#how-much-upvc-windows-cost [R=301,L,NE]
+  RewriteRule ^resources/faqs/how-to-clean-upvc-windows/?$ /resources/faqs/#how-to-clean-upvc-windows [R=301,L,NE]
+  RewriteRule ^resources/faqs/how-to-measure-upvc-windows/?$ /resources/faqs/#how-to-measure-upvc-windows [R=301,L,NE]
+  RewriteRule ^resources/faqs/how-upvc-windows-are-better-than-aluminium-wooden-windows/?$ /resources/faqs/#how-upvc-windows-are-better-than-aluminium-wooden-windows [R=301,L,NE]
+  RewriteRule ^resources/faqs/how-upvc-windows-are-made/?$ /resources/faqs/#how-upvc-windows-are-made [R=301,L,NE]
+  RewriteRule ^resources/faqs/what-are-double-glazed-upvc-windows/?$ /resources/faqs/#what-are-double-glazed-upvc-windows [R=301,L,NE]
+  RewriteRule ^resources/faqs/what-is-upvc/?$ /resources/faqs/#what-is-upvc [R=301,L,NE]
+  RewriteRule ^resources/faqs/when-to-replace-upvc-windows/?$ /resources/faqs/#when-to-replace-upvc-windows [R=301,L,NE]
+  RewriteRule ^resources/faqs/where-are-upvc-windows-made/?$ /resources/faqs/#where-are-upvc-windows-made [R=301,L,NE]
+  RewriteRule ^resources/faqs/which-locks-are-used-in-upvc-windows/?$ /resources/faqs/#which-locks-are-used-in-upvc-windows [R=301,L,NE]
+  RewriteRule ^upvc-doors/?$ /doors/ [R=301,L,NE]
+  RewriteRule ^upvc-doors/inventa-slide-and-fold-door-system/?$ /doors/slide-fold/ [R=301,L,NE]
+  RewriteRule ^upvc-doors/inventa-sliding-door-system/?$ /doors/sliding/ [R=301,L,NE]
+  RewriteRule ^upvc-doors/upvc-door-inventa-casement-style-system/?$ /doors/casement/ [R=301,L,NE]
+  RewriteRule ^upvc-windows/?$ /windows/ [R=301,L,NE]
+  RewriteRule ^upvc-windows/inventa-casement-window-system/?$ /windows/casement/#inventa [R=301,L,NE]
+  RewriteRule ^upvc-windows/inventa-tilt-and-turn-window-system/?$ /windows/tilt-turn/ [R=301,L,NE]
+  RewriteRule ^upvc-windows/optima-casement-window-system/?$ /windows/casement/#optima [R=301,L,NE]
+  RewriteRule ^upvc-windows/optima-sliding-window-system/?$ /windows/sliding/#optima [R=301,L,NE]
+  RewriteRule ^upvc-windows/prominance-upvc-windows-laminates-options/?$ /colours/ [R=301,L,NE]
+  RewriteRule ^upvc-windows/upvc-inventa-sliding-window-system/?$ /windows/sliding/#inventa [R=301,L,NE]
+  RewriteRule ^upvc-windows-faqs/?$ /resources/faqs/ [R=301,L,NE]
+  RewriteRule ^upvc-windows-prominance-contact-us-today/?$ /quote/ [R=301,L,NE]
+</IfModule>
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
