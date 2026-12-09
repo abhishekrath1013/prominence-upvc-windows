@@ -21,16 +21,23 @@ const dist = path.join(root, 'dist');
 const out = path.join(root, 'Prominance UPVC website handover');
 
 if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('Run "astro build" first (dist/ is missing).');
-fs.rmSync(out, { recursive: true, force: true });
+// empty the folder rather than delete it (Windows refuses to delete a folder another program has open)
+fs.mkdirSync(out, { recursive: true });
+for (const e of fs.readdirSync(out)) fs.rmSync(path.join(out, e), { recursive: true, force: true });
 fs.cpSync(dist, out, { recursive: true });
 fs.rmSync(path.join(out, '_redirects'), { force: true });
 
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+/** remove every folder that has nothing in it, at any depth */
+function pruneEmptyDirs(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) pruneEmptyDirs(path.join(dir, e.name));
+  if (dir !== out && fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+}
 const slash = (p) => p.split(path.sep).join('/');
 
 /* ---------- 1. redirect stubs -> .htaccess rules, then delete the stubs ---------- */
-const rules = [];
+const legacy = []; // [old folder, where it pointed]
 const stubTarget = new Map(); // "/resources/faqs/what-is-upvc/" -> "/resources/faqs/#what-is-upvc"
 
 for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
@@ -39,14 +46,26 @@ for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
   if (!m) continue;
   const rel = slash(path.relative(out, path.dirname(f)));
   stubTarget.set(`/${rel}/`, m[1]);
-  rules.push(`RewriteRule ^${rel.replace(/[.]/g, '\\.')}/?$ ${m[1]} [R=301,L,NE]`);
+  legacy.push([rel, m[1]]);
   fs.rmSync(f);
 }
-// remove folders the stubs left empty (deepest first)
-const dirs = walk(out).map((f) => path.dirname(f));
-for (const d of [...new Set(dirs)].sort((a, b) => b.length - a.length)) if (d !== out && fs.existsSync(d) && fs.readdirSync(d).length === 0) fs.rmdirSync(d);
-for (const d of fs.readdirSync(out, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(out, e.name)))
-  if (fs.existsSync(d) && walk(d).length === 0) fs.rmSync(d, { recursive: true });
+pruneEmptyDirs(out); // folders the redirect stubs left empty
+
+/* ---------- 1b. every page except the home page becomes a named file ----------
+   windows/casement/index.html -> windows/casement.html, contact/index.html -> contact.html, ...  */
+const pageMap = new Map(); // "/windows/casement/" -> "/windows/casement.html"
+for (const f of walk(out).filter((f) => f.endsWith('index.html'))) {
+  const rel = slash(path.relative(out, path.dirname(f)));
+  if (rel) pageMap.set(`/${rel}/`, `/${rel}.html`);
+}
+/** an internal address (with any #hash / ?query) -> the address of the named file */
+const resolveRoute = (u) => {
+  const [, pathPart, rest] = u.match(/^([^?#]*)(.*)$/);
+  const stub = stubTarget.get(pathPart); // a removed redirect page: go where it pointed
+  if (stub) return resolveRoute(stub);
+  const to = pageMap.get(pathPart);
+  return to ? to + rest : u;
+};
 
 /* ---------- 2. scripts: ES modules -> classic scripts ---------- */
 const jsOut = new Map(); // entry key -> output file name (in _astro)
@@ -87,9 +106,7 @@ function dataUri(u) {
 
 const relRoot = (depth) => (depth ? '../'.repeat(depth) : './');
 const toRel = (u, R) => {
-  // a link to a removed redirect page goes straight to where that page pointed
-  const t = stubTarget.get(u.split(/[?#]/)[0]);
-  if (t) u = t;
+  u = resolveRoute(u); // a link to a page folder or a removed redirect page -> the named page file
   return u === '/' ? R : R + u.slice(1); // u starts with a single "/"
 };
 const isRootPath = (u) => u.startsWith('/') && !u.startsWith('//');
@@ -116,7 +133,8 @@ function headScript(R, is404) {
 for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
   const relPath = slash(path.relative(out, f));
   const is404 = relPath === '404.html';
-  const R = relRoot(relPath.split('/').length - 1);
+  const newRel = pageMap.get(`/${relPath.replace(/index\.html$/, '')}`)?.slice(1) ?? relPath;
+  const R = relRoot(newRel.split('/').length - 1);
   let html = fs.readFileSync(f, 'utf8');
 
   // keep <script> blocks aside while the markup is rewritten
@@ -153,8 +171,12 @@ for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
 
   const base = is404 ? '<base href="/">' : '';
   html = html.replace(/<head([^>]*)>/, (m) => `${m}${base}${headScript(is404 ? './' : R, is404)}`);
-  fs.writeFileSync(f, html);
+  // addresses written in full (canonical, og:url, structured data) follow the new file names too
+  html = html.replace(/https:\/\/prominance\.com(\/[^"'\s<>\\]*)/g, (m, u) => `https://prominance.com${resolveRoute(u)}`);
+  fs.writeFileSync(path.join(out, newRel), html);
+  if (newRel !== relPath) fs.rmSync(f);
 }
+pruneEmptyDirs(out);
 
 for (const f of walk(path.join(out, '_astro')).filter((f) => f.endsWith('.css'))) {
   const R = relRoot(slash(path.relative(out, f)).split('/').length - 1);
@@ -185,10 +207,11 @@ fs.writeFileSync(
 # Our own "page not found" page
 ErrorDocument 404 /404.html
 
-# Old prominance.com addresses -> their new pages
+# The folder-style addresses (/windows/casement/) and the old prominance.com addresses -> the named page files
 <IfModule mod_rewrite.c>
   RewriteEngine On
-${rules.map((r) => '  ' + r).join('\n')}
+${[...pageMap].map(([from, to]) => `  RewriteRule ^${from.slice(1, -1).replace(/[.]/g, '\\.')}/?$ ${to} [R=301,L]`).join('\n')}
+${legacy.map(([rel, to]) => `  RewriteRule ^${rel.replace(/[.]/g, '\\.')}/?$ ${resolveRoute(to)} [R=301,L,NE]`).join('\n')}
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -211,7 +234,7 @@ ${rules.map((r) => '  ' + r).join('\n')}
 const sm = path.join(out, 'sitemap-0.xml');
 fs.writeFileSync(
   sm,
-  fs.readFileSync(sm, 'utf8').replace(/<url><loc>https:\/\/prominance\.com(\/[^<]*)<\/loc>.*?<\/url>/g, (all, p) => (fs.existsSync(path.join(out, p, 'index.html')) ? all : '')),
+  fs.readFileSync(sm, 'utf8').replace(/<url><loc>https:\/\/prominance\.com(\/[^<]*)<\/loc>.*?<\/url>/g, (all, p) => (p === '/' || pageMap.has(p) ? all.replace(`prominance.com${p}`, `prominance.com${resolveRoute(p)}`) : '')),
 );
 
 const pages = walk(out).filter((f) => f.endsWith('.html')).length;
