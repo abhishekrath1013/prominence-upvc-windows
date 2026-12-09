@@ -30,9 +30,9 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     <ul class="fr__track" id="fr-track" data-fr-track data-lenis-prevent-horizontal tabindex="0" aria-label="Products">
       {
         frameList.map((f) => (
-          <li class="fr__item" data-fr-card={f.group}>
+          <li class="fr__item" data-fr-card={f.group} style={`--ratio:${render(f.image).width / render(f.image).height};--foot:${f.foot}`}>
             <div class="fr__plinth">
-              <div class="fr__object" style={`--ratio:${render(f.image).width / render(f.image).height};--foot:${f.foot}`}>
+              <div class="fr__object">
                 <Image class="fr__mirror" src={render(f.image)} alt="" aria-hidden="true" widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
                 <Image class="fr__real" src={render(f.image)} alt={f.alt} widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
               </div>
@@ -157,11 +157,10 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
   }
 
   .fr__track {
-    --per: 3; /* products in view */
     --gutter: clamp(3.5rem, 4.5vw, 5rem); /* room for the arrows */
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(100% / var(--per));
+    grid-auto-columns: max-content;
     margin: 0 auto;
     padding: 0 0 clamp(1.75rem, 5svh, 3.25rem);
     width: calc(100% - 2 * var(--gutter));
@@ -181,6 +180,8 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     outline-offset: -4px;
   }
   .fr__item {
+    /* every frame is drawn at the same height, so a wide window needs a wider column than a door */
+    width: max(15.5rem, calc(var(--plinth) * var(--ratio) + 3rem));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -207,8 +208,9 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
   }
   .fr__object {
     position: relative;
-    /* as tall as the plinth, unless a wide unit would then overflow its column */
-    width: min(94cqw, calc(var(--plinth) * var(--ratio)));
+    /* One height for every door and window, so they all read as the same size; a wide window is simply wider. */
+    --h: var(--plinth);
+    width: min(94cqw, calc(var(--h) * var(--ratio)));
     aspect-ratio: var(--ratio);
     transition: transform 0.7s var(--ease-smooth);
   }
@@ -317,22 +319,6 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     right: clamp(0.5rem, 1.6vw, 1.5rem);
   }
 
-  @media (min-width: 1200px) {
-    .fr__track {
-      --per: 4;
-    }
-  }
-  @media (min-width: 1536px) {
-    .fr__track {
-      --per: 5;
-    }
-  }
-  @media (min-width: 1900px) {
-    .fr__track {
-      --per: 6;
-    }
-  }
-
   @media (max-width: 1023px) {
     .fr {
       --plinth: clamp(13rem, 34vw, 18rem);
@@ -342,26 +328,26 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
       --gutter: 0px;
     }
   }
-  @media (max-width: 859px) {
-    .fr__track {
-      --per: 2;
-    }
-  }
   @media (max-width: 640px) {
     .fr {
       --plinth: 15rem;
     }
+    .fr__item {
+      width: auto;
+    }
+    /* on a phone the widest window has to fit the card, so every frame is drawn at that height */
+    .fr__object {
+      --h: min(var(--plinth), calc(94cqw / 1.82));
+    }
     .fr__track {
-      grid-auto-columns: 82%;
+      grid-auto-columns: 100%;
       width: 100%;
-      scroll-padding-inline: 9%;
-      padding-inline: 9%;
     }
     .fr__track.is-few {
       padding-inline: 0;
     }
     .fr__item {
-      scroll-snap-align: center;
+      scroll-snap-align: start;
     }
     .fr__arrow {
       width: 2.4rem;
@@ -383,7 +369,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
 
     const sync = () => {
       const shown = items.filter((it) => !it.hidden);
-      track.classList.toggle('is-few', !!shown[0] && shown.length * shown[0].offsetWidth <= track.clientWidth + 2);
+      track.classList.toggle('is-few', shown.reduce((sum, it) => sum + it.offsetWidth, 0) <= track.clientWidth + 2);
       const room = track.scrollWidth - track.clientWidth;
       arrows.forEach((a) => {
         a.hidden = room < 4;
@@ -394,8 +380,12 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     // one product at a time
     arrows.forEach((a) =>
       a.addEventListener('click', () => {
-        const item = items.find((it) => !it.hidden);
-        if (item) track.scrollBy({ left: Number(a.dataset.frStep) * item.offsetWidth, behavior: still ? 'auto' : 'smooth' });
+        // columns differ in width, so move to the next (or previous) one's left edge
+        const dir = Number(a.dataset.frStep);
+        const base = track.getBoundingClientRect().left - track.scrollLeft;
+        const lefts = items.filter((it) => !it.hidden).map((it) => it.getBoundingClientRect().left - base);
+        const target = dir > 0 ? lefts.find((l) => l > track.scrollLeft + 4) : [...lefts].reverse().find((l) => l < track.scrollLeft - 4);
+        track.scrollTo({ left: target ?? (dir > 0 ? track.scrollWidth : 0), behavior: still ? 'auto' : 'smooth' });
       })
     );
 
