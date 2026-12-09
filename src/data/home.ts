@@ -147,7 +147,7 @@ export const frameList = [
   },
   {
     image: 'slide-fold',
-    name: 'Bi-Fold Doors',
+    name: 'Slide & Fold Doors',
     group: 'door',
     text: 'Smooth folding operation, secure locking and expansive glass panels.',
     href: '/doors/slide-fold/',
@@ -188,7 +188,7 @@ export const frameList = [
     text: '100% opening for small-to-medium openings in medium-rise buildings.',
     href: '/windows/casement/',
     alt: 'A compact white uPVC casement window opened fully',
-    foot: 0.055,
+    foot: 0,
   },
   {
     image: 'inventa-sliding',
