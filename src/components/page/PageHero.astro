@@ -77,7 +77,7 @@ const hasStats = stats.length > 0;
 
 <section class={`ph${compact ? ' ph--compact' : ''}${hasMedia ? ' ph--media' : ''}${bg ? ' ph--bg' : ''}${hasStats ? ' ph--stats' : ''}${showcase ? ' ph--showcase' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
   <div class="ph__backdrop" aria-hidden={bgAlt ? undefined : 'true'}>
-    {bg && <Image src={bg} alt={bgAlt} class="ph__bg" widths={[1280, 1920, 2400]} sizes={showcase ? '(max-width: 900px) 100vw, 64vw' : '100vw'} loading="eager" fetchpriority="high" style={`object-position:${bgPos}`} />}
+    {bg && <Image src={bg} alt={bgAlt} class="ph__bg" widths={[1280, 1920, 2400, 3200]} sizes={showcase ? '(max-width: 900px) 100vw, 64vw' : '100vw'} loading="eager" fetchpriority="high" style={`object-position:${bgPos}`} />}
     <div class="ph__wash"></div>
     <div class="ph__lines"></div>
     <div class="ph__glow"></div>

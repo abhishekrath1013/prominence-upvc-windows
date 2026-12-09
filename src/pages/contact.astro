@@ -1,7 +1,7 @@
 ---
-// Contact us, built to the client's page design: a black page with "Let's talk" and the ways to reach us, a full-width
-// photograph, then the head office beside a callback form, closed by a single line in place of the site footer.
-// The design carried the aluminium site's e-mail and number; the uPVC ones (src/data/brand.ts) are used here.
+// Contact us, in the light uPVC theme: "Let's talk" and the ways to reach us, a full-width photograph, then the head
+// office beside a callback form, closed by the site footer. The layout follows the client's (dark, aluminium-site)
+// page design; the colours, copy and contact details are the uPVC site's (src/data/brand.ts).
 //
 // Sizes are the design's pixels on its 1440px artboard, written as calc(N * var(--u)); under 1000px --u is 1px and
 // the columns stack.
@@ -18,19 +18,17 @@ const connect = [
   { label: 'Instagram', href: contact.social.instagram },
   { label: 'LinkedIn', href: contact.social.linkedin },
 ];
-const year = new Date().getFullYear();
 ---
 
 <BaseLayout
   title="Contact Us"
   description="Talk to Prominance: call our toll-free number, e-mail us, visit the Coimbatore head office or request a callback."
-  tone="dark"
 >
   <div class="ct">
     <section class="ct-top">
       <div class="ct-top__intro">
         <h1>Let’s talk</h1>
-        <p>Whether you are building a villa, renovating a family home, or planning a facade, our team will walk you through every uPVC and aluminium system.</p>
+        <p>Whether you are building a villa, renovating a family home, or planning a facade, our team will walk you through every uPVC window and door system.</p>
       </div>
       <div class="ct-top__reach">
         <dl>
@@ -88,10 +86,6 @@ const year = new Date().getFullYear();
     </section>
   </div>
 
-  <footer slot="footer" class="ct-foot">
-    <p>© {year} {brand.legalName}</p>
-    <p>uPVC &amp; Aluminium Window Systems</p>
-  </footer>
 </BaseLayout>
 
 <script>
@@ -111,10 +105,13 @@ const year = new Date().getFullYear();
 </script>
 
 <style>
-  .ct,
-  .ct-foot {
-    background: #0a0a0c;
-    color: #f4f4f2;
+  .ct {
+    --ink: #0d1f2d;
+    --muted: #5d6878;
+    --line: #dde3ea;
+    --accent: #076ea1;
+    background: #fff;
+    color: var(--ink);
     font-family: var(--font-sans);
   }
   .ct {
@@ -127,7 +124,7 @@ const year = new Date().getFullYear();
   .ct h1,
   .ct h2 {
     font-family: var(--font-display);
-    color: #f4f4f2;
+    color: var(--ink);
   }
 
   /* ---- let's talk ---- */
@@ -148,7 +145,7 @@ const year = new Date().getFullYear();
     margin-top: calc(23 * var(--u));
     font-size: max(calc(14.6 * var(--u)), 13px);
     line-height: 1.62;
-    color: #a1a1aa;
+    color: var(--muted);
   }
   .ct-top__reach {
     padding-top: calc(27 * var(--u));
@@ -162,7 +159,7 @@ const year = new Date().getFullYear();
   .ct-label {
     font-size: max(calc(12.4 * var(--u)), 11.5px);
     line-height: 1.45;
-    color: #a1a1aa;
+    color: var(--muted);
   }
   .ct-top dd {
     margin: calc(10 * var(--u)) 0 0;
@@ -186,7 +183,7 @@ const year = new Date().getFullYear();
     transition: color 0.2s, opacity 0.2s;
   }
   .ct-top a:hover {
-    color: #c89a74;
+    color: var(--accent);
   }
 
   /* ---- the photograph ---- */
@@ -203,6 +200,7 @@ const year = new Date().getFullYear();
 
   /* ---- head office + callback ---- */
   .ct-bottom {
+    background: #f5f8fb;
     display: grid;
     grid-template-columns: calc(577 * var(--u)) calc(737 * var(--u));
     padding: calc(75 * var(--u)) 0 calc(54 * var(--u)) calc(63 * var(--u));
@@ -222,7 +220,7 @@ const year = new Date().getFullYear();
     font-style: normal;
     font-size: max(calc(14.6 * var(--u)), 13px);
     line-height: 1.62;
-    color: #a1a1aa;
+    color: var(--muted);
   }
   .ct-office a {
     display: inline-block;
@@ -231,10 +229,10 @@ const year = new Date().getFullYear();
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
-    color: #c89a74;
+    color: var(--accent);
   }
   .ct-office a:hover {
-    color: #f4f4f2;
+    color: var(--ink);
   }
   .ct-form__grid {
     display: grid;
@@ -262,11 +260,11 @@ const year = new Date().getFullYear();
     height: max(calc(74.5 * var(--u)), 56px);
     padding: calc(8 * var(--u)) 0 0;
     border: 0;
-    border-bottom: 2px solid #26262a;
+    border-bottom: 2px solid var(--line);
     border-radius: 0;
     background: transparent;
     font: 400 max(calc(14.6 * var(--u)), 13px) var(--font-sans);
-    color: #f4f4f2;
+    color: var(--ink);
     outline: 0;
     transition: border-color 0.2s;
   }
@@ -279,12 +277,12 @@ const year = new Date().getFullYear();
     color: #111;
   }
   .ct-form input::placeholder {
-    color: #a1a1aa;
+    color: var(--muted);
     opacity: 1;
   }
   .ct-form input:focus,
   .ct-form select:focus {
-    border-bottom-color: #c89a74;
+    border-bottom-color: var(--accent);
   }
   .ct-form input:user-invalid {
     border-bottom-color: #e06a6a;
@@ -300,7 +298,7 @@ const year = new Date().getFullYear();
     font-size: max(calc(14.6 * var(--u)), 13px);
     font-weight: 500;
     text-transform: uppercase;
-    color: #f4f4f2;
+    color: var(--ink);
     cursor: pointer;
   }
   .ct-form i {
@@ -309,19 +307,19 @@ const year = new Date().getFullYear();
     width: max(calc(45 * var(--u)), 42px);
     height: max(calc(45 * var(--u)), 42px);
     border-radius: 50%;
-    background: #f4f4f2;
+    background: var(--accent);
     transition: background-color 0.25s;
   }
   .ct-form i svg {
     width: 16px;
     height: 16px;
     fill: none;
-    stroke: #0a0a0c;
+    stroke: #fff;
     stroke-width: 1.7;
     transition: transform 0.3s var(--ease-smooth);
   }
   .ct-form button:hover i {
-    background: #c89a74;
+    background: #065a85;
   }
   .ct-form button:hover svg {
     transform: translateX(3px);
@@ -329,24 +327,7 @@ const year = new Date().getFullYear();
   .ct-form__ok {
     margin-top: 1rem;
     font-size: 0.82rem;
-    color: #c89a74;
-  }
-
-  /* ---- closing line ---- */
-  .ct-foot {
-    position: relative;
-    z-index: 2;
-    border-top: 2px solid #26262a;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 1.65rem 4.4% 1.65rem;
-    font-size: 0.78rem;
-    color: #a1a1aa;
-  }
-  .ct-foot p {
-    margin: 0;
+    color: #2c6f33;
   }
 
   /* ---- under 1000px: real pixels, stacked ---- */

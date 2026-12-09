@@ -1,13 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
+import ResourcesHub from '../../components/page/ResourcesHub.astro';
 import bgPhoto from '../../assets/images/stock/living-room-windows-2.jpg';
 import FinalCTA from '../../components/home/FinalCTA.astro';
-
-const links = [
-  { href: '/resources/faqs/', title: 'FAQs', description: 'Straight answers about uPVC windows and doors.' },
-  { href: '/resources/downloads/', title: 'Downloads', description: 'Product brochure and accreditation documents.' },
-];
 ---
 
 <BaseLayout title="Resources" description="FAQs and downloads for Prominance uPVC windows and doors.">
@@ -17,17 +13,6 @@ const links = [
     bg={bgPhoto}
     compact
   />
-
-  <section class="py-14 sm:py-20">
-    <div class="container-prom grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {links.map((l, i) => (
-        <a href={l.href} class="reveal group flex flex-col gap-3 rounded-xl border border-border bg-white p-8 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]" data-reveal-delay={i * 90}>
-          <h2 class="!text-[1.45rem]">{l.title}</h2>
-          <p class="text-ink-muted">{l.description}</p>
-          <span class="link-arrow mt-2">Open</span>
-        </a>
-      ))}
-    </div>
-  </section>
+  <ResourcesHub initial="faqs" />
   <FinalCTA />
 </BaseLayout>

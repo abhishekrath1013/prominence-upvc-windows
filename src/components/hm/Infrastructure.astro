@@ -34,7 +34,7 @@ const shot = (n: string) => shots[`../../assets/home/infra/${n}.jpg`];
               </h3>
               <p>{c.text}</p>
             </div>
-            <Image src={shot(c.photo)} alt={c.alt} widths={[420, 640, 927]} sizes="(max-width: 700px) 90vw, (max-width: 1023px) 45vw, 400px" loading="lazy" />
+            <Image src={shot(c.photo)} alt={c.alt} widths={[420, 640, 927, 1400]} sizes="(max-width: 700px) 90vw, (max-width: 1023px) 45vw, 400px" loading="lazy" />
           </li>
         ))
       }

@@ -1,35 +1,12 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/page/PageHero.astro';
+import ResourcesHub from '../../../components/page/ResourcesHub.astro';
 import bgPhoto from '../../../assets/images/stock/living-room-grey-modern.jpg';
 import FinalCTA from '../../../components/home/FinalCTA.astro';
 
 const faqs = await getCollection('faqs');
-
-const categoryMeta: Record<string, string> = {
-  general: 'General',
-  performance: 'Performance & Safety',
-  maintenance: 'Maintenance & Care',
-  buying: 'Buying & Cost',
-  technical: 'Technical',
-};
-
-const grouped = Object.entries(categoryMeta).map(([key, label]) => ({
-  key,
-  label,
-  items: faqs.filter((f) => f.data.category === key).sort((a, b) => a.data.order - b.data.order),
-}));
-
-// render every answer once so each question can open in place
-const answers = new Map(
-  await Promise.all(
-    faqs.map(async (f) => {
-      const { Content } = await render(f);
-      return [f.id, Content] as const;
-    })
-  )
-);
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -56,55 +33,6 @@ const faqSchema = {
     bg={bgPhoto}
     compact
   />
-
-  <section class="py-16 sm:py-20">
-    <div class="container-prom grid grid-cols-1 gap-14 lg:grid-cols-[220px_1fr]">
-      <nav class="hidden flex-col gap-1 self-start lg:flex" aria-label="FAQ categories" data-pin data-pin-top="112">
-        {grouped.map((g) => (
-          <a href={`#${g.key}`} class="rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted hover:bg-surface-alt hover:text-ink">{g.label}</a>
-        ))}
-      </nav>
-
-      <div class="flex flex-col gap-14">
-        {grouped.map((g) => (
-          <div id={g.key} class="reveal scroll-mt-28 flex flex-col gap-5">
-            <h2 class="!text-[1.6rem]">{g.label}</h2>
-            <div class="divide-y divide-border rounded-xl border border-border bg-white">
-              {g.items.map((f) => {
-                const Answer = answers.get(f.id)!;
-                return (
-                  <details id={f.id.replace(/\.md$/, '')} class="faq group scroll-mt-28 px-5 py-1 open:pb-4 sm:px-6" data-faq>
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-semibold text-ink marker:content-none">
-                      <span>{f.data.question}</span>
-                      <svg class="h-5 w-5 shrink-0 text-brand-blue transition-transform duration-200 group-open:rotate-45" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                      </svg>
-                    </summary>
-                    <div class="max-w-none pr-8 text-[15px] leading-relaxed text-ink-muted [&_a]:font-semibold [&_a]:text-brand-blue [&_p+p]:mt-3">
-                      <Answer />
-                    </div>
-                  </details>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
+  <ResourcesHub initial="faqs" />
   <FinalCTA />
 </BaseLayout>
-
-<script>
-  // a link such as /resources/faqs/#are-upvc-windows-safe opens that answer in place
-  const openFromHash = () => {
-    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (el instanceof HTMLDetailsElement) {
-      el.open = true;
-      el.scrollIntoView({ block: 'center' });
-    }
-  };
-  openFromHash();
-  addEventListener('hashchange', openFromHash);
-</script>

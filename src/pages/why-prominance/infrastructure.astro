@@ -70,7 +70,7 @@ const steps = [
       {steps.map((s, i) => (
         <div class={`reveal grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16 ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
           <div class="overflow-hidden rounded-xl bg-neutral-100 shadow-[var(--shadow-card)]">
-            <Image src={s.img} alt={s.title} class="aspect-[4/3] w-full object-cover" widths={[700, 1000, 1200]} sizes="(min-width: 1024px) 45vw, 90vw" />
+            <Image src={s.img} alt={s.title} class="aspect-[4/3] w-full object-cover" widths={[700, 1000, 1200, 1800]} sizes="(min-width: 1024px) 45vw, 90vw" />
           </div>
           <div class="flex flex-col gap-3">
             <span class="eyebrow">The process</span>

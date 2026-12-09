@@ -132,21 +132,6 @@ const isActive = (href: string) => path.startsWith(href);
   .pn-nav__logo img {
     width: 212px;
     height: auto;
-    /* black and white until the pointer is on it */
-    filter: grayscale(1) contrast(1.25);
-    transition: filter 0.45s ease;
-  }
-  .pn-nav__logo:hover img,
-  .pn-nav__logo:focus-visible img {
-    filter: none;
-  }
-  /* on the black bar the mark reads white */
-  .pn-nav--dark .pn-nav__logo img {
-    filter: grayscale(1) brightness(0) invert(1);
-  }
-  .pn-nav--dark .pn-nav__logo:hover img,
-  .pn-nav--dark .pn-nav__logo:focus-visible img {
-    filter: none;
   }
   .pn-nav__right {
     justify-self: end;

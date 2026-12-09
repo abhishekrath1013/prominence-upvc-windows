@@ -40,7 +40,7 @@ const steps: Step[] = [
         <div class="relative aspect-[4/3] max-h-[68vh] w-full overflow-hidden rounded-[2rem] bg-neutral-200 shadow-[var(--shadow-card-hover)]">
           {steps.map((s, i) => (
             <div class={`journey-img absolute inset-0 ${i === 0 ? 'is-active' : ''}`} data-journey-img={i}>
-              <Image src={s.img} alt={s.alt} class="h-full w-full object-cover" widths={[800, 1200]} sizes="55vw" loading={i < 2 ? 'eager' : 'lazy'} />
+              <Image src={s.img} alt={s.alt} class="h-full w-full object-cover" widths={[800, 1200, 1800, 2400]} sizes="55vw" quality={85} loading={i < 2 ? 'eager' : 'lazy'} />
             </div>
           ))}
           <div class="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold tracking-wide text-primary-800 backdrop-blur">

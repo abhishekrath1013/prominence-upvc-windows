@@ -1,0 +1,461 @@
+---
+// Resources: a menu on the left (FAQs, Downloads) and the chosen section open on the right. Both sections are in the
+// page, so each URL (/resources/, /resources/faqs/, /resources/downloads/) shows the full content; the menu items are
+// ordinary links that switch the panel in place when scripts run.
+import { getCollection, render } from 'astro:content';
+
+interface Props {
+  initial?: 'faqs' | 'downloads';
+}
+const { initial = 'faqs' } = Astro.props;
+
+const faqs = await getCollection('faqs');
+const categoryMeta: Record<string, string> = {
+  general: 'General',
+  performance: 'Performance & Safety',
+  maintenance: 'Maintenance & Care',
+  buying: 'Buying & Cost',
+  technical: 'Technical',
+};
+const grouped = Object.entries(categoryMeta)
+  .map(([key, label]) => ({
+    key,
+    label,
+    items: faqs.filter((f) => f.data.category === key).sort((a, b) => a.data.order - b.data.order),
+  }))
+  .filter((g) => g.items.length);
+
+// every answer is rendered once so each question can open in place
+const answers = new Map(
+  await Promise.all(
+    faqs.map(async (f) => {
+      const { Content } = await render(f);
+      return [f.id, Content] as const;
+    })
+  )
+);
+
+const downloads = [
+  {
+    title: 'Prominance uPVC Windows Brochure',
+    description: 'Every system with section drawings, performance data, testing and certificates.',
+    meta: 'PDF · 16 MB',
+    href: '/downloads/Prominance-uPVC-Windows-Brochure.pdf',
+  },
+  {
+    title: 'Laminates Brochure',
+    description: 'Wood-grain and colour finishes shown in real rooms, with warranty certificates.',
+    meta: 'PDF · 1.4 MB',
+    href: '/downloads/Prominance-Laminates-Brochure.pdf',
+  },
+  {
+    title: 'Accreditations & Test Results',
+    description: 'SKZ-Germany, BSI-UK and other independent lab certification documents.',
+    meta: 'PDF',
+    href: 'https://prominance.com/brochures/Prominance%20uPVC%20Windows%20Accreditations%20&%20Test%20Results.pdf',
+  },
+];
+
+const tabs = [
+  { key: 'faqs', label: 'FAQs', text: 'Straight answers about uPVC windows and doors.', href: '/resources/faqs/', count: `${faqs.length} questions` },
+  { key: 'downloads', label: 'Downloads', text: 'Brochures and accreditation documents.', href: '/resources/downloads/', count: `${downloads.length} files` },
+] as const;
+---
+
+<section class="rs" data-resources data-initial={initial}>
+  <div class="container-prom rs__grid">
+    <nav class="rs__menu" aria-label="Resources">
+      {
+        tabs.map((t) => (
+          <a
+            href={t.href}
+            class="rs__tab"
+            data-tab={t.key}
+            role="tab"
+            id={`rs-tab-${t.key}`}
+            aria-controls={`rs-${t.key}`}
+            aria-selected={String(t.key === initial)}
+          >
+            <span class="rs__tab-name">{t.label}</span>
+            <span class="rs__tab-text">{t.text}</span>
+            <span class="rs__tab-count">{t.count}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="rs__body">
+      <div id="rs-faqs" class="rs__panel" role="tabpanel" aria-labelledby="rs-tab-faqs" hidden={initial !== 'faqs'}>
+        <div class="rs__chips" aria-label="FAQ topics">
+          {grouped.map((g) => <a href={`#${g.key}`}>{g.label}</a>)}
+        </div>
+        {
+          grouped.map((g) => (
+            <div id={g.key} class="rs__group">
+              <h2>{g.label}</h2>
+              <div class="rs__list">
+                {g.items.map((f) => {
+                  const Answer = answers.get(f.id)!;
+                  return (
+                    <details id={f.id.replace(/\.md$/, '')} class="faq group rs__q" data-faq>
+                      <summary>
+                        <span>{f.data.question}</span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                        </svg>
+                      </summary>
+                      <div class="rs__a">
+                        <Answer />
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div id="rs-downloads" class="rs__panel" role="tabpanel" aria-labelledby="rs-tab-downloads" hidden={initial !== 'downloads'}>
+        <h2 class="rs__h">Downloads</h2>
+        <p class="rs__lead">Brochures and certification documents for architects, fabricators and homeowners.</p>
+        <ul class="rs__files">
+          {
+            downloads.map((d) => (
+              <li>
+                <a href={d.href} target="_blank" rel="noopener">
+                  <span class="rs__file-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0 3-3m-3 3-3-3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                  <span class="rs__file-text">
+                    <b>{d.title}</b>
+                    <span>{d.description}</span>
+                  </span>
+                  <span class="rs__file-go">
+                    {d.meta}
+                    <i>Download</i>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-resources]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-tab]'));
+    const panels = new Map(tabs.map((t) => [t.dataset.tab!, root.querySelector<HTMLElement>(`#rs-${t.dataset.tab}`)!]));
+
+    const show = (key: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
+      panels.forEach((p, k) => (p.hidden = k !== key));
+    };
+    tabs.forEach((t) =>
+      t.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        show(t.dataset.tab!);
+        history.replaceState(null, '', t.getAttribute('href')!);
+      })
+    );
+
+    // a link such as /resources/faqs/#are-upvc-windows-safe opens that answer in place
+    const openFromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el || !root.contains(el)) return;
+      const panel = el.closest<HTMLElement>('.rs__panel');
+      if (panel) show(panel.id.replace('rs-', ''));
+      if (el instanceof HTMLDetailsElement) el.open = true;
+      el.scrollIntoView({ block: 'center' });
+    };
+    openFromHash();
+    addEventListener('hashchange', openFromHash);
+  }
+</script>
+
+<style>
+  .rs {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    background: #fff;
+  }
+  .rs__grid {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* ---- the menu ---- */
+  .rs__menu {
+    position: sticky;
+    top: 112px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-left: 1px solid var(--color-border, #dde3ea);
+  }
+  .rs__tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.95rem 1rem 0.95rem 1.4rem;
+    color: #0d1f2d;
+    transition: background-color 0.25s ease;
+  }
+  .rs__tab::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #076ea1;
+    transform: scaleY(0);
+    transition: transform 0.35s var(--ease-smooth, ease);
+  }
+  .rs__tab:hover {
+    background: #f4f8fb;
+  }
+  .rs__tab[aria-selected='true'] {
+    background: #eef6fb;
+  }
+  .rs__tab[aria-selected='true']::before {
+    transform: scaleY(1);
+  }
+  .rs__tab-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .rs__tab[aria-selected='true'] .rs__tab-name {
+    color: #076ea1;
+  }
+  .rs__tab-text {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #5d6878;
+  }
+  .rs__tab-count {
+    margin-top: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2c8a37;
+  }
+
+  /* ---- FAQs ---- */
+  .rs__panel[hidden] {
+    display: none;
+  }
+  .rs__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+  }
+  .rs__chips a {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #dde3ea;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #3d4a5e;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .rs__chips a:hover {
+    border-color: #076ea1;
+    color: #076ea1;
+    background: #f4f8fb;
+  }
+  .rs__group {
+    scroll-margin-top: 7rem;
+  }
+  .rs__group + .rs__group {
+    margin-top: 3rem;
+  }
+  .rs__group h2,
+  .rs__h {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem !important;
+  }
+  .rs__list {
+    border-top: 1px solid #dde3ea;
+  }
+  .rs__q {
+    border-bottom: 1px solid #dde3ea;
+    scroll-margin-top: 7rem;
+  }
+  .rs__q summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0d1f2d;
+    transition: color 0.2s;
+  }
+  .rs__q summary::-webkit-details-marker {
+    display: none;
+  }
+  .rs__q summary:hover {
+    color: #076ea1;
+  }
+  .rs__q summary svg {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    color: #076ea1;
+    transition: transform 0.25s ease;
+  }
+  .rs__q[open] summary svg {
+    transform: rotate(45deg);
+  }
+  .rs__a {
+    max-width: 46rem;
+    padding: 0 2rem 1.25rem 0;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: #5d6878;
+  }
+  .rs__a :global(p + p) {
+    margin-top: 0.75rem;
+  }
+  .rs__a :global(a) {
+    font-weight: 600;
+    color: #076ea1;
+  }
+
+  /* ---- downloads ---- */
+  .rs__lead {
+    max-width: 38rem;
+    margin: 0 0 1.5rem;
+    color: #5d6878;
+  }
+  .rs__files {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #dde3ea;
+  }
+  .rs__files li {
+    border-bottom: 1px solid #dde3ea;
+  }
+  .rs__files a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.4rem 0.25rem;
+    transition: background-color 0.25s, padding 0.3s;
+  }
+  .rs__files a:hover {
+    padding-inline: 1rem;
+    background: #f6f9fc;
+  }
+  .rs__file-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    color: #076ea1;
+    background: #eaf4fa;
+  }
+  .rs__file-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .rs__file-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .rs__file-text b {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0d1f2d;
+  }
+  .rs__file-text span {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #5d6878;
+  }
+  .rs__file-go {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8793a3;
+  }
+  .rs__file-go i {
+    font-style: normal;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: #076ea1;
+  }
+
+  /* ---- phones and small tablets: the menu runs across the top ---- */
+  @media (max-width: 860px) {
+    .rs__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+    .rs__menu {
+      position: static;
+      flex-direction: row;
+      gap: 0.5rem;
+      border-left: 0;
+      border-bottom: 1px solid #dde3ea;
+    }
+    .rs__tab {
+      flex: 1;
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+    }
+    .rs__tab::before {
+      left: 0;
+      right: 0;
+      top: auto;
+      bottom: -1px;
+      width: auto;
+      height: 3px;
+      transform: scaleX(0);
+    }
+    .rs__tab[aria-selected='true']::before {
+      transform: scaleX(1);
+    }
+    .rs__tab-text {
+      display: none;
+    }
+    .rs__tab-count {
+      margin-top: 0;
+    }
+    .rs__files a {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .rs__file-go {
+      grid-column: 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>
