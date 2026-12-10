@@ -13,7 +13,6 @@ import aluminiumImg from '../assets/about/reels/aluminium-windows.jpg';
 import pws from '../assets/about/brands/pws.webp';
 import homworks from '../assets/about/brands/homworks.webp';
 import uniceil from '../assets/about/brands/uniceil.webp';
-import sofas from '../assets/about/brands/sofas.webp';
 import { contact } from './brand';
 
 export const stats = [
@@ -105,8 +104,7 @@ export const locations = [
 
 // x / y / width / height are the logo's place on the 1440px design
 export const brands = [
-  { name: 'Prominance uPVC Window Systems', logo: pws, x: 175, y: 280, w: 260, h: 41.5 },
-  { name: 'Prominance Homworks', logo: homworks, x: 505, y: 272, w: 240, h: 57.5 },
-  { name: 'Prominance Uniceil — wall, ceiling, facade', logo: uniceil, x: 818, y: 264, w: 204, h: 74.5 },
-  { name: 'Prominance Sofas', logo: sofas, x: 1093, y: 275, w: 170, h: 51.5 },
+  { name: 'Prominance uPVC Window Systems', logo: pws, x: 297, y: 280, w: 260, h: 41.5 },
+  { name: 'Prominance Homworks', logo: homworks, x: 627, y: 272, w: 240, h: 57.5 },
+  { name: 'Prominance Uniceil — wall, ceiling, facade', logo: uniceil, x: 940, y: 264, w: 204, h: 74.5 },
 ];
