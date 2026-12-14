@@ -5,15 +5,16 @@ import type { ImageMetadata } from 'astro';
 import type { SceneKey, TypeKey } from './windowTypes';
 import slidingWindow from '../assets/home/range/inventa-sliding.webp';
 import tiltTurn from '../assets/home/range/tilt-turn.webp';
-import casementDoor from '../assets/home/range/door-casement.webp';
-import slideFoldDoor from '../assets/home/range/slide-fold.webp';
-import slidingDoor from '../assets/home/range/door-sliding.webp';
+// the door pages show real door photographs (the cut-outs of the home page row are window-shaped)
+import casementDoor from '../assets/images/showcase/doors-casement/overview.jpg';
+import slideFoldDoor from '../assets/images/showcase/doors-slide-fold/overview.jpg';
+import slidingDoor from '../assets/images/showcase/doors-sliding/overview.jpg';
 
 export interface ProductPage {
   /** the last step of the breadcrumb */
   series: string;
   hero: string[];
-  overview: { title: string[]; paragraphs: string[]; image: ImageMetadata; alt: string };
+  overview: { title: string[]; paragraphs: string[]; image: ImageMetadata; alt: string; photo?: boolean };
   why: { heading: string; lead: string };
   designer: { scene: SceneKey; start: TypeKey; offer: TypeKey[] };
   closing: { title: string; sub: string };
@@ -69,7 +70,8 @@ export const productPages: Record<string, ProductPage> = {
         'A firm wall attachment resists deflection over years of use. International hardware fits, and toughened or laminated glass can be chosen, with leaves up to 1200 mm wide.',
       ],
       image: casementDoor,
-      alt: 'A pair of white uPVC casement doors standing slightly open',
+      alt: 'A pair of white uPVC casement doors, one leaf standing open onto a garden',
+      photo: true,
     },
     why: { heading: 'Why choose Inventa casement doors', lead: 'The most weather-tight door style in the range, built to stay true.' },
     designer: { scene: 'door', start: 'casement', offer: usual },
@@ -85,7 +87,8 @@ export const productPages: Record<string, ProductPage> = {
         'Sealing stays comparable to a casement system across the folding joints, and the doors stand up to heavy wind and rain. Every installation starts with a structural analysis.',
       ],
       image: slideFoldDoor,
-      alt: 'A white uPVC slide and fold door with four leaves partly folded',
+      alt: 'A white uPVC slide and fold door with four full-height glazed leaves folded part open',
+      photo: true,
     },
     why: { heading: 'Why choose Inventa slide & fold', lead: 'A full 100% opening, with the weather performance of a casement.' },
     designer: { scene: 'door', start: 'fold', offer: usual },
@@ -101,7 +104,8 @@ export const productPages: Record<string, ProductPage> = {
         'They come in 3-track 3-shutter or 3-track 6-shutter layouts, run floor to ceiling, and are built with the wind-load resistance that larger sizes need.',
       ],
       image: slidingDoor,
-      alt: 'A white uPVC sliding door with two large glass panels',
+      alt: 'A floor-to-ceiling white uPVC sliding door with large glass panels, one slid across the other',
+      photo: true,
     },
     why: { heading: 'Why choose Inventa sliding doors', lead: 'Wall-sized openings that a hinged door cannot manage, straight onto the balcony or garden.' },
     designer: { scene: 'door', start: 'sliding', offer: usual },

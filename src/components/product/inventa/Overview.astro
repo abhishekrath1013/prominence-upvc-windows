@@ -11,8 +11,10 @@ interface Props {
   alt: string;
   /** an id for the heading, when a page carries more than one overview */
   id?: string;
+  /** a photograph that fills its frame, rather than a cut-out standing on a backdrop */
+  photo?: boolean;
 }
-const { eyebrow, title, paragraphs, image, alt, id = 'ov-title' } = Astro.props;
+const { eyebrow, title, paragraphs, image, alt, id = 'ov-title', photo = false } = Astro.props;
 ---
 
 <section class="ov" aria-labelledby={id}>
@@ -22,7 +24,7 @@ const { eyebrow, title, paragraphs, image, alt, id = 'ov-title' } = Astro.props;
       <h2 id={id}>{title.map((l) => <span>{l}</span>)}</h2>
       {paragraphs.map((p) => <p class="ov__text">{p}</p>)}
     </div>
-    <figure class="ov__window reveal">
+    <figure class={`ov__window reveal${photo ? ' ov__window--photo' : ''}`}>
       <Image src={image} alt={alt} widths={[420, 640, 900].filter((w) => w <= image.width).concat(image.width)} sizes="(max-width: 860px) 80vw, 34rem" loading="lazy" />
     </figure>
   </div>
@@ -75,6 +77,19 @@ const { eyebrow, title, paragraphs, image, alt, id = 'ov-title' } = Astro.props;
     max-height: 40rem;
     margin-inline: auto;
     filter: drop-shadow(0 2px 2px rgb(16 40 69 / 0.16)) drop-shadow(-8px 14px 18px rgb(16 40 69 / 0.18));
+  }
+  /* a photograph fills its frame edge to edge */
+  .ov__window--photo {
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    box-shadow: 0 30px 60px -34px rgb(16 40 69 / 0.45);
+  }
+  .ov__window--photo :global(img) {
+    width: 100%;
+    max-height: 44rem;
+    object-fit: cover;
+    filter: none;
   }
   @media (max-width: 860px) {
     .ov__wrap {
