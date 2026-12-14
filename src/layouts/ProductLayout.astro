@@ -56,7 +56,7 @@ const productSchema = {
 <BaseLayout title={p.title} description={p.whyChooseIt} structuredData={productSchema}>
   <PageHero
     product
-    crumbs={[{ label: `uPVC ${kind}`, href: `/${section}/` }, { label: p.shortName }]}
+    crumbs={[{ label: 'Products', href: '/products/' }, { label: p.shortName }]}
     title={page.hero}
     titleLabel={page.hero.join(' ')}
     sub={p.whatIsIt}

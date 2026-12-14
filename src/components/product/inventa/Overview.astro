@@ -60,6 +60,12 @@ const { eyebrow, title, paragraphs, image, alt, id = 'ov-title' } = Astro.props;
     margin: 0;
     justify-self: center;
     width: min(100%, 34rem);
+    /* a soft studio backdrop, so a white window stands out from the white page */
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgb(255 255 255 / 0.9), transparent 75%),
+      linear-gradient(145deg, #d4dce8 0%, #e6ebf3 55%, #dbe2ed 100%);
   }
   .ov__window :global(img) {
     display: block;
@@ -68,6 +74,7 @@ const { eyebrow, title, paragraphs, image, alt, id = 'ov-title' } = Astro.props;
     height: auto;
     max-height: 40rem;
     margin-inline: auto;
+    filter: drop-shadow(0 2px 2px rgb(16 40 69 / 0.16)) drop-shadow(-8px 14px 18px rgb(16 40 69 / 0.18));
   }
   @media (max-width: 860px) {
     .ov__wrap {

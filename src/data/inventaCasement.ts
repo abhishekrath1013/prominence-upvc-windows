@@ -8,7 +8,8 @@ export const meta = {
 
 export const hero = {
   crumbs: [
-    { label: 'uPVC Windows', href: '/windows/' },
+    // reached from the Products page, so the trail leads back there rather than to the windows hub
+    { label: 'Products', href: '/products/' },
     { label: 'Casement' },
   ],
   title: ['Casement', 'uPVC Windows'],
@@ -32,12 +33,12 @@ export const why = {
     {
       title: 'Twin gasket sealing',
       description: 'The gasket sealing coupled with multi-point locking ensures tight closure with no gaps for proper sealing, thermal and acoustic performance.',
-      photo: { image: 'showcase:windows-casement/benefit-1', alt: 'The lower corner of an open white casement window, showing its seals and hinge' },
+      photo: { image: 'showcase:windows-casement/gasket', alt: 'Close-up of the closing edge of a white casement sash showing its two black rubber gaskets side by side' },
     },
     {
       title: 'Built for strength',
       description: 'Thicker mullion profiles with reinforcements provide sturdiness against heavy wind load. External strengthening bars support large-size windows.',
-      photo: { image: 'showcase:windows-casement/benefit-2', alt: 'Locking hardware along the edge of an open white window sash' },
+      photo: { image: 'showcase:windows-casement/strength', alt: 'A cut-away of a thick white uPVC profile with a galvanised steel reinforcement bar inside its chamber' },
     },
     {
       title: 'More view. More light.',

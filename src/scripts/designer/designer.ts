@@ -122,7 +122,8 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
   const n = panels.length;
   /* the handle's height: a little below the middle of a window, about a metre off the floor on a door */
   const grip = door ? ih - 960 : ih / 2 + 40;
-  const hingesAt = door ? [200, ih / 2 - 45, ih - 290] : [180, ih - 270];
+  /* hinge caps are left out of every drawing and 3D view, so the frames read clean; the sashes still swing on their hinged edge */
+  const hingesAt: number[] = [];
   const outer = () => ring(group, paints, "frame", 0, 0, W, H, even(f.frame));
   const base = { group, paints, painted: "" };
 

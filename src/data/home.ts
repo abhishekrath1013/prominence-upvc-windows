@@ -108,8 +108,7 @@ export const comfort = {
 
 /* ------------------------------------- 3 · the frame collection (product showroom) */
 // Heading and intro are the client-approved "Product Collection" copy. Names and short lines follow the client's showroom
-// design. The renders (assets/home/range) are generated illustrations of each opening style, not photographs of
-// Prominance products.
+// design. The pictures (assets/home/range) are the client's cut-outs of each opening style, background removed, glass clear.
 export const frames = {
   eyebrow: 'The frame collection',
   title: 'A Window for Every Way of Living.',
@@ -188,7 +187,7 @@ export const frameList = [
     text: '100% opening for small-to-medium openings in medium-rise buildings.',
     href: '/windows/casement/#optima',
     alt: 'A compact white uPVC casement window opened fully',
-    foot: 0,
+    foot: 0.03,
   },
   {
     image: 'inventa-sliding',

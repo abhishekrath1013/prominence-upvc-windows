@@ -35,8 +35,11 @@ const unlinked = new Set(['locations']);
 
 export function crumbsFor(pathname: string): Crumb[] {
   const parts = pathname.replace(/\.html$/, '').split('/').filter(Boolean);
-  return parts.map((part, i) => ({
+  const trail: Crumb[] = parts.map((part, i) => ({
     label: names[part] ?? part.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
     href: unlinked.has(part) ? undefined : `/${parts.slice(0, i + 1).join('/')}/`,
   }));
+  // the windows and doors pages belong to Products, so their trail passes through it (and "back" lands there)
+  if (parts[0] === 'windows' || parts[0] === 'doors') trail.unshift({ label: names.products, href: '/products/' });
+  return trail;
 }
