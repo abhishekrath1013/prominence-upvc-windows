@@ -212,6 +212,8 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     --h: var(--plinth);
     width: min(94cqw, calc(var(--h) * var(--ratio)));
     aspect-ratio: var(--ratio);
+    /* every frame stands on the same floor line: a sash that swings out below its frame drops the picture so the frame, not the sash, meets the floor */
+    translate: 0 calc(var(--foot) * 100%);
     transition: transform 0.7s var(--ease-smooth);
   }
   .fr__object img {
@@ -338,7 +340,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     }
     /* on a phone the widest window has to fit the card, so every frame is drawn at that height */
     .fr__object {
-      --h: min(var(--plinth), calc(94cqw / 1.82));
+      --h: min(var(--plinth), calc(94cqw / 1.98));
     }
     .fr__track {
       grid-auto-columns: 100%;

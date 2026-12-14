@@ -133,7 +133,7 @@ export const frameList = [
     text: 'Effortless movement. Expansive views. Ideal for modern living spaces.',
     href: '/doors/sliding/',
     alt: 'A white uPVC two-panel sliding door',
-    foot: 0,
+    foot: 0.0041,
   },
   {
     image: 'door-casement',
@@ -142,7 +142,7 @@ export const frameList = [
     text: 'Dual seals for quieter spaces and multi-point locking for enhanced security.',
     href: '/doors/casement/',
     alt: 'A pair of white uPVC hinged casement doors',
-    foot: 0,
+    foot: 0.0045,
   },
   {
     image: 'slide-fold',
@@ -151,7 +151,7 @@ export const frameList = [
     text: 'Smooth folding operation, secure locking and expansive glass panels.',
     href: '/doors/slide-fold/',
     alt: 'A white uPVC slide-and-fold door with four leaves partly folded',
-    foot: 0,
+    foot: 0.0055,
   },
   {
     image: 'low-threshold',
@@ -160,7 +160,7 @@ export const frameList = [
     text: 'A concealed aluminium threshold, almost flush with the floor and airtight against dust.',
     href: '/doors/',
     alt: 'A white uPVC door pair on a low, flat threshold',
-    foot: 0,
+    foot: 0.0039,
   },
   {
     image: 'casement-windows',
@@ -169,7 +169,7 @@ export const frameList = [
     text: 'Twin gasket seals for quieter rooms, multi-point locking and clear views.',
     href: '/windows/casement/',
     alt: 'A white uPVC casement window with one sash swung open',
-    foot: 0,
+    foot: 0.0042,
   },
   {
     image: 'inventa-casement',
@@ -178,7 +178,7 @@ export const frameList = [
     text: 'Twin gasket sealing, multi-point locks and large fixed glass panels.',
     href: '/windows/casement/#inventa',
     alt: 'A wide white uPVC casement window with a large fixed centre pane',
-    foot: 0,
+    foot: 0.0065,
   },
   {
     image: 'optima-casement',
@@ -187,7 +187,7 @@ export const frameList = [
     text: '100% opening for small-to-medium openings in medium-rise buildings.',
     href: '/windows/casement/#optima',
     alt: 'A compact white uPVC casement window opened fully',
-    foot: 0.03,
+    foot: 0.0256,
   },
   {
     image: 'inventa-sliding',
@@ -196,7 +196,7 @@ export const frameList = [
     text: 'Sashes glide on rollers, with slim vertical separators for more glass.',
     href: '/windows/sliding/#inventa',
     alt: 'A wide white uPVC three-panel sliding window',
-    foot: 0,
+    foot: 0.007,
   },
   {
     image: 'optima-sliding',
@@ -205,7 +205,7 @@ export const frameList = [
     text: 'Compact and strong, with no opening clearance needed. Ideal for tight spaces.',
     href: '/windows/sliding/#optima',
     alt: 'A compact white uPVC two-panel sliding window',
-    foot: 0,
+    foot: 0.004,
   },
   {
     image: 'tilt-turn',
@@ -214,7 +214,7 @@ export const frameList = [
     text: 'Tilt in for secure ventilation, or turn fully open for cleaning and airflow.',
     href: '/windows/tilt-turn/',
     alt: 'A white uPVC tilt-and-turn window in the tilted position',
-    foot: 0,
+    foot: 0.0032,
   },
 ] as const;
 
