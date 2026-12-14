@@ -2,14 +2,14 @@
 // and an Optima section, and the series bar under the banner jumps between them. The words are drawn from the product
 // entries in src/content/products; CONFIRM with the client.
 import type { ImageMetadata } from 'astro';
-import casementImg from '../assets/home/range/optima-casement.webp';
-import slidingImg from '../assets/home/range/optima-sliding.webp';
+import casementImg from '../assets/images/showcase/windows-casement/overview-optima.jpg';
+import slidingImg from '../assets/images/showcase/windows-sliding/overview-optima.jpg';
 
 export interface OptimaSection {
   /** what the series bar says under each name */
   inventaLine: string;
   optimaLine: string;
-  overview: { eyebrow: string; title: string[]; paragraphs: string[]; image: ImageMetadata; alt: string };
+  overview: { eyebrow: string; title: string[]; paragraphs: string[]; image: ImageMetadata; alt: string; photo?: boolean };
 }
 
 export const optima: Record<string, OptimaSection> = {
@@ -24,7 +24,8 @@ export const optima: Record<string, OptimaSection> = {
         'The sash swings fully open for a 100% opening, on the same multi-chambered profile, galvanised steel reinforcement, fusion-welded corners and dual EPDM gaskets as the rest of the range.',
       ],
       image: casementImg,
-      alt: 'A white uPVC casement window with its sash swung fully open',
+      alt: 'A white Optima uPVC casement window with a fixed top light, set in a rendered house wall',
+      photo: true,
     },
   },
   'windows/sliding': {
@@ -38,7 +39,8 @@ export const optima: Record<string, OptimaSection> = {
         'The sashes glide on rollers inside the frame, so nothing swings into the room, on the same multi-chambered profile, steel reinforcement and dual EPDM gaskets as the Inventa series.',
       ],
       image: slidingImg,
-      alt: 'A white uPVC sliding window with two shutters',
+      alt: 'A white Optima uPVC sliding window with two shutters, set in a white house wall',
+      photo: true,
     },
   },
 };

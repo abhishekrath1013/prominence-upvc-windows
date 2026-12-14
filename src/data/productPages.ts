@@ -3,8 +3,8 @@
 // product's published content; CONFIRM with the client.
 import type { ImageMetadata } from 'astro';
 import type { SceneKey, TypeKey } from './windowTypes';
-import slidingWindow from '../assets/home/range/inventa-sliding.webp';
-import tiltTurn from '../assets/home/range/tilt-turn.webp';
+import slidingWindow from '../assets/images/showcase/windows-sliding/overview.jpg';
+import tiltTurn from '../assets/images/showcase/windows-tilt-turn/overview.jpg';
 // the door pages show real door photographs (the cut-outs of the home page row are window-shaped)
 import casementDoor from '../assets/images/showcase/doors-casement/overview.jpg';
 import slideFoldDoor from '../assets/images/showcase/doors-slide-fold/overview.jpg';
@@ -38,7 +38,8 @@ export const productPages: Record<string, ProductPage> = {
         'Reinforcement supports larger window sizes, in 2-track or 3-track layouts with as many shutters as the width calls for. The Optima series keeps it simple where space is tight.',
       ],
       image: slidingWindow,
-      alt: 'A white uPVC sliding window with three shutters',
+      alt: 'A white uPVC sliding window with three glass shutters, in a living room with a city view',
+      photo: true,
     },
     why: { heading: 'Why choose sliding windows', lead: 'Open wide without giving up room to live in, with a smooth, low-effort glide.' },
     designer: { scene: 'window', start: 'sliding', offer: usual },
@@ -54,7 +55,8 @@ export const productPages: Record<string, ProductPage> = {
         'In turn mode the whole opening is clear and the outer glass can be cleaned from inside the room, which matters on upper floors and wherever a window is hard to reach from outside.',
       ],
       image: tiltTurn,
-      alt: 'A white uPVC tilt and turn window, tilted in at the top',
+      alt: 'A white uPVC tilt and turn window in a bedroom, tilted in at the top for fresh air',
+      photo: true,
     },
     why: { heading: 'Why choose Inventa tilt & turn', lead: 'Air you can leave on, and a full opening when you want one.' },
     designer: { scene: 'window', start: 'tilt', offer: ['sliding', 'casement', 'tilt', 'fixed'] },

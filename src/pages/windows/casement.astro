@@ -17,7 +17,7 @@ import { optima } from '../../data/optima';
 import { getEntry } from 'astro:content';
 import { resolveImage } from '../../data/images';
 import { meta, hero, overview, why, sizing, audiences, closing } from '../../data/inventaCasement';
-import windowCutout from '../../assets/home/range/inventa-casement.webp';
+import windowPhoto from '../../assets/images/showcase/windows-casement/overview.jpg';
 
 const entry = await getEntry('products', 'windows/casement');
 if (!entry) throw new Error('Product not found: windows/casement');
@@ -58,7 +58,7 @@ const system = 'Inventa casement system';
   <SeriesBar items={[{ key: 'inventa', name: 'Inventa', line: opt.inventaLine }, { key: 'optima', name: 'Optima', line: opt.optimaLine }]} />
 
   <SeriesBand id="inventa" name="Inventa" tagline={inventa.tagline} description={inventa.description} other={{ name: 'Optima', id: 'optima' }} />
-  <Overview {...overview} image={windowCutout} alt="A white Inventa uPVC casement window with a large fixed centre pane between two opening sashes" />
+  <Overview {...overview} image={windowPhoto} alt="A white Inventa uPVC casement window with a large fixed centre pane between two opening sashes, looking out to a garden" photo />
   <ProductStory heading={why.heading} lead={why.lead} benefits={why.benefits} />
   <ProductGallery heading="A closer look" items={gallery} />
   <Sizing {...sizing} />
