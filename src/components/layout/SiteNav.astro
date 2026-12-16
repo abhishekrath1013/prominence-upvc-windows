@@ -3,7 +3,7 @@
 // in the light theme. On phones the same links fold into a menu.
 //   variant="home"  → transparent, sits inside the hero and scrolls away with it
 //   variant="page"  → frosted white bar on every other page; tucks away on the way down, returns on the way up
-//   The logo goes to the Prominance main site from the home page, and to the uPVC home page from every other page.
+//   The logo goes to the Prominance main site from every page.
 //   tone="dark"     → the same bar in black with white lettering, for a dark page (Contact us)
 import { Image } from 'astro:assets';
 import logo from '../../assets/images/real/brand/logo.png';
@@ -30,9 +30,9 @@ const isActive = (href: string) => path.startsWith(href);
     {mainLinks.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
   <a
-    href={variant === 'home' ? brand.mainSite : '/'}
+    href={brand.mainSite}
     class="pn-nav__logo"
-    aria-label={variant === 'home' ? 'Prominance Window Systems — main site' : 'Prominance uPVC windows — home'}
+    aria-label="Prominance Window Systems — main site"
   >
     <Image src={logo} alt="Prominance Window Systems" width={240} height={48} widths={[260, 520]} sizes="200px" loading="eager" />
   </a>
