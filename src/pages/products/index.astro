@@ -6,12 +6,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import bannerPhoto from '../../assets/images/showcase/products/hero.jpg';
-import archedWindows from '../../assets/images/studio/step-arched-windows.jpg';
-import livingSliding from '../../assets/images/studio/slide-living-sliding.jpg';
-import bedroomWindow from '../../assets/images/studio/tilt-bedroom-window.jpg';
-import glassDoor from '../../assets/images/studio/step-glass-door.jpg';
-import gardenDoor from '../../assets/images/studio/slide-garden-door.jpg';
-import poolFold from '../../assets/images/brochure/photos/bifold-life.jpg';
+import casementWindows from '../../assets/images/showcase/products/cards/casement-windows.jpg';
+import slidingWindows from '../../assets/images/showcase/products/cards/sliding-windows.jpg';
+import tiltTurnWindows from '../../assets/images/showcase/products/cards/tilt-turn-windows.jpg';
+import casementDoors from '../../assets/images/showcase/products/cards/casement-doors.jpg';
+import slidingDoors from '../../assets/images/showcase/products/cards/sliding-doors.jpg';
+import slideFoldDoors from '../../assets/images/showcase/products/cards/slide-fold-doors.jpg';
 
 // card copy for the three windows and the door family is the client-approved Segment 4 wording
 const cards = [
@@ -23,8 +23,8 @@ const cards = [
     tech: 'Optima and Inventa series',
     cta: 'Explore Casement Windows',
     href: '/windows/casement/',
-    img: archedWindows,
-    alt: 'A bright room with white uPVC casement windows and an arched fanlight',
+    img: casementWindows,
+    alt: 'White uPVC casement windows with both side sashes swung open onto a garden',
   },
   {
     key: 'sliding',
@@ -34,8 +34,8 @@ const cards = [
     tech: 'Optima and Inventa series',
     cta: 'Explore Sliding Windows',
     href: '/windows/sliding/',
-    img: livingSliding,
-    alt: 'A double-height living room opening to the garden through large sliding glass',
+    img: slidingWindows,
+    alt: 'A white uPVC sliding window with one sash slid across, open to a garden',
   },
   {
     key: 'tilt',
@@ -45,8 +45,8 @@ const cards = [
     tech: 'Inventa Z-sash',
     cta: 'Explore Tilt & Turn Windows',
     href: '/windows/tilt-turn/',
-    img: bedroomWindow,
-    alt: 'A bedroom with tall tilt-and-turn windows and drawn curtains',
+    img: tiltTurnWindows,
+    alt: 'A white uPVC tilt and turn window with the top of its sash tilted into the room',
   },
   {
     key: 'door-casement',
@@ -56,8 +56,8 @@ const cards = [
     tech: 'Inventa · up to 1200 mm per leaf',
     cta: 'Explore Casement Doors',
     href: '/doors/casement/',
-    img: glassDoor,
-    alt: 'A uPVC casement door opening to a balcony between full-length curtains',
+    img: casementDoors,
+    alt: 'A pair of white uPVC casement doors swung open onto a garden patio',
   },
   {
     key: 'door-sliding',
@@ -67,8 +67,8 @@ const cards = [
     tech: 'Inventa · 3-track, 3 or 6 shutters',
     cta: 'Explore Sliding Doors',
     href: '/doors/sliding/',
-    img: gardenDoor,
-    alt: 'A sitting room opening to a flowering garden through uPVC sliding doors',
+    img: slidingDoors,
+    alt: 'White uPVC sliding doors with one panel slid across, open to a balcony',
   },
   {
     key: 'door-fold',
@@ -78,8 +78,8 @@ const cards = [
     tech: 'Inventa · 100% opening',
     cta: 'Explore Slide & Fold Doors',
     href: '/doors/slide-fold/',
-    img: poolFold,
-    alt: 'White uPVC slide-and-fold doors folded back to open a room onto a terrace',
+    img: slideFoldDoors,
+    alt: 'White uPVC slide-and-fold doors half folded open onto a garden terrace',
   },
 ];
 
@@ -106,8 +106,8 @@ const groups = ['Windows', 'Doors'];
       { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
     ]}
     bg={bannerPhoto}
-    bgPos="88% 50%"
-    bgAlt="A row of white uPVC casement windows beside a glazed uPVC balcony door in warm evening light"
+    bgPos="72% 50%"
+    bgAlt="A double-height living room with tall white uPVC windows and a sliding door looking onto a green garden"
     showcase
   />
   <p class="sr-only">Prominance makes four kinds of opening: sliding windows, casement windows, tilt-and-turn windows and door systems, each in the Optima or Inventa series.</p>

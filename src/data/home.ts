@@ -70,7 +70,7 @@ export const comfort = {
       photo: 'quiet',
       layout: 'left',
       focus: '60% 85%',
-      alt: 'Raindrops on the glass of a white window, with green trees beyond',
+      alt: 'Road works seen through a closed white uPVC window from a quiet room',
       title: ['Keep the Noise', 'Outside.'],
       text: 'Enjoy calmer mornings and peaceful evenings with precision sealing and glazing that reduce outdoor noise.',
       proof: 'Acoustic glazing, sealing gaskets and multi-chamber profiles.',
@@ -78,8 +78,8 @@ export const comfort = {
     {
       photo: 'season',
       layout: 'top',
-      focus: '25% 60%',
-      alt: 'A cream sofa with soft cushions beside large white windows on a sunny day',
+      focus: '38% 55%',
+      alt: 'A cream sofa beside a white uPVC window on a sunny day',
       title: ['Comfort in', 'Every Season.'],
       text: 'Multi-chamber construction and tested thermal conductivity keep interiors comfortable.',
       // CONFIRM: the only test is the material's thermal conductivity (0.137 W/mK, CIPET), not a window U-value.
@@ -88,8 +88,8 @@ export const comfort = {
     {
       photo: 'skies',
       layout: 'bottom',
-      focus: '35% 30%',
-      alt: 'The hinge and weather seal at the corner of an open white window',
+      focus: '50% 45%',
+      alt: 'Rain running down a closed white uPVC window under a grey sky',
       title: ['Ready for', 'Changing Skies.'],
       text: 'Weather seals and drainage systems protect interiors from rain and air leaks.',
       proof: 'EPDM weather seals, water-drain holes and reinforced chambers.',
@@ -142,7 +142,7 @@ export const frameList = [
     text: 'Dual seals for quieter spaces and multi-point locking for enhanced security.',
     href: '/doors/casement/',
     alt: 'A pair of white uPVC hinged casement doors',
-    foot: 0.0045,
+    foot: 0,
   },
   {
     image: 'slide-fold',

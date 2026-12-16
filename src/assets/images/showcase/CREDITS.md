@@ -42,4 +42,5 @@ photography when it is available. Each file is used in one place only.
 | doors-slide-fold/benefit-3.jpg | 43279068 |
 | doors-slide-fold/view-1.jpg | 47171021 |
 | doors-slide-fold/view-2.jpg | 43135269 |
-| products/hero.jpg | 48513758 |
+| products/hero.jpg | generated with Magnific, 2026-12-16 |
+| products/cards/*.jpg | generated with Magnific, 2026-12-16 |

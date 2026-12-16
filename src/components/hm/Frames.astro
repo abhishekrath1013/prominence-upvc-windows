@@ -1,6 +1,6 @@
 ---
-// "A Window for Every Way of Living." — the client's showroom design: the systems standing on a polished studio floor,
-// each mirrored in the floor beneath it, three to six at a time as the screen widens. Windows / Doors / All Products filter the row; arrows, swipe and
+// "A Window for Every Way of Living." — the client's showroom design: the systems standing on a studio floor,
+// three to six at a time as the screen widens. Windows / Doors / All Products filter the row; arrows, swipe and
 // trackpad move along it. Every system is in the HTML, and without JavaScript the row simply scrolls.
 import { Image } from 'astro:assets';
 import { frames, frameList } from '../../data/home';
@@ -33,7 +33,6 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
           <li class="fr__item" data-fr-card={f.group} style={`--ratio:${render(f.image).width / render(f.image).height};--foot:${f.foot}`}>
             <div class="fr__plinth">
               <div class="fr__object">
-                <Image class="fr__mirror" src={render(f.image)} alt="" aria-hidden="true" widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
                 <Image class="fr__real" src={render(f.image)} alt={f.alt} widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
               </div>
             </div>
@@ -197,7 +196,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     justify-content: center;
   }
 
-  /* ---------- a product and its reflection ---------- */
+  /* ---------- a product on the floor ---------- */
   .fr__plinth {
     container-type: inline-size;
     display: flex;
@@ -227,26 +226,13 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     z-index: 1;
     filter: drop-shadow(0 2px 2px rgb(16 40 69 / 0.16)) drop-shadow(-10px 6px 16px rgb(16 40 69 / 0.12));
   }
-  /* the same render turned over beneath its own foot, fading into the polish of the floor */
-  .fr__object .fr__mirror {
-    position: absolute;
-    left: 0;
-    top: calc(100% * (1 - 2 * var(--foot)) + 1px);
-    transform: scaleY(-1);
-    opacity: 0.5;
-    filter: blur(0.6px);
-    -webkit-mask-image: linear-gradient(0deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.3) 13%, transparent 30%);
-    mask-image: linear-gradient(0deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.3) 13%, transparent 30%);
-    pointer-events: none;
-  }
-
   .fr__words {
     position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
-    margin-top: clamp(3.25rem, 9.5svh, 5.5rem);
+    margin-top: clamp(1.75rem, 5svh, 3rem);
     padding-inline: 1rem;
   }
   .fr .fr__words h3 {
