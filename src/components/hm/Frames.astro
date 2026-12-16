@@ -1,7 +1,7 @@
 ---
 // "A Window for Every Way of Living." — the client's showroom design: the systems standing on a studio floor,
-// three to six at a time as the screen widens. Windows / Doors / All Products filter the row; arrows, swipe and
-// trackpad move along it. Every system is in the HTML, and without JavaScript the row simply scrolls.
+// as many at a time as fit whole. Windows / Doors / All Products filter the row; arrows, swipe and
+// trackpad move along it a screenful at a time, so no product is left cut off at the edge. Every system is in the HTML, and without JavaScript the row simply scrolls.
 import { Image } from 'astro:assets';
 import { frames, frameList } from '../../data/home';
 
@@ -208,7 +208,8 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
   .fr__object {
     position: relative;
     /* One height for every door and window, so they all read as the same size; a wide window is simply wider. */
-    --h: var(--plinth);
+    /* (a screenful that is a little too wide is drawn slightly smaller, by the script's --scale) */
+    --h: calc(var(--plinth) * var(--scale, 1));
     width: min(94cqw, calc(var(--h) * var(--ratio)));
     aspect-ratio: var(--ratio);
     /* every frame stands on the same floor line: a sash that swings out below its frame drops the picture so the frame, not the sash, meets the floor */
@@ -356,6 +357,52 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     const arrows = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fr-step]'));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Pages of whole products: each screenful fills the row exactly. A phone shows one product per screen already.
+    const phone = matchMedia('(max-width: 640px)');
+    let laidOut = '';
+    const layout = (force = false) => {
+      const room = track.clientWidth;
+      const plinth = root.querySelector<HTMLElement>('[data-fr-card]:not([hidden]) .fr__plinth')?.offsetHeight ?? 0;
+      const key = `${room}x${plinth}x${phone.matches}`;
+      if (!force && key === laidOut) return;
+      laidOut = key;
+      items.forEach((it) => {
+        it.style.width = it.style.scrollSnapAlign = '';
+        it.style.removeProperty('--scale');
+      });
+      const shown = items.filter((it) => !it.hidden);
+      if (phone.matches || !plinth) return;
+
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      // the column of one product, as in the CSS above
+      const column = (it: HTMLElement, scale: number) => Math.max(17 * rem, plinth * scale * Number(it.style.getPropertyValue('--ratio')) + 3 * rem);
+      const total = (group: HTMLElement[], scale: number) => group.reduce((sum, it) => sum + column(it, scale), 0);
+      if (total(shown, 1) <= room) return; // everything fits: left as it is, centred
+
+      const smallest = 0.82; // how far a screenful may be drawn down to take one more product
+      const pages: HTMLElement[][] = [];
+      shown.forEach((it) => {
+        const page = pages.at(-1);
+        if (page && total([...page, it], smallest) <= room) page.push(it);
+        else pages.push([it]);
+      });
+      // no product stranded alone on the last screen
+      const last = pages.at(-1)!;
+      const before = pages.at(-2);
+      if (last.length === 1 && before && before.length > 2 && total([before.at(-1)!, ...last], smallest) <= room) last.unshift(before.pop()!);
+
+      pages.forEach((page) => {
+        let scale = 1;
+        while (scale > smallest && total(page, scale) > room) scale -= 0.01;
+        const spare = Math.max(0, room - total(page, scale)) / page.length;
+        page.forEach((it, i) => {
+          it.style.width = `${column(it, scale) + spare}px`;
+          it.style.setProperty('--scale', scale.toFixed(2));
+          it.style.scrollSnapAlign = i ? 'none' : 'start';
+        });
+      });
+    };
+
     const sync = () => {
       const shown = items.filter((it) => !it.hidden);
       track.classList.toggle('is-few', shown.reduce((sum, it) => sum + it.offsetWidth, 0) <= track.clientWidth + 2);
@@ -366,13 +413,13 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
       });
     };
 
-    // one product at a time
+    // one screenful at a time
     arrows.forEach((a) =>
       a.addEventListener('click', () => {
-        // columns differ in width, so move to the next (or previous) one's left edge
+        // move to the left edge of the next (or previous) screenful
         const dir = Number(a.dataset.frStep);
         const base = track.getBoundingClientRect().left - track.scrollLeft;
-        const lefts = items.filter((it) => !it.hidden).map((it) => it.getBoundingClientRect().left - base);
+        const lefts = items.filter((it) => !it.hidden && it.style.scrollSnapAlign !== 'none').map((it) => it.getBoundingClientRect().left - base);
         const target = dir > 0 ? lefts.find((l) => l > track.scrollLeft + 4) : [...lefts].reverse().find((l) => l < track.scrollLeft - 4);
         track.scrollTo({ left: target ?? (dir > 0 ? track.scrollWidth : 0), behavior: still ? 'auto' : 'smooth' });
       })
@@ -384,6 +431,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
         tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
         items.forEach((it) => (it.hidden = key !== 'all' && it.dataset.frCard !== key));
         const shown = items.filter((it) => !it.hidden);
+        layout(true);
         track.scrollTo({ left: 0, behavior: 'auto' });
         if (!still) shown.forEach((it, i) => it.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: Math.min(i, 3) * 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
         sync();
@@ -392,7 +440,11 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     );
 
     track.addEventListener('scroll', sync, { passive: true });
-    new ResizeObserver(sync).observe(track);
+    new ResizeObserver(() => {
+      layout();
+      sync();
+    }).observe(track);
+    layout();
     sync();
   }
 </script>
