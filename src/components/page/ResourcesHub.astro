@@ -74,7 +74,7 @@ const tabs = [
             role="tab"
             id={`rs-tab-${t.key}`}
             aria-controls={`rs-${t.key}`}
-            aria-selected={String(t.key === initial)}
+            aria-selected={t.key === initial ? 'true' : 'false'}
           >
             <span class="rs__tab-name">{t.label}</span>
             <span class="rs__tab-text">{t.text}</span>

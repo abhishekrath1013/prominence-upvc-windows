@@ -12,7 +12,8 @@ const slugs = [
   'how-to-clean-upvc-windows',
 ];
 const all = await getCollection('faqs');
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// plain strings, not regular expressions: the type checker misreads "<" and ">" inside a regex here
+const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const items = slugs
   .map((s) => all.find((f) => f.id === s))
   .filter((f): f is NonNullable<typeof f> => Boolean(f))
