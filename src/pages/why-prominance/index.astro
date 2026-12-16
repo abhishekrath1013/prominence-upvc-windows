@@ -51,7 +51,7 @@ import { contact } from '../../data/brand';
           {posts.map((p) => (
             <li class="reveal">
               <a class="ab-post" href={`https://www.instagram.com/reel/${p.code}/`} target="_blank" rel="noopener noreferrer" data-reel={p.code} aria-label={`Play the Instagram reel by ${p.by}: ${p.text}`}>
-                <Image src={p.cover} alt="" widths={[300, 540]} sizes="(min-width: 1100px) 19vw, 250px" class="ab-post__cover" />
+                <Image src={p.cover} alt="" widths={[300, 540]} sizes="(min-width: 1100px) 26vw, 250px" class="ab-post__cover" />
                 <span class="ab-post__top"><span>Instagram</span><span>{p.length}</span></span>
                 <span class="ab-post__play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" /></svg></span>
                 <span class="ab-post__foot">
@@ -713,7 +713,7 @@ import { contact } from '../../data/brand';
   }
   .ab .ab-social__grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: calc(27.5 * var(--u));
     margin-top: calc(45 * var(--u));
   }
@@ -1239,7 +1239,7 @@ import { contact } from '../../data/brand';
       height: 40px;
       padding-inline: 16px;
     }
-    /* the four posts become a row to swipe */
+    /* the posts become a row to swipe */
     .ab .ab-social__grid {
       grid-template-columns: none;
       grid-auto-flow: column;

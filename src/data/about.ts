@@ -7,7 +7,6 @@ import rawImg from '../assets/about/raw-materials.jpg';
 import batchingImg from '../assets/about/batching.jpg';
 import toolingImg from '../assets/about/tooling.jpg';
 import panoramicImg from '../assets/about/reels/panoramic.jpg';
-import expoImg from '../assets/about/reels/zak-expo.jpg';
 import centreImg from '../assets/about/reels/experience-centre.jpg';
 import aluminiumImg from '../assets/about/reels/aluminium-windows.jpg';
 import pws from '../assets/about/brands/pws.webp';
@@ -84,7 +83,6 @@ export const channels = [
 // one-line captions are summarised from theirs. `code` is the reel's address on Instagram, used to play it on the page.
 export const posts = [
   { code: 'DSBlThJgUNv', by: 'ridhi.khosla.jalan', length: '0:56', date: 'Dec 2025', cover: panoramicImg, text: 'Panoramic windows with concealed profiles, in panels up to 20 ft × 20 ft.' },
-  { code: 'DDjpMhoP41B', by: 'prominance_uniframe', length: '0:44', date: 'Dec 2024', cover: expoImg, text: 'A window to the future: our booth at ZAK Expo 2024.' },
   { code: 'DIWOtawy052', by: 'houmeindia', length: '1:07', date: 'Apr 2025', cover: centreImg, text: 'A visit to the experience centre, and what works behind the scenes of a good window.' },
   { code: 'DCvv4SoxXrV', by: 'sathishkumardsatz', length: '1:05', date: 'Nov 2024', cover: aluminiumImg, text: 'Stronger, stylish, sustainable: Uniframe aluminium windows.' },
 ];
