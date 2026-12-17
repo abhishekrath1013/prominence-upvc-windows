@@ -1,12 +1,12 @@
 ---
 // "Nationwide presence. Local expertise.", laid out as on the aluminium site, in the uPVC site's light theme: the copy and six
 // figures on the left, and on the right a network of map pins joined by thin arcs with the three audience notes floating on it.
-// The network is the aluminium design's own picture, re-inked green on a clear ground. It is a background, not drawn live.
+// The network is the aluminium design's picture redrawn in a light, blue version. It is a background, not drawn live.
 // The stage is 1600 x 712 design units (--pu is one of them, kept to 2000 px so a very wide screen does not blow it up).
 // Tablets and phones stack it: the copy, then the network, then the three notes as a list.
 import { Image } from 'astro:assets';
 import { presence } from '../../data/home';
-import bg from '../../assets/home/presence-network-light.webp';
+import bg from '../../assets/home/presence-network-blue.webp';
 
 const figures = [presence.stats.slice(0, 3), presence.stats.slice(3)];
 
@@ -113,13 +113,13 @@ const spots: Record<string, string> = { home: 'home', builder: 'build', fabricat
     font-weight: 500;
     letter-spacing: 0.01em;
     text-transform: uppercase;
-    color: #1f8a5f;
+    color: #0e6b98;
   }
   .np__eyebrow::after {
     content: "";
     width: calc(266 * var(--pu));
     height: 1px;
-    background: linear-gradient(90deg, rgb(31 138 95 / 0.6), transparent);
+    background: linear-gradient(90deg, rgb(14 107 152 / 0.6), transparent);
   }
   .np h2 {
     position: absolute;
@@ -222,6 +222,13 @@ const spots: Record<string, string> = { home: 'home', builder: 'build', fabricat
     max-width: none;
     object-fit: fill;
   }
+  /* the picture melts into the page on the left, so its long arcs never cross the words and figures */
+  @media (min-width: 1181px) {
+    .np__bg {
+      -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 44%);
+      mask-image: linear-gradient(90deg, transparent 22%, #000 44%);
+    }
+  }
 
   /* past 2000 px the picture stops at the stage, so its sides melt into the page instead of ending in an edge */
   @media (min-width: 2001px) {
@@ -261,8 +268,8 @@ const spots: Record<string, string> = { home: 'home', builder: 'build', fabricat
     height: calc(22 * var(--pu));
     translate: 0 -50%;
     border-radius: 2px;
-    background: #2f9e6a;
-    box-shadow: 0 0 calc(10 * var(--pu)) rgb(47 158 106 / 0.7);
+    background: #0e6b98;
+    box-shadow: 0 0 calc(10 * var(--pu)) rgb(14 107 152 / 0.7);
   }
   .np__note--home {
     left: calc(1227 * var(--pu));
@@ -382,6 +389,8 @@ const spots: Record<string, string> = { home: 'home', builder: 'build', fabricat
       aspect-ratio: 1040 / 410;
       margin: 1.5rem -1.25rem 0;
       overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 80%, transparent);
+      mask-image: linear-gradient(180deg, transparent, #000 22%, #000 80%, transparent);
     }
     .np__bg {
       width: 153.85%;

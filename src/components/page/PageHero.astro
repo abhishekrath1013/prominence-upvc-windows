@@ -35,16 +35,18 @@ interface Props {
   bgAlt?: string;
   /** for a busy photograph with no calm side of its own: veil the left half more heavily */
   veil?: boolean;
+  /** show the photograph whole: the hero takes its shape (1326 x 694, the top under the menu bar) and the words keep to its wall */
+  whole?: boolean;
   /** short facts listed under the buttons */
   facts?: string[];
   /** big numbers shown as cards along the bottom of the banner */
   stats?: Stat[];
 }
 
-const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, facts = [], stats = [] } = Astro.props;
+const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, whole = false, facts = [], stats = [] } = Astro.props;
 ---
 
-<section class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
+<section class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${whole ? ' ph--whole' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
   {
     bg && (
       <div class="ph__backdrop" aria-hidden={bgAlt ? undefined : 'true'}>
@@ -315,6 +317,58 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     }
     .ph--plain .ph__copy {
       max-width: 52rem;
+    }
+  }
+
+  /* ---- a photograph shown whole: its own plain wall carries the words, so they keep narrow and need little veil ---- */
+  @media (min-width: 1151px) {
+    .ph--whole {
+      min-height: max(36rem, 52.34vw);
+    }
+    .ph--whole .ph__wash {
+      background: linear-gradient(90deg, rgb(250 244 236 / 0.45) 0%, rgb(250 244 236 / 0.2) 28%, rgb(250 244 236 / 0) 42%);
+    }
+    .ph--whole .ph__grid {
+      max-width: none;
+      align-items: start;
+      padding-block: 1vw 2rem;
+    }
+    .ph--whole .ph__copy {
+      max-width: max(20rem, 28vw);
+    }
+    .ph--whole .ph__cta {
+      gap: 1rem 1.25rem;
+    }
+    .ph--whole .ph__btn {
+      padding-inline: 1.3rem;
+    }
+    .ph--whole h1.ph__title {
+      font-size: clamp(2.3rem, 3.9vw, 4.1rem);
+    }
+  }
+
+  /* on a narrower screen that wall is too small for the words, so they sit above the photograph instead */
+  @media (min-width: 901px) and (max-width: 1150px) {
+    .ph--whole {
+      min-height: 0;
+    }
+    .ph--whole .ph__copy {
+      max-width: 40rem;
+    }
+    .ph--whole .ph__grid {
+      padding-block: 0.5rem 2rem;
+    }
+    .ph--whole .ph__backdrop {
+      position: relative;
+      inset: auto;
+      z-index: 0;
+      order: 2;
+      margin-inline: calc(-1 * var(--ph-side));
+      aspect-ratio: 1326 / 584;
+      width: calc(100% + 2 * var(--ph-side));
+    }
+    .ph--whole .ph__wash {
+      background: linear-gradient(180deg, #f5ede2 0%, rgb(245 237 226 / 0) 18%);
     }
   }
 
