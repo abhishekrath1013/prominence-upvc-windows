@@ -49,13 +49,13 @@ export const layoutLabel = (scene: SceneKey, l: Layout) => `${l.panels.length} $
 export const PROFILE_WIDTH = 100;
 
 /**
- * Where a unit stands in the room, in the design's units (its section is 1326 x 823.5): `mm` is how big a millimetre is,
+ * Where a unit stands in the room, in the design's units across the room photograph (2196 x 823.5): `mm` is how big a millimetre is,
  * `base` the sill or floor line it stands on, `centre` and `right` where it sits, and `widest` the most it may take up;
  * anything wider is drawn smaller.
  */
 const places: Record<SceneKey, { h: number; mm: number; base: number; centre: number; right: number; widest: number }> = {
-  window: { h: 1400, mm: 501.4 / 1816, base: 603, centre: 869.6, right: 1150, widest: 580 },
-  door: { h: 2100, mm: 418 / 1880, base: 682, centre: 835, right: 1085, widest: 520 },
+  window: { h: 1400, mm: 501.4 / 1816, base: 603, centre: 780, right: 1075, widest: 580 },
+  door: { h: 2100, mm: 418 / 1880, base: 682, centre: 750, right: 1010, widest: 520 },
 };
 
 export function placeUnit(scene: SceneKey, l: Layout) {

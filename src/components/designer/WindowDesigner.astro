@@ -7,8 +7,9 @@
 // Layers, bottom to top: the room photograph (assets/designer/room-door.jpg), the city view and the drawn window or door
 // unit, straight on the wall, and the sofa (sofa.png), which stands in front of it. The room is the photograph from the
 // client's design with the window and its casing taken out of the wall (room-door.jpg, used by both scenes), upscaled with
-// Magnific; the views, the handle, the sofa cut-out and the window photographed in each finish (assets/designer/profiles,
-// which the live unit is painted from) were made with Magnific.
+// Magnific and re-shot there straight on (one-point perspective, vanishing point in the middle of the picture, so the
+// picture is centred on the screen); the views, the handle, the sofa cut-out and the window photographed in each finish
+// (assets/designer/profiles, which the live unit is painted from) were made with Magnific.
 // Positions are in the design's own units: its section is 1326 x 823.5, and --s is one of those units on screen.
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
@@ -118,7 +119,7 @@ const finishes = await Promise.all(
             </div>
           </div>
         </div>
-        <Image src={sofa} alt="" class="cw__sofa" widths={[700, 1163]} sizes="(max-width: 700px) 115vw, 55vw" loading="lazy" />
+        <Image src={sofa} alt="" class="cw__sofa" widths={[700, 1024]} sizes="(max-width: 700px) 115vw, 55vw" loading="lazy" />
       </div>
     </div>
 
@@ -207,11 +208,11 @@ const finishes = await Promise.all(
     overflow: clip;
     height: calc(823.5 * var(--s));
   }
-  /* the whole room photograph, 2196 x 823.5 design units, of which the design's section starts 543.8 in */
+  /* the whole room photograph, 2196 x 823.5 design units, centred: it is shot straight on */
   .cw__photo {
     position: absolute;
     top: 0;
-    left: calc(50cqw - 1206.8 * var(--s));
+    left: calc(50cqw - 1098 * var(--s));
     width: calc(2196 * var(--s));
     height: calc(823.5 * var(--s));
   }
@@ -231,10 +232,10 @@ const finishes = await Promise.all(
   }
   .cw__sofa {
     position: absolute;
-    left: calc(1024.8 * var(--s));
-    top: calc(505 * var(--s));
-    width: calc(665.1 * var(--s));
-    height: calc(240.2 * var(--s));
+    left: calc(912.1 * var(--s));
+    top: calc(509.5 * var(--s));
+    width: calc(585.6 * var(--s));
+    height: calc(267.6 * var(--s));
     max-width: none;
     pointer-events: none;
   }
@@ -527,7 +528,7 @@ const finishes = await Promise.all(
     }
     .cw__photo {
       top: calc(-130 * var(--s));
-      left: calc(-543.8 * var(--s));
+      left: calc(-435 * var(--s));
     }
     .cw__bar {
       --p: 1px;
