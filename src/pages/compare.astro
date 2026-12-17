@@ -2,10 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/page/PageHero.astro';
-import pointBoth from '../assets/srk/point-both-hips.webp';
-import bgPhoto from '../assets/images/stock/open-living-dining-windows.jpg';
 import ComparisonTable from '../components/compare/ComparisonTable.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
+import heroPhoto from '../assets/images/hero/compare.jpg';
 
 const allProducts = await getCollection('products');
 const windowOrder = ['casement', 'sliding', 'tilt-turn'];
@@ -23,11 +22,10 @@ const doors = doorOrder.map((s) => allProducts.find((p) => p.data.category === '
     sub="Every Prominance product meets the same tested quality standard. The difference is how it opens and where it fits best."
     ctas={[
       { label: 'Request your quote', href: '/quote/' },
-      { label: 'Explore windows', href: '/windows/', variant: 'ghost' },
+      { label: 'Explore windows', href: '/windows/' },
     ]}
-    bg={bgPhoto}
-    srk={pointBoth}
-    srkAlt="Brand ambassador Shah Rukh Khan pointing out the two product families"
+    bg={heroPhoto}
+    bgAlt="A sliding window and a casement window side by side"
   />
 
   <section class="py-16 sm:py-24">

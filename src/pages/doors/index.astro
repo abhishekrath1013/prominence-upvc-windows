@@ -6,7 +6,7 @@ import ComparisonTeaser from '../../components/home/ComparisonTeaser.astro';
 import ColourTeaser from '../../components/home/ColourTeaser.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import namaste from '../../assets/srk/namaste-hips.webp';
-import bgPhoto from '../../assets/images/studio/hero-sliding-pool.jpg';
+import heroPhoto from '../../assets/images/hero/doors.jpg';
 ---
 
 <BaseLayout
@@ -18,11 +18,10 @@ import bgPhoto from '../../assets/images/studio/hero-sliding-pool.jpg';
     sub="From a single weatherproof entry to a wall that folds completely away — find the door that matches how you want to open your space."
     ctas={[
       { label: 'Get a Quote', href: '/quote/' },
-      { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
+      { label: 'Compare styles', href: '/compare/' },
     ]}
-    bg={bgPhoto}
-    srk={namaste}
-    srkAlt="Brand ambassador Shah Rukh Khan welcoming you with folded hands"
+    bg={heroPhoto}
+    bgAlt="White uPVC glass doors onto a sunny garden terrace"
   />
   <ProductShowcase category="door" hideViewAll />
   <ComparisonTeaser />

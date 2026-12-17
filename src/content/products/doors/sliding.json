@@ -4,7 +4,7 @@
   "title": "Sliding uPVC Doors",
   "shortName": "Sliding",
   "heroImage": "studio:slide-garden-door",
-  "banner": { "image": "showcase:doors-sliding/hero", "alt": "A living room with a wall of sliding glass doors facing a lake in autumn", "pos": "35% 50%" },
+  "banner": {"image": "hero:sliding-door", "alt": "White uPVC sliding doors with one panel slid open to a balcony", "pos": "100% 60%"},
   "whatIsIt": "A multi-track door system where large glass panels slide horizontally, built for maximum daylight and airflow across wide openings.",
   "whyChooseIt": "Handles expansive, wall-sized openings that a hinged door can't — ideal when you want a room to open straight onto a balcony or garden.",
   "idealFor": ["Living rooms opening to balconies", "Floor-to-ceiling openings", "Spaces connecting indoors and outdoors"],

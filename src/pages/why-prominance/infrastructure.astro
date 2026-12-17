@@ -9,6 +9,7 @@ import mixing from '../../assets/home/factory/mixing.jpg';
 import tooling from '../../assets/home/factory/tooling.jpg';
 import controls from '../../assets/home/factory/controls.jpg';
 import measuring from '../../assets/home/factory/measuring.jpg';
+import heroPhoto from '../../assets/home/factory-plant.jpg';
 
 const steps = [
   {
@@ -54,15 +55,17 @@ const steps = [
     sub="A state-of-the-art extrusion facility with a 22,000 MT annual capacity, built around imported machinery and European quality compliance at every stage."
     ctas={[
       { label: 'View full test results', href: '/why-prominance/quality-standards/' },
-      { label: 'Request your quote', href: '/quote/', variant: 'ghost' },
+      { label: 'Request your quote', href: '/quote/' },
     ]}
-    bg={factory}
     stats={[
       { value: '22,000 MT', label: 'Annual production capacity' },
       { value: 'PLC + SCADA', label: 'Controlled weighing and mixing' },
       { value: 'DIN 1.2316', label: 'Tool steel, warranted for 2 million metres' },
       { value: 'EN 12608', label: 'Every batch tested before fabrication' },
     ]}
+    bg={heroPhoto}
+    bgPos="70% 50%"
+    veil
   />
 
   <section class="py-16 sm:py-20">

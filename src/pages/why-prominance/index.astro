@@ -1,5 +1,5 @@
 ---
-// About us, built to the client's page design: plant photograph hero → our story + four figures → principles →
+// About us, built to the client's page design: the site's inner-page hero → our story + four figures → principles →
 // our team → raw materials / batching / tooling → social channels → locations → PWDS brands.
 // The enquiry block and the footer are the site's own (hm/Contact, BaseLayout).
 //
@@ -8,6 +8,7 @@
 import { Image, Font } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/hm/Contact.astro';
+import PageHero from '../../components/page/PageHero.astro';
 import heroImg from '../../assets/about/hero-plant.jpg';
 import storyImg from '../../assets/about/story-villa.jpg';
 import { stats, principles, team, built, channels, posts, locations, brands } from '../../data/about';
@@ -25,13 +26,21 @@ import { contact } from '../../data/brand';
   </Fragment>
 
   <div class="ab">
-    <!-- hero -->
-    <section class="ab-hero">
-      <Image src={heroImg} alt="The Prominance extrusion plant in Coimbatore, seen from above" class="ab-hero__img" widths={[900, 1400, 1867, 2800, 3734]} sizes="(min-width: 1100px) 146vw, 260vw" loading="eager" fetchpriority="high" quality={85} />
-      <div class="ab-hero__shade"></div>
-      <h1 class="ab-hero__title"><span>About </span><strong>Prominance</strong></h1>
-      <p class="ab-hero__sub">India's largest manufacturer of weather-resistant, energy-efficient uPVC <br />windows &amp; doors, designed for the harsh Indian climate.</p>
-    </section>
+    <!-- hero: the same light hero as every inner page, on the real plant photograph -->
+    <PageHero
+      crumbs={[{ label: 'About us' }]}
+      title={['About', 'Prominance']}
+      titleLabel="About Prominance"
+      sub="India's largest manufacturer of weather-resistant, energy-efficient uPVC windows & doors, designed for the harsh Indian climate."
+      ctas={[
+        { label: 'Request your quote', href: '/quote/' },
+        { label: 'See the factory', href: '/why-prominance/infrastructure/' },
+      ]}
+      bg={heroImg}
+      bgPos="60% 50%"
+      bgAlt="The Prominance extrusion plant in Coimbatore, seen from above"
+      veil
+    />
 
     <!-- social -->
     <section class="ab-social">
@@ -239,7 +248,6 @@ import { contact } from '../../data/brand';
     --jakarta: var(--font-jakarta-raw), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
     --montserrat: var(--font-montserrat-raw), 'Montserrat', 'Segoe UI', system-ui, sans-serif;
     container-type: inline-size;
-    padding-top: 76px; /* the header floats over the page; the design starts below it */
     font-family: var(--inter);
     background: #fff;
   }
@@ -251,55 +259,6 @@ import { contact } from '../../data/brand';
     font-style: normal;
   }
 
-  /* ---------------- hero ---------------- */
-  .ab > .ab-hero {
-    height: calc(767 * var(--u));
-    overflow: hidden;
-    color: #fff;
-  }
-  .ab-hero__img {
-    position: absolute;
-    left: -22.78%;
-    top: calc(-178 * var(--u));
-    width: 145.55%;
-    max-width: none;
-    height: auto;
-  }
-  .ab-hero__shade {
-    position: absolute;
-    inset: calc(358 * var(--u)) 0 0;
-    background: linear-gradient(180deg, rgb(28 121 170 / 0) 0%, rgb(8 108 167) 80%);
-  }
-  .ab-hero__title {
-    position: absolute;
-    left: calc(64 * var(--u));
-    top: calc(437 * var(--u));
-    font-family: var(--inter);
-    color: #fff;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .ab-hero__title span {
-    display: block;
-    font-size: calc(86 * var(--u));
-    font-weight: 500;
-    letter-spacing: -0.025em;
-  }
-  .ab-hero__title strong {
-    display: block;
-    margin: calc(-16 * var(--u)) 0 0 calc(-8 * var(--u));
-    font-size: calc(147.8 * var(--u));
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    text-transform: uppercase;
-  }
-  .ab-hero__sub {
-    position: absolute;
-    left: calc(64 * var(--u));
-    top: calc(648 * var(--u));
-    font-size: max(calc(16.9 * var(--u)), 13px);
-    line-height: 1.54;
-  }
 
   .ab-tag {
     display: inline-flex;
@@ -1040,45 +999,6 @@ import { contact } from '../../data/brand';
   @container (max-width: 1099px) {
     .ab > section {
       --u: 1px;
-    }
-    .ab > .ab-hero {
-      height: clamp(440px, 80cqw, 700px);
-    }
-    .ab-hero__img {
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 52% 50%;
-    }
-    .ab-hero__shade {
-      top: 30%;
-    }
-    .ab-hero__title,
-    .ab-hero__sub {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-    }
-    .ab-hero__title {
-      top: auto;
-      bottom: 104px;
-    }
-    .ab-hero__title span {
-      font-size: min(8cqw, 72px);
-    }
-    .ab-hero__title strong {
-      margin: -0.05em 0 0;
-      font-size: min(13cqw, 130px);
-    }
-    .ab-hero__sub {
-      top: auto;
-      bottom: 30px;
-      max-width: 36em;
-      font-size: 14px;
-    }
-    .ab-hero__sub br {
-      display: none;
     }
 
     .ab > .ab-story {

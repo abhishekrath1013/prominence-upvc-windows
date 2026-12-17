@@ -5,7 +5,7 @@ import PageHero from '../../components/page/PageHero.astro';
 import ProductShowcase from '../../components/home/ProductShowcase.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import { contact } from '../../data/brand';
-import heroImg from '../../assets/images/stock/hero-modern-home-dusk.jpg';
+import heroPhoto from '../../assets/images/hero/locations.jpg';
 
 export async function getStaticPaths() {
   const cities = await getCollection('cities');
@@ -26,9 +26,9 @@ const c = entry.data;
     sub={c.intro}
     ctas={[
       { label: `Get a Quote in ${c.name}`, href: '/quote/' },
-      { label: `Call ${contact.tollFree}`, href: contact.tollFreeHref, variant: 'ghost' },
+      { label: `Call ${contact.tollFree}`, href: contact.tollFreeHref },
     ]}
-    bg={heroImg}
+    bg={heroPhoto}
   />
 
   <ProductShowcase category="window" />

@@ -4,7 +4,7 @@
   "title": "Casement uPVC Doors",
   "shortName": "Casement",
   "heroImage": "studio:step-glass-door",
-  "banner": { "image": "showcase:doors-casement/hero", "alt": "French doors standing open from a living room to a paved garden with a table and chairs", "pos": "50% 50%" },
+  "banner": {"image": "hero:casement-door", "alt": "White uPVC casement doors swung open onto a balcony", "pos": "100% 60%"},
   "whatIsIt": "A side-hinged door for interior and exterior openings, including balcony doors, built for weatherproofing and dust resistance.",
   "whyChooseIt": "The most weather-tight door style, with international hardware compatibility and a firm wall attachment that resists deflection over time.",
   "idealFor": ["Balcony access doors", "Main entry doors", "Utility and service doors"],

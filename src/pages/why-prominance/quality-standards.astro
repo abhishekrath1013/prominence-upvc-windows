@@ -4,6 +4,7 @@ import PageHero from '../../components/page/PageHero.astro';
 import measuring from '../../assets/home/factory/measuring.jpg';
 import FinalCTA from '../../components/home/FinalCTA.astro';
 import { certifications, testResults, standards, constructionFacts } from '../../data/brand';
+import heroPhoto from '../../assets/home/factory/measuring.jpg';
 ---
 
 <BaseLayout
@@ -15,15 +16,17 @@ import { certifications, testResults, standards, constructionFacts } from '../..
     sub="Every number below comes from an independent accreditation body, tested against international standards, not Prominance’s own lab."
     ctas={[
       { label: 'Request your quote', href: '/quote/' },
-      { label: 'See the factory', href: '/why-prominance/infrastructure/', variant: 'ghost' },
+      { label: 'See the factory', href: '/why-prominance/infrastructure/' },
     ]}
-    bg={measuring}
     stats={[
       { value: '3070 N/mm²', label: 'Flexural modulus, against 2200 required' },
       { value: '934 KJ/m²', label: 'Tensile impact strength' },
       { value: '25,000+ hrs', label: 'Accelerated weathering' },
       { value: 'UL-94 V0', label: 'Flammability rating' },
     ]}
+    bg={heroPhoto}
+    bgPos="70% 50%"
+    veil
   />
 
   <section class="py-16 sm:py-20">

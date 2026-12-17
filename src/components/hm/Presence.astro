@@ -1,78 +1,67 @@
 ---
-// "Nationwide presence. Local expertise.", from the client's design: the words and six figures on the left, India beside
-// them with three audience notes floating over it. The map is two layers: the outline and town pins are one light picture
-// (assets/home/india-map.svg), and the warehouses are drawn over it so that they can drop in one by one.
+// "Nationwide presence. Local expertise.", laid out as on the aluminium site, in the uPVC site's light theme: the copy and six
+// figures on the left, and on the right a network of map pins joined by thin arcs with the three audience notes floating on it.
+// The network is the aluminium design's own picture, re-inked green on a clear ground. It is a background, not drawn live.
+// The stage is 1600 x 712 design units (--pu is one of them, kept to 2000 px so a very wide screen does not blow it up).
+// Tablets and phones stack it: the copy, then the network, then the three notes as a list.
+import { Image } from 'astro:assets';
 import { presence } from '../../data/home';
-import map from '../../assets/home/india-map.svg?url';
-import marker from '../../assets/home/india-warehouse.svg?raw';
+import bg from '../../assets/home/presence-network-light.webp';
 
-// the marker, drawn around the centre of its disc, and the seven places it stands (units of the client's map)
-const glyph = marker.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '');
-const warehouses = [
-  [1261, 1187],
-  [2506, 1634],
-  [509, 2067],
-  [1042, 2059],
-  [2688, 2063],
-  [1453, 3022],
-  [1185, 4055],
-];
+const figures = [presence.stats.slice(0, 3), presence.stats.slice(3)];
 
 const icons: Record<string, string> = {
-  home: '<path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v11.5h13V9M9.5 20.5v-6h5v6"/>',
-  helmet: '<path d="M3 18.5h18M5 18.5V16a7 7 0 0 1 14 0v2.5M9.5 9.6V6.5h5v3.1"/>',
-  window: '<path d="M4.5 3.5h15v17h-15zM9 6.5h6v11H9zM3 20.5h18"/>',
+  home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20',
+  helmet: 'M3 17h18v3H3zM5 17v-2a7 7 0 0 1 14 0v2M10 8.3V5h4v3.3',
+  window: 'M4 3h16v18H4zM12 3v18M7 6v12M17 6v12',
 };
+const spots: Record<string, string> = { home: 'home', builder: 'build', fabricator: 'fab' };
 ---
 
 <section class="np" aria-labelledby="np-title">
-  <div class="np__inner">
+  <div class="np__stage">
     <div class="np__copy">
-      <p class="np__eyebrow" data-hm="np-fade">{presence.eyebrow}</p>
-      <h2 id="np-title" data-hm="np-fade">{presence.title.map((line) => <span>{line} </span>)}</h2>
-      <p class="np__intro" data-hm="np-fade">{presence.intro}</p>
-      <a class="np__cta" href="#contact" data-np-join={presence.cta.interest} data-hm="np-fade">
-        {presence.cta.label} <i aria-hidden="true">↗</i>
+      <p class="np__eyebrow" data-hm="np-fade"><span>{presence.eyebrow}</span></p>
+      <h2 id="np-title" data-hm="np-fade">{presence.title.map((line, i) => <>{i > 0 && <br />}{line} </>)}</h2>
+      <p class="np__lead" data-hm="np-fade">{presence.intro}</p>
+      <a class="np__btn" href="#contact" data-np-join={presence.cta.interest} data-hm="np-fade">
+        {presence.cta.label} <span aria-hidden="true">↗</span>
       </a>
-      <ul class="np__stats" data-hm="np-fade">
+      <div class="np__figures" data-hm="np-fade">
         {
-          presence.stats.map((s) => (
-            <li>
-              <strong>{s.value}</strong>
-              <span>{s.label}</span>
-            </li>
+          figures.map((row) => (
+            <dl>
+              {row.map((figure) => (
+                <div>
+                  <dt>{figure.label}</dt>
+                  <dd>{figure.value}</dd>
+                </div>
+              ))}
+            </dl>
           ))
         }
-      </ul>
-    </div>
-
-    <div class="np__figure">
-      <div class="np__map" role="img" aria-label={presence.mapLabel} data-hm="np-map">
-        <img src={map} alt="" width="4252" height="4747" loading="lazy" decoding="async" />
-        <svg viewBox="0 0 4252.2 4747" aria-hidden="true">
-          <defs><g id="np-warehouse" set:html={glyph} /></defs>
-          {
-            warehouses.map(([x, y]) => (
-              <g data-hm="np-pin">
-                <use href="#np-warehouse" x={x} y={y} />
-              </g>
-            ))
-          }
-        </svg>
       </div>
-
-      <ul class="np__who">
-        {
-          presence.audiences.map((a) => (
-            <li class={`np__note np__note--${a.spot}`} data-hm="np-note">
-              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[a.icon]} />
-              <h3>{a.title}</h3>
-              <p>{a.text}</p>
-            </li>
-          ))
-        }
-      </ul>
     </div>
+
+    <div class="np__net" role="img" aria-label={presence.mapLabel} data-hm="np-map">
+      <Image src={bg} alt="" class="np__bg" widths={[1200, 1800, 2400, 3200]} sizes="(min-width: 1181px) min(100vw, 2000px), 154vw" quality={90} loading="lazy" />
+    </div>
+
+    <ul class="np__notes">
+      {
+        presence.audiences.map((note) => (
+          <li class={`np__note np__note--${spots[note.spot]}`} data-hm="np-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={icons[note.icon]} />
+            </svg>
+            <div>
+              <h3>{note.title}</h3>
+              <p>{note.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -88,237 +77,342 @@ const icons: Record<string, string> = {
 
 <style is:global>
   .np {
-    background: #fff;
-    padding: clamp(4rem, 6vw, 5.75rem) clamp(1.25rem, 5.4vw, 5rem) clamp(5rem, 8vw, 7.5rem);
-    color: #1c2f33;
-    font-family: var(--font-sans);
-  }
-  /* copy and map share one cell: the map's empty western side runs in behind the words */
-  .np__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 1310px;
-    margin-inline: auto;
-  }
-  .np__copy {
-    grid-area: 1 / 1;
-    justify-self: start;
-    align-self: center;
-    z-index: 1;
-    width: 35.4%;
-  }
-  .np__figure {
-    grid-area: 1 / 1;
-    justify-self: end;
+    container-type: inline-size;
     position: relative;
-    width: 73.3%;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff, #f3f7f8);
+    color: #1c2f33;
+  }
+  .np__stage {
+    --pu: calc(min(100cqw, 2000px) / 1600);
+    position: relative;
+    width: min(100%, 2000px);
+    margin-inline: auto;
+    aspect-ratio: 1600 / 712;
+  }
+
+  /* ---------- the copy ---------- */
+  .np__copy {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .np__copy > * {
+    pointer-events: auto;
   }
   .np__eyebrow {
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    position: absolute;
+    left: calc(145 * var(--pu));
+    top: calc(49 * var(--pu));
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--pu));
+    font-size: max(11px, calc(15 * var(--pu)));
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
-    color: #2f9e44;
+    color: #1f8a5f;
   }
-  .np .np__copy h2 {
-    margin: 1.25rem 0 0;
+  .np__eyebrow::after {
+    content: "";
+    width: calc(266 * var(--pu));
+    height: 1px;
+    background: linear-gradient(90deg, rgb(31 138 95 / 0.6), transparent);
+  }
+  .np h2 {
+    position: absolute;
+    left: calc(145 * var(--pu));
+    top: calc(90 * var(--pu));
+    white-space: nowrap;
     font-family: var(--font-sans);
     font-weight: 300;
-    font-size: clamp(2.1rem, 3.45vw, 3.3rem);
-    line-height: 1.22;
-    letter-spacing: -0.035em;
-    color: #1c2f33;
+    font-size: calc(60 * var(--pu));
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #0b2b40;
   }
-  .np__copy h2 span {
-    display: block;
-    white-space: nowrap;
+  .np__lead {
+    position: absolute;
+    left: calc(145 * var(--pu));
+    top: calc(274 * var(--pu));
+    width: calc(425 * var(--pu));
+    font-size: max(12px, calc(15.6 * var(--pu)));
+    line-height: 1.5;
+    color: #46565c;
   }
-  .np__intro {
-    margin: 1.75rem 0 0;
-    max-width: 19rem;
-    font-size: 0.95rem;
-    line-height: 1.72;
-    color: #2d3738;
-  }
-  .np__cta {
+  .np__btn {
+    position: absolute;
+    left: calc(145 * var(--pu));
+    top: calc(435 * var(--pu));
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    width: min(100%, 18.75rem);
-    min-height: 3.75rem;
-    margin-top: 1.75rem;
+    gap: 0.55em;
+    width: calc(159 * var(--pu));
+    height: calc(45 * var(--pu));
+    border-radius: calc(10 * var(--pu));
     background: #0e6b98;
-    font-size: 0.8rem;
+    font-size: max(11px, calc(14 * var(--pu)));
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
     color: #fff;
-    transition: background-color 0.2s;
+    transition: background-color 0.3s ease;
   }
-  .np__cta:hover {
+  .np__btn:hover {
     background: #0a5679;
   }
-  .np__cta i {
-    font-style: normal;
-    transition: translate 0.2s;
-  }
-  .np__cta:hover i {
-    translate: 2px -2px;
-  }
-  .np__stats {
-    display: grid;
-    grid-template-columns: 1.27fr 1fr 1.38fr;
-    margin: 3.75rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .np__stats li:nth-child(-n + 3) {
-    padding-bottom: 2.25rem;
-    border-bottom: 1px solid #e4e7e8;
-  }
-  .np__stats li:nth-child(n + 4) {
-    padding-top: 2.25rem;
-  }
-  .np__stats strong {
-    display: block;
-    font-weight: 200;
-    font-size: clamp(1.9rem, 2.9vw, 2.75rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: #1c2f33;
-  }
-  .np__stats span {
-    display: block;
-    margin-top: 0.6rem;
-    font-size: 0.8rem;
-    line-height: 1.45;
-    color: #4a5354;
-  }
 
-  .np__map {
+  /* the figures: three to a row, a hairline between the rows, a short divider between neighbours */
+  .np__figures {
+    position: absolute;
+    left: calc(145 * var(--pu));
+    top: calc(506 * var(--pu));
+    width: calc(520 * var(--pu));
+  }
+  .np__figures dl {
+    display: grid;
+    grid-template-columns: calc(138 * var(--pu)) calc(126 * var(--pu)) auto;
+  }
+  .np__figures dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-inline: calc(30 * var(--pu));
+  }
+  .np__figures dl > div:first-child {
+    padding-left: calc(2 * var(--pu));
+  }
+  .np__figures dl > div + div {
+    border-left: 1px solid rgb(11 43 64 / 0.16);
+  }
+  .np__figures dl + dl {
+    margin-top: calc(14 * var(--pu));
+    padding-top: calc(20 * var(--pu));
+    border-top: 1px solid rgb(11 43 64 / 0.1);
     position: relative;
   }
-  .np__map img {
-    display: block;
-    width: 100%;
-    height: auto;
+  .np__figures dd {
+    font-weight: 300;
+    font-size: calc(30 * var(--pu));
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #0b2b40;
   }
-  .np__map > svg {
+  .np__figures dt {
+    margin-top: calc(6 * var(--pu));
+    font-size: max(11px, calc(14.2 * var(--pu)));
+    line-height: 1.3;
+    white-space: nowrap;
+    color: #56666b;
+  }
+
+  /* ---------- the network ---------- */
+  .np__net {
     position: absolute;
     inset: 0;
+    pointer-events: none;
+  }
+  .np__bg {
+    display: block;
     width: 100%;
     height: 100%;
-    overflow: visible;
+    max-width: none;
+    object-fit: fill;
   }
 
-  .np__who {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  /* past 2000 px the picture stops at the stage, so its sides melt into the page instead of ending in an edge */
+  @media (min-width: 2001px) {
+    .np__net {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+  }
+
+  /* ---------- the three notes: dark glass, a thin green light on the left edge ---------- */
+  .np__notes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
   }
   .np__note {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: start;
-    column-gap: 0.8rem;
-    padding: 1rem;
-    border-radius: 8px;
-    background: #f5f7f9;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: calc(14 * var(--pu));
+    padding: calc(14 * var(--pu)) calc(12 * var(--pu)) calc(14 * var(--pu)) calc(20 * var(--pu));
+    border: 1px solid rgb(11 43 64 / 0.1);
+    border-radius: calc(16 * var(--pu));
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(246 250 251 / 0.86));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 calc(18 * var(--pu)) calc(40 * var(--pu)) rgb(11 43 64 / 0.14);
+    pointer-events: auto;
+  }
+  .np__note::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 50%;
+    width: 2px;
+    height: calc(22 * var(--pu));
+    translate: 0 -50%;
+    border-radius: 2px;
+    background: #2f9e6a;
+    box-shadow: 0 0 calc(10 * var(--pu)) rgb(47 158 106 / 0.7);
+  }
+  .np__note--home {
+    left: calc(1227 * var(--pu));
+    top: calc(92 * var(--pu));
+    width: calc(228 * var(--pu));
+  }
+  .np__note--build {
+    left: calc(1297 * var(--pu));
+    top: calc(369 * var(--pu));
+    width: calc(228 * var(--pu));
+  }
+  .np__note--fab {
+    left: calc(1183 * var(--pu));
+    top: calc(528 * var(--pu));
+    width: calc(240 * var(--pu));
   }
   .np__note svg {
-    width: 1.35rem;
-    height: 1.35rem;
+    flex: none;
+    width: max(18px, calc(29 * var(--pu)));
+    height: max(18px, calc(29 * var(--pu)));
     fill: none;
-    stroke: #1c2524;
-    stroke-width: 1.6;
-    stroke-linecap: round;
+    stroke: #0b2b40;
+    stroke-width: 1.4;
     stroke-linejoin: round;
+    stroke-linecap: round;
   }
-  .np .np__note h3 {
-    margin: 0;
+  .np__note h3 {
     font-family: var(--font-sans);
-    font-size: clamp(0.85rem, 1.12vw, 1.05rem);
+    font-size: max(12px, calc(14.4 * var(--pu)));
     font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0;
-    color: #1c2524;
+    line-height: 1.3;
+    color: #0b2b40;
   }
   .np__note p {
-    grid-column: 2;
-    margin: 0.55rem 0 0;
-    font-size: clamp(0.75rem, 0.93vw, 0.875rem);
-    line-height: 1.45;
-    color: #55605f;
-  }
-  @media (min-width: 1280px) {
-    .np__note {
-      position: absolute;
-    }
-    .np__note--home {
-      left: 54.3%;
-      top: 15.8%;
-      width: 23.6%;
-    }
-    .np__note--builder {
-      left: 71.8%;
-      top: 58.1%;
-      width: 26.6%;
-    }
-    .np__note--fabricator {
-      left: 55.1%;
-      top: 74.8%;
-      width: 23.2%;
-    }
+    margin-top: calc(6 * var(--pu));
+    font-size: max(11px, calc(12 * var(--pu)));
+    line-height: 1.55;
+    color: #56666b;
   }
 
-  /* too narrow for notes to float: they line up under the map */
-  @media (max-width: 1279px) {
-    .np__who {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-top: 2.5rem;
+  /* ---------- tablets and phones: the copy, then the network, then the notes in a list ---------- */
+  @media (max-width: 1180px) {
+    .np__stage {
+      aspect-ratio: auto;
+      --pu: 1.25px;
+      display: flex;
+      flex-direction: column;
+      padding: 3.5rem 1.25rem 3.5rem;
     }
-  }
-  /* and the words and the map each get their own side */
-  @media (min-width: 1024px) and (max-width: 1279px) {
     .np__copy {
-      width: 34%;
+      position: static;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      pointer-events: auto;
     }
-    .np__figure {
-      width: 63%;
-      align-self: center;
+    .np__eyebrow,
+    .np h2,
+    .np__lead,
+    .np__btn,
+    .np__figures {
+      position: static;
     }
-  }
-
-  /* narrower screens: words, then the map, then the three notes in a row or a column */
-  @media (max-width: 1023px) {
-    .np__copy,
-    .np__figure {
-      grid-area: auto;
-      justify-self: stretch;
+    .np__eyebrow::after {
+      width: 4rem;
+    }
+    .np h2 {
+      margin-top: 1rem;
+      font-size: clamp(2.2rem, 9vw, 3.4rem);
+      white-space: normal;
+    }
+    .np__lead {
       width: auto;
+      max-width: 34rem;
+      margin-top: 1.25rem;
+      font-size: 15px;
     }
-    .np__intro {
-      max-width: 32rem;
+    .np__btn {
+      width: 10.5rem;
+      height: 3rem;
+      margin-top: 1.5rem;
+      border-radius: 10px;
+      font-size: 13px;
     }
-    .np__stats {
-      max-width: 32rem;
-      margin-top: 3rem;
+    .np__figures {
+      width: 100%;
+      max-width: 30rem;
+      margin-top: 2rem;
     }
-    .np__figure {
-      margin-top: 3.5rem;
+    .np__figures dd {
+      font-size: 1.7rem;
     }
-    .np__map {
-      max-width: 36rem;
-      margin-inline: auto;
+    .np__figures dt {
+      margin-top: 0.3rem;
+      font-size: 12px;
     }
-  }
-  @media (max-width: 700px) {
-    .np__who {
-      grid-template-columns: minmax(0, 1fr);
+    .np__figures dl {
+      grid-template-columns: 1fr 1fr 1.25fr;
+    }
+    .np__figures dl > div {
+      padding-inline: 0.8rem 0.3rem;
+    }
+    .np__figures dl > div:first-child {
+      padding-left: 0;
+    }
+    .np__figures dt {
+      white-space: normal;
+    }
+    .np__figures dl + dl {
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
+    }
+    /* only the right-hand two thirds of the network, so the pins stay big enough to read */
+    .np__net {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 1040 / 410;
+      margin: 1.5rem -1.25rem 0;
+      overflow: hidden;
+    }
+    .np__bg {
+      width: 153.85%;
+      height: 173.7%;
+      margin-left: -53.85%;
+      margin-top: -14.43%;
+    }
+    .np__notes {
+      position: static;
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      pointer-events: auto;
+    }
+    .np__note {
+      position: static;
+      width: auto;
+      gap: 1rem;
+      padding: 1rem 1rem 1rem 1.25rem;
+      border-radius: 14px;
+    }
+    .np__note svg {
+      width: 26px;
+      height: 26px;
+    }
+    .np__note h3 {
+      font-size: 15px;
+    }
+    .np__note p {
+      margin-top: 0.3rem;
+      font-size: 13px;
     }
   }
 </style>

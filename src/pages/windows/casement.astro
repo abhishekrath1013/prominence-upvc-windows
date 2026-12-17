@@ -46,13 +46,12 @@ const system = 'Inventa casement system';
     titleLabel={meta.title}
     sub={hero.sub}
     ctas={[
-      { label: 'Get a Quote', href: '/quote/', variant: 'secondary' },
-      { label: 'View Specifications', href: '#specs', variant: 'ghost' },
+      { label: 'Get a Quote', href: '/quote/' },
+      { label: 'View Specifications', href: '#specs' },
     ]}
     bg={resolveImage(banner.image)}
     bgPos={banner.pos}
     bgAlt={banner.alt}
-    showcase
     facts={hero.facts}
   />
   <SeriesBar items={[{ key: 'inventa', name: 'Inventa', line: opt.inventaLine }, { key: 'optima', name: 'Optima', line: opt.optimaLine }]} />

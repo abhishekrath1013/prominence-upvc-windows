@@ -5,13 +5,13 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
-import bannerPhoto from '../../assets/images/showcase/products/hero.jpg';
 import casementWindows from '../../assets/images/showcase/products/cards/casement-windows.jpg';
 import slidingWindows from '../../assets/images/showcase/products/cards/sliding-windows.jpg';
 import tiltTurnWindows from '../../assets/images/showcase/products/cards/tilt-turn-windows.jpg';
 import casementDoors from '../../assets/images/showcase/products/cards/casement-doors.jpg';
 import slidingDoors from '../../assets/images/showcase/products/cards/sliding-doors.jpg';
 import slideFoldDoors from '../../assets/images/showcase/products/cards/slide-fold-doors.jpg';
+import heroPhoto from '../../assets/images/hero/products.jpg';
 
 // card copy for the three windows and the door family is the client-approved Segment 4 wording
 const cards = [
@@ -103,12 +103,10 @@ const groups = ['Windows', 'Doors'];
     sub="From contemporary apartments to spacious independent homes, Prominance offers thoughtfully designed windows and doors to suit different spaces, opening requirements and architectural preferences."
     ctas={[
       { label: 'Request your quote', href: '/quote/' },
-      { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
+      { label: 'Compare styles', href: '/compare/' },
     ]}
-    bg={bannerPhoto}
-    bgPos="72% 50%"
-    bgAlt="A double-height living room with tall white uPVC windows and a sliding door looking onto a green garden"
-    showcase
+    bg={heroPhoto}
+    bgAlt="A sunlit living room with tall white uPVC sliding doors onto a garden"
   />
   <p class="sr-only">Prominance makes four kinds of opening: sliding windows, casement windows, tilt-and-turn windows and door systems, each in the Optima or Inventa series.</p>
 

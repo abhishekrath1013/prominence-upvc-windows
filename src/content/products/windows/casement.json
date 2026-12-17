@@ -4,7 +4,7 @@
   "title": "Casement uPVC Windows",
   "shortName": "Casement",
   "heroImage": "studio:step-arched-windows",
-  "banner": { "image": "showcase:windows-casement/hero", "alt": "A bedroom with white side-hinged windows and a sill lined with plants", "pos": "20% 50%" },
+  "banner": {"image": "hero:casement-window", "alt": "A white uPVC casement window with both sashes swung open onto a garden", "pos": "100% 60%"},
   "whatIsIt": "A side-hinged window that opens outward like a door, sealed on all sides by a continuous compression gasket when closed.",
   "whyChooseIt": "The tightest seal of any window style, which is why it's the go-to choice for busy roads and noisy neighbourhoods — plus it can carry large fixed glass panels for an unbroken view.",
   "idealFor": ["Homes facing busy or noisy streets", "Rooms where you want the largest possible glass view", "Bedrooms and living rooms"],

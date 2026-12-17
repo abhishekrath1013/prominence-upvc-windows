@@ -7,8 +7,7 @@ import ProductDiscoveryQuiz from '../../components/home/ProductDiscoveryQuiz.ast
 import ComparisonTeaser from '../../components/home/ComparisonTeaser.astro';
 import ColourTeaser from '../../components/home/ColourTeaser.astro';
 import FinalCTA from '../../components/home/FinalCTA.astro';
-import windowFrame from '../../assets/srk/window-frame.jpg';
-import bgPhoto from '../../assets/images/studio/tilt-bay-windows.jpg';
+import heroPhoto from '../../assets/images/hero/windows.jpg';
 ---
 
 <BaseLayout
@@ -20,12 +19,10 @@ import bgPhoto from '../../assets/images/studio/tilt-bay-windows.jpg';
     sub="Three ways to open a window, all built to the same tested standard. The right one depends on how you actually live in the room."
     ctas={[
       { label: 'Get a Quote', href: '/quote/' },
-      { label: 'Compare styles', href: '/compare/', variant: 'ghost' },
+      { label: 'Compare styles', href: '/compare/' },
     ]}
-    bg={bgPhoto}
-    photo={windowFrame}
-    photoAlt="Brand ambassador Shah Rukh Khan leaning on the sill of a white Prominance window"
-    frame="portrait"
+    bg={heroPhoto}
+    bgAlt="A white uPVC window with side casements open onto greenery"
   />
   <ProductShowcase category="window" hideViewAll />
   <InteriorVisualizer />

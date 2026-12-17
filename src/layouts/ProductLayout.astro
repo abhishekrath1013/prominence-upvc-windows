@@ -61,13 +61,12 @@ const productSchema = {
     titleLabel={page.hero.join(' ')}
     sub={p.whatIsIt}
     ctas={[
-      { label: 'Get a Quote', href: '/quote/', variant: 'secondary' },
-      { label: 'View Specifications', href: '#specs', variant: 'ghost' },
+      { label: 'Get a Quote', href: '/quote/' },
+      { label: 'View Specifications', href: '#specs' },
     ]}
     bg={resolveImage(p.banner.image)}
     bgPos={p.banner.pos}
     bgAlt={p.banner.alt}
-    showcase
     facts={p.idealFor.slice(0, 2)}
   />
   {twoSeries && <SeriesBar items={[{ key: 'inventa', name: 'Inventa', line: opt.inventaLine }, { key: 'optima', name: 'Optima', line: opt.optimaLine }]} />}

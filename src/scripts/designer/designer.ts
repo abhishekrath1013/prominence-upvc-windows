@@ -82,10 +82,41 @@ function ring(parent: Element, paints: Paint[], kind: Part, x: number, y: number
   paints.push((finish, scale) => drawRing(canvas, shape, finish, scale));
 }
 
-/** a handle (or one of its parts) centred at (x, y) */
-function handle(parent: Element, src: string, x: number, y: number, cls = "wn-handle") {
-  const img = el(parent, "img", cls);
+/** A handle photograph (white) recoated in a frame's colour, keeping its own light and shade. A white frame keeps it as it is. */
+async function coat(src: string, colour: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+  if (Math.min(r, g, b) > 200) return src;
+  const img = new Image();
   img.src = src;
+  try {
+    await img.decode();
+  } catch {
+    return src;
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const c = canvas.getContext("2d", { willReadFrequently: true })!;
+  c.drawImage(img, 0, 0);
+  const pixels = c.getImageData(0, 0, canvas.width, canvas.height);
+  const d = pixels.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const light = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const shade = light / 185; // a little brighter than the frame, so the handle still stands out on it
+    const gleam = Math.max(0, light - 190) * 0.55;
+    d[i] = r * shade + gleam;
+    d[i + 1] = g * shade + gleam;
+    d[i + 2] = b * shade + gleam;
+  }
+  c.putImageData(pixels, 0, 0);
+  return canvas.toDataURL("image/png");
+}
+
+/** a handle (or one of its parts) centred at (x, y) */
+function handle(parent: Element, art: Fittings, part: keyof Fittings, x: number, y: number, cls = "wn-handle") {
+  const img = el(parent, "img", cls);
+  img.dataset.fitting = part; // so that a change of finish can swap it
+  img.src = art[part];
   img.alt = "";
   Object.assign(img.style, { left: mm(x - HANDLE.w / 2), top: mm(y - HANDLE.h / 2), width: mm(HANDLE.w), height: mm(HANDLE.h) });
   return img;
@@ -174,9 +205,9 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
       if (travel[i]) s.classList.add("wn-sash--front", ...(travel[i] > 0 ? ["wn-sash--rightward"] : []));
     });
     if (parted) {
-      handle(shutters[half - 1], art.handle, sw - f.sash / 2, grip);
-      handle(shutters[half], art.handle, f.sash / 2, grip);
-    } else handle(shutters[n - 1], art.handle, f.sash / 2, grip);
+      handle(shutters[half - 1], art, "handle", sw - f.sash / 2, grip);
+      handle(shutters[half], art, "handle", f.sash / 2, grip);
+    } else handle(shutters[n - 1], art, "handle", f.sash / 2, grip);
     return {
       ...base,
       update: (open) => shutters.forEach((s, i) => travel[i] && (s.style.transform = `translateX(${mm(open * travel[i] * run)})`)),
@@ -195,8 +226,8 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
         const right = c.kind === "T";
         const s = sash(persp, paints, c.x, f.frame, c.w, ih, f.sash);
         const at = { x: right ? f.sash / 2 : c.w - f.sash / 2, y: grip };
-        handle(s, art.plate, at.x, at.y);
-        const lever = handle(s, art.lever, at.x, at.y, "wn-handle wn-lever");
+        handle(s, art, "plate", at.x, at.y);
+        const lever = handle(s, art, "lever", at.x, at.y, "wn-handle wn-lever");
         for (const top of hingesAt) box(s, "wn-hinge", right ? c.w - 12 : -6, top, 18, 90);
         return { ...c, s, at, lever, right };
       });
@@ -251,7 +282,7 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
     s.style.transformOrigin = hinge === "left" ? "0 50%" : "100% 50%";
     /* a casement sash has its handle on the stile away from the hinges; a folding set has one, on its leading leaf */
     const at = !folding || i === opening.length - 1 ? { x: folding || hinge === "left" ? c.w - f.sash / 2 : f.sash / 2, y: grip } : undefined;
-    if (at) handle(s, art.handle, at.x, at.y);
+    if (at) handle(s, art, "handle", at.x, at.y);
     const hinges = folding ? [] : hingesAt;
     for (const top of hinges) box(s, "wn-hinge", hinge === "left" ? -6 : c.w - 12, top, 18, 90);
     flat.push(s);
@@ -300,7 +331,20 @@ export function mountDesigner(root: HTMLElement) {
   const wall = root.querySelector<HTMLElement>("[data-wn]")!;
   const layer = wall.querySelector<HTMLElement>("[data-wn-windows]")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const art: Fittings = { handle: root.dataset.cwHandle!, plate: root.dataset.cwPlate!, lever: root.dataset.cwLever! };
+  /** the handles as photographed (white), and those in use: they are coated to match the finish */
+  const bare: Fittings = { handle: root.dataset.cwHandle!, plate: root.dataset.cwPlate!, lever: root.dataset.cwLever! };
+  let art = bare;
+  const coats = new Map<string, Promise<Fittings>>();
+  function fittingsIn(f: Finish) {
+    let set = coats.get(f.colour);
+    if (!set) {
+      set = Promise.all([coat(bare.handle, f.colour), coat(bare.plate, f.colour), coat(bare.lever, f.colour)]).then(
+        ([handle, plate, lever]) => ({ handle, plate, lever })
+      );
+      coats.set(f.colour, set);
+    }
+    return set;
+  }
   const scene = (root.dataset.cwScene ?? "window") as SceneKey;
   const startType = root.dataset.cwStart as TypeKey;
 
@@ -506,10 +550,13 @@ export function mountDesigner(root: HTMLElement) {
   async function pickFinish(i: number) {
     wanted = i;
     press(finishButtons, finishButtons[i]);
-    await load(i);
+    const [, fittings] = await Promise.all([load(i), fittingsIn(finishes[i])]);
     if (wanted !== i) return;
     finish = finishes[i];
+    art = fittings;
     wall.style.setProperty("--frame", finish.colour);
+    for (const img of layer.querySelectorAll<HTMLImageElement>("img[data-fitting]")) img.src = art[img.dataset.fitting as keyof Fittings];
+    leaves?.setFittings(art.handle, art.plate, art.lever);
     leaves?.setFinish(finish);
     varnish();
     if (openCur > 0) paint();

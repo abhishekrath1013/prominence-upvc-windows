@@ -203,6 +203,8 @@ interface Model {
 
 export interface OpenLeaves {
   setFinish(finish: Finish): void;
+  /** swap the handle photographs, for those coated to match a finish */
+  setFittings(handleSrc: string, plateSrc: string, leverSrc: string): void;
   /** draw the window this far open (0 – 1) into its host, taking over from the flat drawing */
   draw(spec: SolidSpec, open: number): void;
   /** put the flat drawing back */
@@ -245,6 +247,14 @@ export function createOpenLeaves(handleSrc: string, plateSrc: string, leverSrc: 
   };
   const photos = new Map<string, THREE.MeshBasicMaterial>();
   const photo = (src: string) => photos.get(src) ?? photos.set(src, fittingPhoto(src)).get(src)!;
+  const src = { handle: handleSrc, plate: plateSrc, lever: leverSrc };
+  /** every handle part on every sash, with the photograph it wears */
+  const worn: { mesh: THREE.Mesh; part: keyof typeof src }[] = [];
+  const wear = (geometry: THREE.BufferGeometry, part: keyof typeof src) => {
+    const mesh = new THREE.Mesh(geometry, photo(src[part]));
+    worn.push({ mesh, part });
+    return mesh;
+  };
 
   function leaf(spec: LeafSpec): Body {
     const group = new THREE.Group();
@@ -284,7 +294,7 @@ export function createOpenLeaves(handleSrc: string, plateSrc: string, leverSrc: 
     let lever: THREE.Mesh | undefined;
     if (spec.handle) {
       const { x, y } = spec.handle;
-      const grip = new THREE.Mesh(new THREE.PlaneGeometry(HANDLE.w, HANDLE.h), photo(spec.lever ? plateSrc : handleSrc));
+      const grip = wear(new THREE.PlaneGeometry(HANDLE.w, HANDLE.h), spec.lever ? "plate" : "handle");
       grip.position.set(x0 + x, -y, 12);
       grip.renderOrder = 2;
       group.add(grip);
@@ -293,7 +303,7 @@ export function createOpenLeaves(handleSrc: string, plateSrc: string, leverSrc: 
         const rise = HANDLE.h * LEVER_RISE;
         const plane = new THREE.PlaneGeometry(HANDLE.w, HANDLE.h);
         plane.translate(0, -rise, 0);
-        lever = new THREE.Mesh(plane, photo(leverSrc));
+        lever = wear(plane, "lever");
         lever.position.set(x0 + x, -y + rise, 20);
         lever.renderOrder = 3;
         group.add(lever);
@@ -356,6 +366,10 @@ export function createOpenLeaves(handleSrc: string, plateSrc: string, leverSrc: 
         m.dispose();
       }
       models.delete(spec);
+    },
+    setFittings(handle, plate, lever) {
+      Object.assign(src, { handle, plate, lever });
+      for (const { mesh, part } of worn) mesh.material = photo(src[part]);
     },
     setFinish(next) {
       finish = next;

@@ -2,16 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import ResourcesHub from '../../components/page/ResourcesHub.astro';
-import bgPhoto from '../../assets/images/stock/living-room-windows-2.jpg';
 import FinalCTA from '../../components/home/FinalCTA.astro';
+import heroPhoto from '../../assets/images/hero/resources.jpg';
 ---
 
 <BaseLayout title="Resources" description="FAQs and downloads for Prominance uPVC windows and doors.">
   <PageHero
     title={['Everything you need', 'to decide.']}
     sub="Straight answers and the documents behind every claim, for homeowners, architects and fabricators."
-    bg={bgPhoto}
-    compact
+    bg={heroPhoto}
   />
   <ResourcesHub initial="faqs" />
   <FinalCTA />

@@ -22,6 +22,8 @@ const showcaseImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
+const heroImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/hero/*.jpg', { eager: true });
+
 function buildMap(modules: Record<string, { default: ImageMetadata }>, root: string) {
   const map: Record<string, ImageMetadata> = {};
   for (const [path, mod] of Object.entries(modules)) {
@@ -35,6 +37,7 @@ export const realImg = buildMap(realImages, '/src/assets/images/real/');
 export const stockImg = buildMap(stockImages, '/src/assets/images/stock/');
 export const studioImg = buildMap(studioImages, '/src/assets/images/studio/');
 export const showcaseImg = buildMap(showcaseImages, '/src/assets/images/showcase/');
+export const heroImg = buildMap(heroImages, '/src/assets/images/hero/');
 
 /**
  * Resolve a content-collection image key to optimized ImageMetadata.
@@ -42,6 +45,11 @@ export const showcaseImg = buildMap(showcaseImages, '/src/assets/images/showcase
  * for real assets, or "stock:hero-modern-home-dusk" for stock assets.
  */
 export function resolveImage(key: string): ImageMetadata {
+  if (key.startsWith('hero:')) {
+    const img = heroImg[key.slice('hero:'.length)];
+    if (!img) throw new Error(`Unknown hero image key: ${key}`);
+    return img;
+  }
   if (key.startsWith('showcase:')) {
     const img = showcaseImg[key.slice('showcase:'.length)];
     if (!img) throw new Error(`Unknown showcase image key: ${key}`);

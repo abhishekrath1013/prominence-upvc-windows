@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/page/PageHero.astro';
 import ResourcesHub from '../../../components/page/ResourcesHub.astro';
-import bgPhoto from '../../../assets/images/stock/living-room-grey-modern.jpg';
 import FinalCTA from '../../../components/home/FinalCTA.astro';
+import heroPhoto from '../../../assets/images/hero/faqs.jpg';
 
 const faqs = await getCollection('faqs');
 
@@ -30,8 +30,7 @@ const faqSchema = {
   <PageHero
     title={['Frequently', 'asked questions.']}
     sub="Straight answers about uPVC windows and doors. No sales pitch."
-    bg={bgPhoto}
-    compact
+    bg={heroPhoto}
   />
   <ResourcesHub initial="faqs" />
   <FinalCTA />
