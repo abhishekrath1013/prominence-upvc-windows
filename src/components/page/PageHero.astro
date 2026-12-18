@@ -1,6 +1,6 @@
 ---
 // The hero of every inner page, to the client's design: a light, warm full-bleed photograph whose plain wall on the left
-// carries the breadcrumb, a navy headline with its last line in teal, one sentence, a solid button and an underlined link.
+// carries the breadcrumb, a navy headline with its last line in the Prominance green, one sentence, a solid button and an underlined link.
 // Tablets and phones stack it: the words first, then the photograph.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -20,7 +20,7 @@ interface Props {
   crumbs?: Crumb[];
   /** a product page's banner: a smaller headline for the product's full name */
   product?: boolean;
-  /** the headline, one string per line; the last line is set in teal */
+  /** the headline, one string per line; the last line is set in the Prominance green */
   title: string[];
   /** plain-text headline for assistive tech and search when `title` is split for design */
   titleLabel?: string;
@@ -35,6 +35,8 @@ interface Props {
   bgAlt?: string;
   /** for a busy photograph with no calm side of its own: veil the left half more heavily */
   veil?: boolean;
+  /** the photograph fills the right of the hero with a clean edge, and the words keep to the plain page: no fade between them */
+  split?: boolean;
   /** show the photograph whole: the hero takes its shape (1326 x 694, the top under the menu bar) and the words keep to its wall */
   whole?: boolean;
   /** short facts listed under the buttons */
@@ -43,10 +45,10 @@ interface Props {
   stats?: Stat[];
 }
 
-const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, whole = false, facts = [], stats = [] } = Astro.props;
+const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, split = false, whole = false, facts = [], stats = [] } = Astro.props;
 ---
 
-<section class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${whole ? ' ph--whole' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
+<section class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
   {
     bg && (
       <div class="ph__backdrop" aria-hidden={bgAlt ? undefined : 'true'}>
@@ -104,7 +106,7 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
 <style is:global>
   .ph {
     --ph-navy: #15293b;
-    --ph-teal: #1f6f68;
+    --ph-teal: #429b46; /* the Prominance green of the logo */
     --ph-side: clamp(1.25rem, 5vw, 5rem);
     position: relative;
     isolation: isolate;
@@ -320,10 +322,27 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     }
   }
 
+  /* ---- split: the photograph on the right with a clean edge, no veil or fade over it ---- */
+  .ph--split .ph__wash {
+    display: none;
+  }
+  @media (min-width: 1151px) {
+    .ph--split .ph__backdrop {
+      left: 44%;
+    }
+    .ph--split .ph__copy {
+      max-width: min(36rem, 38vw);
+    }
+  }
+
   /* ---- a photograph shown whole: its own plain wall carries the words, so they keep narrow and need little veil ---- */
   @media (min-width: 1151px) {
     .ph--whole {
       min-height: max(36rem, 52.34vw);
+    }
+    /* the photograph starts under the menu bar and takes the rest of the hero, as in the design */
+    .ph--whole .ph__backdrop {
+      top: 112px;
     }
     .ph--whole .ph__wash {
       background: linear-gradient(90deg, rgb(250 244 236 / 0.45) 0%, rgb(250 244 236 / 0.2) 28%, rgb(250 244 236 / 0) 42%);

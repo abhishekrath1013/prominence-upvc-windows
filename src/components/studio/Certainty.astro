@@ -2,12 +2,12 @@
 import { Image } from 'astro:assets';
 import product from '../../assets/images/brochure/photos/extrusion-line.jpg';
 import trust from '../../assets/images/brochure/photos/testing-machine.jpg';
-import company from '../../assets/images/brochure/photos/factory-aerial.jpg';
+import company from '../../assets/images/brochure/photos/tooling-team.jpg';
 import { certainty } from '../../data/copy';
 const rows = [
   { ...certainty.product, img: product, alt: 'Profile extrusion line at the Prominance factory' },
   { ...certainty.trust, img: trust, alt: 'Laboratory testing machine used for uPVC profile testing' },
-  { ...certainty.company, img: company, alt: 'Aerial view of the Prominance factory in Coimbatore' },
+  { ...certainty.company, img: company, alt: 'The tooling team at work inside the Prominance factory' },
 ];
 ---
 <section class="bg-ink-deep py-24 text-bone md:py-40">

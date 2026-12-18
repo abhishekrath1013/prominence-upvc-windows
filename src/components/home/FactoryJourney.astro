@@ -7,7 +7,7 @@ import batching from '../../assets/images/brochure/photos/batching.jpg';
 import tooling from '../../assets/images/brochure/photos/tooling-team.jpg';
 import extrusion from '../../assets/images/brochure/photos/extrusion-line.jpg';
 import testing from '../../assets/images/brochure/photos/testing-machine.jpg';
-import aerial from '../../assets/images/brochure/photos/factory-aerial.jpg';
+import aerial from '../../assets/images/brochure/photos/extrusion-line.jpg';
 
 interface Step { n: string; title: string; kicker: string; text: string; tags: string[]; img: ImageMetadata; alt: string }
 
@@ -28,7 +28,7 @@ const steps: Step[] = [
       <p class="reveal text-lg leading-relaxed text-ink-muted">Prominance doesn't assemble other people's profiles. We extrude our own, in a plant built to international standards, and test every stage.</p>
     </div>
     <div class="reveal hidden w-72 overflow-hidden rounded-2xl shadow-[var(--shadow-card-hover)] lg:block" data-reveal="scale">
-      <Image src={aerial} alt="Aerial view of the Prominance manufacturing facility in Coimbatore" class="aspect-[16/10] w-full object-cover" widths={[400, 600]} sizes="288px" />
+      <Image src={aerial} alt="Extrusion lines at work inside the Prominance factory in Coimbatore" class="aspect-[16/10] w-full object-cover" widths={[400, 600]} sizes="288px" />
       <div class="bg-white px-4 py-2.5 text-xs font-semibold text-ink-muted">Our Sulur, Coimbatore facility</div>
     </div>
   </div>

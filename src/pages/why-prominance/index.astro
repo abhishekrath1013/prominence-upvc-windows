@@ -9,7 +9,7 @@ import { Image, Font } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/hm/Contact.astro';
 import PageHero from '../../components/page/PageHero.astro';
-import heroImg from '../../assets/about/hero-plant.jpg';
+import heroImg from '../../assets/home/factory/tooling.jpg';
 import storyImg from '../../assets/about/story-villa.jpg';
 import { stats, principles, team, built, channels, posts, locations, brands } from '../../data/about';
 import { contact } from '../../data/brand';
@@ -26,7 +26,7 @@ import { contact } from '../../data/brand';
   </Fragment>
 
   <div class="ab">
-    <!-- hero: the same light hero as every inner page, on the real plant photograph -->
+    <!-- hero: the words on the plain page, the photograph of people at work inside the factory beside them, no fade between -->
     <PageHero
       crumbs={[{ label: 'About us' }]}
       title={['About', 'Prominance']}
@@ -37,9 +37,9 @@ import { contact } from '../../data/brand';
         { label: 'See the factory', href: '/why-prominance/infrastructure/' },
       ]}
       bg={heroImg}
-      bgPos="60% 50%"
-      bgAlt="The Prominance extrusion plant in Coimbatore, seen from above"
-      veil
+      bgPos="50% 38%"
+      bgAlt="Two tooling specialists at work on an extrusion die inside the Prominance factory"
+      split
     />
 
     <!-- social -->

@@ -259,7 +259,7 @@ export const finishes = {
 export const craft = {
   statement: ['From powder', 'to profile.', 'One roof.', 'One standard.'],
   statementLabel: 'From powder to profile. One roof. One standard.',
-  alt: 'Aerial view of the Prominance manufacturing campus',
+  alt: 'Extrusion lines running side by side in the Prominance production hall',
   cta: { label: 'Take the factory tour', href: '/why-prominance/infrastructure/' },
   // doc: Segment 9 — the six stations, shown under the photograph
   stations: [

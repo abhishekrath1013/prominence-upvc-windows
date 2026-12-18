@@ -3,7 +3,6 @@
 // factory photographs opening beneath it as one full-width frame that cross-fades through six photographs of the plant
 // (from the Prominance infrastructure page).
 import { Image } from 'astro:assets';
-import aerial from '../../assets/home/factory-plant.jpg';
 import hall from '../../assets/home/factory/hall.jpg';
 import controls from '../../assets/home/factory/controls.jpg';
 import tooling from '../../assets/home/factory/tooling.jpg';
@@ -12,8 +11,7 @@ import measuring from '../../assets/home/factory/measuring.jpg';
 import { craft } from '../../data/home';
 
 const slides = [
-  { src: aerial, alt: craft.alt, pos: '50% 52%' },
-  { src: hall, alt: 'Extrusion lines running side by side in the Prominance production hall', pos: '50% 40%' },
+  { src: hall, alt: craft.alt, pos: '50% 40%' },
   { src: controls, alt: 'The control panel of an extrusion line', pos: '50% 45%' },
   { src: tooling, alt: 'The tooling team checking an extrusion die', pos: '50% 30%' },
   { src: mixing, alt: 'The blending and batching plant', pos: '50% 50%' },

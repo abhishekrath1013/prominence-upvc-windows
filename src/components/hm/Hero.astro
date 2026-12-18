@@ -81,7 +81,7 @@ import { hero } from '../../data/home';
     /* the sentence never drops below a readable size; on small screens that makes it wider than the design draws it, so the
        ambassador steps right by the difference and the raised hand stays clear of the words */
     --sub: max(12px, calc(15.4 * var(--u)));
-    --shift: max(0px, calc((27 * var(--sub) - 420 * var(--u)) * 1.7));
+    --shift: max(0px, calc((27 * var(--sub) - 420 * var(--u)) * 1.25));
     /* on a screen wider than the board (height is the limit) the leftover width is shared out: the window moves out to the left
        edge, the ambassador to the right, and the copy sits between them, so no empty bands are left at either side */
     --ex: max(0px, calc(50vw - 720 * var(--u)));
@@ -105,7 +105,8 @@ import { hero } from '../../data/home';
   .hh__bg {
     position: absolute;
     z-index: -1;
-    left: calc(50% - 1657 * var(--u) - 0.81 * var(--ex));
+    /* never shifted so far that the wall ends before the right edge of a very wide, short screen */
+    left: min(0px, max(calc(100% - 3208 * var(--u)), calc(50% - 1657 * var(--u) - 0.55 * var(--ex))));
     bottom: calc(-61.6 * var(--u));
     width: calc(3208 * var(--u));
     height: auto;
@@ -117,7 +118,7 @@ import { hero } from '../../data/home';
   .hh__copy {
     position: absolute;
     z-index: 2;
-    left: calc(50% - 40 * var(--u) - 0.57 * var(--ex));
+    left: calc(50% - 40 * var(--u) - 0.175 * var(--ex));
     /* the headline sits at the design's height above the floor, but never under the top bar */
     top: max(96px, calc(100% - 897 * var(--u)));
     width: calc(540 * var(--u));
@@ -228,7 +229,7 @@ import { hero } from '../../data/home';
   .hh__srk {
     position: absolute;
     z-index: 1;
-    left: calc(50% + 232 * var(--u) + var(--shift) + 0.5 * var(--ex));
+    left: calc(50% + 232 * var(--u) + var(--shift) + 0.2 * var(--ex));
     bottom: calc(-204 * var(--u));
     width: calc(540 * var(--u));
     height: auto;

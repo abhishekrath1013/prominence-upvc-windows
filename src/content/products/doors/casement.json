@@ -4,12 +4,12 @@
   "title": "Casement uPVC Doors",
   "shortName": "Casement",
   "heroImage": "studio:step-glass-door",
-  "banner": {"image": "hero:casement-door", "alt": "White uPVC casement doors swung open onto a balcony", "pos": "100% 60%"},
+  "banner": {"image": "hero:casement-door", "alt": "A slim dark uPVC casement door with a lever handle, in a plaster wall", "pos": "100% 50%"},
   "whatIsIt": "A side-hinged door for interior and exterior openings, including balcony doors, built for weatherproofing and dust resistance.",
   "whyChooseIt": "The most weather-tight door style, with international hardware compatibility and a firm wall attachment that resists deflection over time.",
   "idealFor": ["Balcony access doors", "Main entry doors", "Utility and service doors"],
   "benefits": [
-    { "title": "Weatherproof & dust-resistant", "description": "Sealed construction keeps out dust and driving rain.", "photo": { "image": "showcase:doors-casement/benefit-1", "alt": "A white balcony door standing open beside a bed and pink curtain" } },
+    { "title": "Weatherproof & dust-resistant", "description": "Sealed construction keeps out dust and driving rain.", "photo": { "image": "showcase:doors-casement/benefit-1", "alt": "Clean white uPVC French casement doors with a slim grey handle and a crisp finish" } },
     { "title": "Sturdy, durable build", "description": "Firm wall attachment prevents deflection under regular use.", "photo": { "image": "showcase:doors-casement/benefit-2", "alt": "A white door open to a small balcony among autumn trees", "pos": "65% 50%" } },
     { "title": "Acoustic & thermal upgrade", "description": "Optional threshold available for enhanced sound and heat insulation.", "photo": { "image": "showcase:doors-casement/benefit-3", "alt": "A narrow glazed door opening from a calm room to a timber balcony", "pos": "65% 50%" } }
   ],
