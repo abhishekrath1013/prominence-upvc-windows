@@ -1,22 +1,18 @@
 ---
-// Contact us, in the light uPVC theme: "Let's talk" and the ways to reach us, a full-width photograph, then the head
-// office beside a callback form, closed by the site footer. The layout follows the client's (dark, aluminium-site)
-// page design; the colours, copy and contact details are the uPVC site's (src/data/brand.ts).
-//
-// Sizes are the design's pixels on its 1440px artboard, written as calc(N * var(--u)); under 1000px --u is 1px and
-// the columns stack.
+// Contact us, in the light uPVC theme, to the client's contact design: "Let's talk." with the ways to reach us, a full-width
+// photograph, then the places to visit beside a callback form, closed by the site footer. The colours, copy and contact
+// details are the uPVC site's (src/data/brand.ts, src/data/about.ts).
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import terrace from '../assets/contact/terrace.jpg';
 import { brand, contact } from '../data/brand';
-import { cta } from '../data/home';
 
 const office = '538/2 Airport Service Road, Alagu Nagar, Civil Aerodrome Post, Coimbatore – 641014';
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${brand.legalName}, ${office}`)}`;
 const connect = [
-  { label: 'Facebook', href: contact.social.facebook },
   { label: 'Instagram', href: contact.social.instagram },
   { label: 'LinkedIn', href: contact.social.linkedin },
+  { label: 'YouTube', href: contact.social.youtube },
 ];
 ---
 
@@ -27,7 +23,8 @@ const connect = [
   <div class="ct">
     <section class="ct-top">
       <div class="ct-top__intro">
-        <h1>Let’s talk</h1>
+        <span class="ct-pill">Contact Us</span>
+        <h1>Let’s <span>talk.</span></h1>
         <p>Whether you are building a villa, renovating a family home, or planning a facade, our team will walk you through every uPVC window and door system.</p>
       </div>
       <div class="ct-top__reach">
@@ -49,38 +46,41 @@ const connect = [
     </section>
 
     <div class="ct-photo">
-      <Image src={terrace} alt="A terrace outside a living room with floor-to-ceiling sliding doors" widths={[700, 1000, 1254]} sizes="100vw" loading="eager" />
+      <Image src={terrace} alt="A terrace outside a living room with floor-to-ceiling sliding doors" widths={[700, 1000, 1254, 1920]} sizes="100vw" loading="eager" />
     </div>
 
     <section class="ct-bottom">
-      <div class="ct-office">
-        <h2>Head Office</h2>
-        <address>
-          <span>{brand.legalName}</span>
-          <span>{office}</span>
-        </address>
-        <a href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>
+      <div class="ct-visit">
+        <span class="ct-pill">Direct Consultation</span>
+        <h2>Visit our extrusion plants <span>or request a callback.</span></h2>
+        <article class="ct-card">
+          <p class="ct-card__tag">01 · Corporate head office</p>
+          <h3>Coimbatore, Tamil Nadu</h3>
+          <p>{office}</p>
+          <a href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>
+        </article>
+        <article class="ct-card">
+          <p class="ct-card__tag">02 · Regional hubs</p>
+          <h3>Hyderabad · Puducherry · Bharuch</h3>
+          <p>Dedicated fabrication support, dealer showrooms, and technical site inspections across India.</p>
+        </article>
       </div>
 
       <form class="ct-form" data-callback data-to={contact.email} novalidate>
-        <h2>Request a Callback</h2>
+        <h2>Let’s find your perfect fit.</h2>
+        <p class="ct-form__sub">Request a free consultation</p>
         <div class="ct-form__grid">
-          <label><span>Full name</span><input name="name" type="text" placeholder="Full name" autocomplete="name" required /></label>
-          <label><span>Mobile number</span><input name="phone" type="tel" placeholder="Mobile number (+91)" autocomplete="tel" required /></label>
-          <label><span>Email</span><input name="email" type="email" placeholder="Email" autocomplete="email" /></label>
-          <label><span>City</span><input name="city" type="text" placeholder="City" autocomplete="address-level2" /></label>
-          <label class="ct-form__wide">
-            <span>I’m interested in</span>
-            <select name="interest">
-              <option value="">I'm interested in</option>
-              {cta.form.interests.map((o) => <option>{o}</option>)}
-            </select>
-          </label>
+          <label><span>Full name</span><input name="name" type="text" placeholder="Enter your full name" autocomplete="name" required /></label>
+          <label><span>Mobile number (+91)</span><input name="phone" type="tel" placeholder="+91 98400 12345" autocomplete="tel" required /></label>
+          <label><span>Email</span><input name="email" type="email" placeholder="arjun@studio.in" autocomplete="email" /></label>
+          <label><span>Your city</span><input name="city" type="text" placeholder="Bengaluru" autocomplete="address-level2" /></label>
+          <label class="ct-form__wide"><span>Project details</span><textarea name="details" rows="2" placeholder="Tell us about your window and door requirements..."></textarea></label>
         </div>
-        <label class="ct-deal"><input type="checkbox" name="dealership" value="Yes" /><span>I’m interested in a Prominance dealership</span></label>
+        <label class="ct-deal"><input type="checkbox" name="dealership" value="Yes" /><em>I’m interested in a Prominance dealership</em></label>
+        <p class="ct-form__note">By submitting, you agree to be contacted about your enquiry. We respond within one business day.</p>
         <button type="submit">
-          <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" /></svg></i>
-          Submit request
+          Request a callback
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
         </button>
         <p class="ct-form__ok" role="status" aria-live="polite" hidden>Opening your email app so you can send this request — our team will call you back shortly.</p>
       </form>
@@ -98,7 +98,7 @@ const connect = [
     const d = new FormData(form);
     const subject = encodeURIComponent(`Callback request — ${d.get('name')}`);
     const body = encodeURIComponent(
-      `Name: ${d.get('name')}\nMobile: ${d.get('phone')}\nEmail: ${d.get('email') || '-'}\nCity: ${d.get('city') || '-'}\nInterested in: ${d.get('interest') || '-'}\nDealership enquiry: ${d.get('dealership') ? 'Yes' : 'No'}`
+      `Name: ${d.get('name')}\nMobile: ${d.get('phone')}\nEmail: ${d.get('email') || '-'}\nCity: ${d.get('city') || '-'}\nProject details: ${d.get('details') || '-'}\nDealership enquiry: ${d.get('dealership') ? 'Yes' : 'No'}`
     );
     window.location.href = `mailto:${form.dataset.to}?subject=${subject}&body=${body}`;
     form.querySelector<HTMLElement>('.ct-form__ok')!.hidden = false;
@@ -111,77 +111,98 @@ const connect = [
     --muted: #5d6878;
     --line: #dde3ea;
     --accent: #076ea1;
+    --green: #3a8f3f;
     background: #fff;
     color: var(--ink);
     font-family: var(--font-sans);
-  }
-  .ct {
-    container-type: inline-size;
     padding-top: 76px; /* the header floats over the page; the design starts below it */
   }
-  .ct > * {
-    --u: min(100cqw / 1440, 1.25px);
-  }
   .ct h1,
-  .ct h2 {
+  .ct h2,
+  .ct h3 {
     font-family: var(--font-display);
     color: var(--ink);
+  }
+  .ct a {
+    transition: color 0.2s, opacity 0.2s;
+  }
+  .ct-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #eef2f6;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #3d4a5e;
   }
 
   /* ---- let's talk ---- */
   .ct-top {
     display: grid;
-    grid-template-columns: calc(624 * var(--u)) minmax(0, 1fr);
-    height: calc(289 * var(--u));
-    padding: calc(34 * var(--u)) 0 0 calc(63 * var(--u));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    width: min(100%, 1320px);
+    margin-inline: auto;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4.4vw, 4rem) clamp(2.5rem, 5vw, 3.75rem);
   }
   .ct-top h1 {
+    margin: 1.1rem 0 0;
     font-weight: 600;
-    font-size: calc(85.5 * var(--u));
-    line-height: calc(112 * var(--u));
+    font-size: clamp(2.9rem, 5.6vw, 4.4rem);
+    line-height: 1.12;
     letter-spacing: -0.035em;
   }
+  .ct-top h1 span {
+    color: var(--accent);
+  }
   .ct-top__intro p {
-    max-width: calc(360 * var(--u));
-    margin-top: calc(23 * var(--u));
-    font-size: max(calc(14.6 * var(--u)), 13px);
-    line-height: 1.62;
+    max-width: 24em;
+    margin-top: 1.3rem;
+    font-size: 1rem;
+    line-height: 1.65;
     color: var(--muted);
   }
   .ct-top__reach {
-    padding-top: calc(27 * var(--u));
+    padding-top: 1.6rem;
   }
   .ct-top dl {
     display: grid;
-    grid-template-columns: calc(363 * var(--u)) auto;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
     margin: 0;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--line);
   }
   .ct-top dt,
   .ct-label {
-    font-size: max(calc(12.4 * var(--u)), 11.5px);
+    font-size: 0.78rem;
     line-height: 1.45;
     color: var(--muted);
   }
   .ct-top dd {
-    margin: calc(10 * var(--u)) 0 0;
+    margin: 0.55rem 0 0;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: calc(24.8 * var(--u));
+    font-size: clamp(1.1rem, 1.75vw, 1.5rem);
     line-height: 1.35;
     letter-spacing: -0.015em;
   }
   .ct-label {
-    margin-top: calc(42 * var(--u));
+    margin: 1.4rem 0 0;
   }
   .ct-top ul {
-    display: grid;
-    grid-template-columns: repeat(3, calc(201 * var(--u)));
-    margin-top: calc(13 * var(--u));
-    font-size: max(calc(14.6 * var(--u)), 13px);
-    font-weight: 500;
-  }
-  .ct a {
-    transition: color 0.2s, opacity 0.2s;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem clamp(2rem, 4.5vw, 4.5rem);
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
   }
   .ct-top a:hover {
     color: var(--accent);
@@ -189,7 +210,7 @@ const connect = [
 
   /* ---- the photograph ---- */
   .ct-photo {
-    height: calc(428 * var(--u));
+    height: clamp(15rem, 34vw, 31rem);
     overflow: hidden;
   }
   .ct-photo img {
@@ -199,116 +220,163 @@ const connect = [
     object-position: 50% 69%;
   }
 
-  /* ---- head office + callback ---- */
+  /* ---- places to visit + callback ---- */
   .ct-bottom {
-    background: #f5f8fb;
+    background: #f4f6f8;
+    padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 4.4vw, 4rem) clamp(3.5rem, 6vw, 5.5rem);
+  }
+  .ct-bottom {
     display: grid;
-    grid-template-columns: calc(577 * var(--u)) calc(737 * var(--u));
-    padding: calc(75 * var(--u)) 0 calc(54 * var(--u)) calc(63 * var(--u));
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+    justify-content: center;
   }
-  .ct-bottom h2 {
-    font-weight: 500;
-    font-size: calc(22.5 * var(--u));
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+  .ct-bottom > * {
+    width: 100%;
+    max-width: 640px;
   }
-  .ct-office address {
+  .ct-visit {
+    justify-self: end;
     display: flex;
     flex-direction: column;
-    gap: calc(4 * var(--u));
-    max-width: calc(340 * var(--u));
-    margin-top: calc(24 * var(--u));
-    font-style: normal;
-    font-size: max(calc(14.6 * var(--u)), 13px);
-    line-height: 1.62;
+    gap: 1rem;
+  }
+  .ct-visit .ct-pill {
+    align-self: flex-start;
+  }
+  .ct-visit h2 {
+    margin: 0.25rem 0 0.5rem;
+    font-weight: 600;
+    font-size: clamp(1.55rem, 2.6vw, 2.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .ct-visit h2 span {
+    display: block;
+    color: #6b7280;
+  }
+  .ct-card {
+    padding: 1.5rem 1.6rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+  .ct-card__tag {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .ct-card h3 {
+    margin: 0.7rem 0 0.4rem;
+    font-weight: 600;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+  }
+  .ct-card p:not(.ct-card__tag) {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
     color: var(--muted);
   }
-  .ct-office a {
+  .ct-card a {
     display: inline-block;
-    margin-top: calc(32 * var(--u));
-    font-size: max(calc(12.4 * var(--u)), 12px);
-    font-weight: 500;
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
     color: var(--accent);
   }
-  .ct-office a:hover {
+  .ct-card a:hover {
     color: var(--ink);
+  }
+
+  .ct-form {
+    justify-self: start;
+    padding: clamp(1.5rem, 3vw, 2.4rem) clamp(1.4rem, 3.2vw, 2.5rem) clamp(1.6rem, 3vw, 2.2rem);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 60px -40px rgb(13 31 45 / 0.35);
+  }
+  .ct-form h2 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    letter-spacing: -0.02em;
+  }
+  .ct-form__sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
   }
   .ct-form__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: calc(27 * var(--u));
-    margin-top: calc(16 * var(--u));
+    gap: 1.6rem 1.7rem;
+    margin-top: 1.8rem;
+  }
+  .ct-form__wide {
+    grid-column: 1 / -1;
   }
   .ct-form label {
     display: block;
   }
   .ct-form label > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #4a5565;
   }
-  .ct-form__wide {
-    grid-column: 1 / -1;
-  }
-  .ct-form input,
-  .ct-form select {
+  .ct-form input:not([type='checkbox']),
+  .ct-form textarea {
     width: 100%;
-    height: max(calc(74.5 * var(--u)), 56px);
-    padding: calc(8 * var(--u)) 0 0;
+    padding: 0.7rem 0 0.75rem;
     border: 0;
-    border-bottom: 2px solid var(--line);
+    border-bottom: 1px solid var(--line);
     border-radius: 0;
     background: transparent;
-    font: 400 max(calc(14.6 * var(--u)), 13px) var(--font-sans);
+    font: 400 0.92rem var(--font-sans);
     color: var(--ink);
     outline: 0;
+    resize: none;
     transition: border-color 0.2s;
   }
-  .ct-form select {
-    appearance: none;
-    -webkit-appearance: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236b7280' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right calc(14 * var(--u)) center no-repeat;
+  .ct-form textarea {
+    min-height: 3.4rem;
   }
-  .ct-form option {
-    color: #111;
-  }
-  .ct-form input::placeholder {
-    color: var(--muted);
+  .ct-form input::placeholder,
+  .ct-form textarea::placeholder {
+    color: #9aa3b0;
     opacity: 1;
   }
   .ct-form input:focus,
-  .ct-form select:focus {
+  .ct-form textarea:focus {
     border-bottom-color: var(--accent);
   }
   .ct-form input:user-invalid {
     border-bottom-color: #e06a6a;
   }
-  /* the dealership tick-box, after the last field and before the button */
+  /* the dealership tick-box, after the last field */
   .ct-deal {
-    display: flex;
+    display: flex !important;
     align-items: center;
     gap: 12px;
-    margin-top: calc(26 * var(--u));
-    font-size: max(calc(14.6 * var(--u)), 13px);
-    font-weight: 500;
-    color: var(--ink);
+    margin-top: 1.4rem;
     cursor: pointer;
   }
-  .ct-form .ct-deal {
-    display: flex;
-  }
-  .ct-form .ct-deal > span {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
+  .ct-deal em {
+    font-style: normal;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink);
   }
   .ct-deal input {
     appearance: none;
@@ -318,6 +386,7 @@ const connect = [
     height: 20px;
     margin: 0;
     border: 1.5px solid #8b9ba6;
+    border-radius: 4px;
     background: #fff center / 12px no-repeat;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
@@ -331,30 +400,32 @@ const connect = [
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-  .ct-form button {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(19 * var(--u));
-    margin-top: calc(39 * var(--u));
-    padding: 0;
-    border: 0;
-    background: none;
-    font-size: max(calc(14.6 * var(--u)), 13px);
-    font-weight: 500;
-    text-transform: uppercase;
-    color: var(--ink);
-    cursor: pointer;
+  .ct-form__note {
+    margin: 1.5rem 0 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--muted);
   }
-  .ct-form i {
-    display: grid;
-    place-items: center;
-    width: max(calc(45 * var(--u)), 42px);
-    height: max(calc(45 * var(--u)), 42px);
-    border-radius: 50%;
+  .ct-form button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0.9rem;
+    padding: 0.95rem 1.4rem;
+    border: 0;
+    border-radius: 6px;
     background: var(--accent);
+    font: 600 0.74rem var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
     transition: background-color 0.25s;
   }
-  .ct-form i svg {
+  .ct-form button svg {
     width: 16px;
     height: 16px;
     fill: none;
@@ -362,82 +433,43 @@ const connect = [
     stroke-width: 1.7;
     transition: transform 0.3s var(--ease-smooth);
   }
-  .ct-form button:hover i {
+  .ct-form button:hover {
     background: #065a85;
   }
   .ct-form button:hover svg {
     transform: translateX(3px);
   }
   .ct-form__ok {
-    margin-top: 1rem;
+    margin: 1rem 0 0;
     font-size: 0.82rem;
     color: #2c6f33;
   }
 
-  /* ---- under 1000px: real pixels, stacked ---- */
-  @container (max-width: 999px) {
-    .ct > * {
-      --u: 1px;
-    }
+  /* ---- tablets and phones: stacked ---- */
+  @media (max-width: 999px) {
     .ct-top {
       grid-template-columns: minmax(0, 1fr);
-      gap: 36px;
-      height: auto;
-      padding: 32px 24px 48px;
-    }
-    .ct-top h1 {
-      font-size: clamp(46px, 12cqw, 80px);
-      line-height: 1.15;
-    }
-    .ct-top__intro p {
-      max-width: 34em;
-      margin-top: 12px;
+      gap: 2rem;
     }
     .ct-top__reach {
       padding-top: 0;
     }
-    .ct-top dl {
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-    }
-    .ct-top dd {
-      margin-top: 4px;
-      font-size: 22px;
-    }
-    .ct-label {
-      margin-top: 28px;
-    }
-    .ct-top ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 32px;
-      margin-top: 10px;
-    }
-    .ct-photo {
-      height: clamp(240px, 56cqw, 428px);
-      object-position: 50% 69%;
-    }
     .ct-bottom {
       grid-template-columns: minmax(0, 1fr);
-      gap: 48px;
-      padding: 48px 24px 56px;
     }
-    .ct-bottom h2 {
-      font-size: 21px;
+    .ct-bottom > *,
+    .ct-visit,
+    .ct-form {
+      justify-self: stretch;
+      max-width: none;
     }
-    .ct-office address {
-      max-width: 30em;
-      margin-top: 16px;
-    }
-    .ct-office a {
-      margin-top: 20px;
+  }
+  @media (max-width: 560px) {
+    .ct-top dl {
+      grid-template-columns: minmax(0, 1fr);
     }
     .ct-form__grid {
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      column-gap: 24px;
-    }
-    .ct-form button {
-      margin-top: 32px;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
