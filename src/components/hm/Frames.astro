@@ -8,9 +8,9 @@ import { frames, frameList } from '../../data/home';
 const renders = import.meta.glob('../../assets/home/range/*.webp', { eager: true, import: 'default' }) as Record<string, any>;
 const render = (n: string) => renders[`../../assets/home/range/${n}.webp`];
 const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
-// the widest frames come first and the narrow ones last, so the row steps down in size from one end to the other
-const ratio = (name: string) => render(name).width / render(name).height;
-const ordered = [...frameList].sort((a, b) => ratio(b.image) - ratio(a.image));
+// the order of the row: the two widest windows are the third screenful at a laptop width, the narrow frames close it
+const order = ['slide-fold', 'inventa-sliding', 'door-sliding', 'casement-windows', 'low-threshold', 'door-casement', 'inventa-casement', 'optima-sliding', 'optima-casement', 'tilt-turn'];
+const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.indexOf(b.image));
 ---
 
 <section class="fr" id="frames" data-fr aria-labelledby="fr-title">
