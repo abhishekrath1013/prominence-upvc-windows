@@ -20,7 +20,6 @@ export interface ProductPage {
   closing: { title: string; sub: string };
 }
 
-const usual: TypeKey[] = ['sliding', 'casement', 'fold', 'fixed'];
 
 const closing = (what: string, system: string) => ({
   title: `Ready to see what ${what} would cost for your home?`,
@@ -42,7 +41,7 @@ export const productPages: Record<string, ProductPage> = {
       photo: true,
     },
     why: { heading: 'Why choose sliding windows', lead: 'Open wide without giving up room to live in, with a smooth, low-effort glide.' },
-    designer: { scene: 'window', start: 'sliding', offer: usual },
+    designer: { scene: 'window', start: 'sliding', offer: ['sliding'] },
     closing: closing('sliding windows', 'sliding window system'),
   },
   'windows/tilt-turn': {
@@ -59,7 +58,7 @@ export const productPages: Record<string, ProductPage> = {
       photo: true,
     },
     why: { heading: 'Why choose Inventa tilt & turn', lead: 'Air you can leave on, and a full opening when you want one.' },
-    designer: { scene: 'window', start: 'tilt', offer: ['sliding', 'casement', 'tilt', 'fixed'] },
+    designer: { scene: 'window', start: 'tilt', offer: ['tilt'] },
     closing: closing('Inventa tilt and turn windows', 'tilt and turn window system'),
   },
   'doors/casement': {
@@ -76,7 +75,7 @@ export const productPages: Record<string, ProductPage> = {
       photo: true,
     },
     why: { heading: 'Why choose Inventa casement doors', lead: 'The most weather-tight door style in the range, built to stay true.' },
-    designer: { scene: 'door', start: 'casement', offer: usual },
+    designer: { scene: 'door', start: 'casement', offer: ['casement'] },
     closing: closing('Inventa casement doors', 'casement door system'),
   },
   'doors/slide-fold': {
@@ -93,7 +92,7 @@ export const productPages: Record<string, ProductPage> = {
       photo: true,
     },
     why: { heading: 'Why choose Inventa slide & fold', lead: 'A full 100% opening, with the weather performance of a casement.' },
-    designer: { scene: 'door', start: 'fold', offer: usual },
+    designer: { scene: 'door', start: 'fold', offer: ['fold'] },
     closing: closing('Inventa slide and fold doors', 'slide and fold door system'),
   },
   'doors/sliding': {
@@ -110,7 +109,7 @@ export const productPages: Record<string, ProductPage> = {
       photo: true,
     },
     why: { heading: 'Why choose Inventa sliding doors', lead: 'Wall-sized openings that a hinged door cannot manage, straight onto the balcony or garden.' },
-    designer: { scene: 'door', start: 'sliding', offer: usual },
+    designer: { scene: 'door', start: 'sliding', offer: ['sliding'] },
     closing: closing('Inventa sliding doors', 'sliding door system'),
   },
 };

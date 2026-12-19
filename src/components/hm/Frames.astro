@@ -8,6 +8,9 @@ import { frames, frameList } from '../../data/home';
 const renders = import.meta.glob('../../assets/home/range/*.webp', { eager: true, import: 'default' }) as Record<string, any>;
 const render = (n: string) => renders[`../../assets/home/range/${n}.webp`];
 const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
+// the widest frames come first and the narrow ones last, so the row steps down in size from one end to the other
+const ratio = (name: string) => render(name).width / render(name).height;
+const ordered = [...frameList].sort((a, b) => ratio(b.image) - ratio(a.image));
 ---
 
 <section class="fr" id="frames" data-fr aria-labelledby="fr-title">
@@ -29,8 +32,8 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
   <div class="fr__scene" data-reveal="up">
     <ul class="fr__track" id="fr-track" data-fr-track data-lenis-prevent-horizontal tabindex="0" aria-label="Products">
       {
-        frameList.map((f) => (
-          <li class="fr__item" data-fr-card={f.group} style={`--ratio:${render(f.image).width / render(f.image).height};--foot:${f.foot}`}>
+        ordered.map((f) => (
+          <li class="fr__item" data-fr-card={f.group} style={`--ratio:${render(f.image).width / render(f.image).height};--foot:${f.foot};--grow:${f.image === 'optima-casement' ? 1.07 : 1}`}>
             <div class="fr__plinth">
               <div class="fr__object">
                 <Image class="fr__real" src={render(f.image)} alt={f.alt} widths={[420, 640, 960]} sizes={sizes} loading="lazy" />
@@ -209,7 +212,7 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
     position: relative;
     /* One height for every door and window, so they all read as the same size; a wide window is simply wider. */
     /* (a screenful that is a little too wide is drawn slightly smaller, by the script's --scale) */
-    --h: calc(var(--plinth) * var(--scale, 1));
+    --h: calc(var(--plinth) * var(--scale, 1) * var(--grow, 1)); /* --grow: this render's frame is smaller than its picture because the sash swings out */
     width: min(94cqw, calc(var(--h) * var(--ratio)));
     aspect-ratio: var(--ratio);
     /* every frame stands on the same floor line: a sash that swings out below its frame drops the picture so the frame, not the sash, meets the floor */
@@ -391,9 +394,12 @@ const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
       const before = pages.at(-2);
       if (last.length === 1 && before && before.length > 2 && total([before.at(-1)!, ...last], smallest) <= room) last.unshift(before.pop()!);
 
+      // every screenful is drawn at the same height: the one the fullest screenful needs, so nothing grows or shrinks as the row moves
+      let scale = 1;
       pages.forEach((page) => {
-        let scale = 1;
         while (scale > smallest && total(page, scale) > room) scale -= 0.01;
+      });
+      pages.forEach((page) => {
         const spare = Math.max(0, room - total(page, scale)) / page.length;
         page.forEach((it, i) => {
           it.style.width = `${column(it, scale) + spare}px`;

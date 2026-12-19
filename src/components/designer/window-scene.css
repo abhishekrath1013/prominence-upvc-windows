@@ -93,6 +93,24 @@
   max-width: none;
   filter: drop-shadow(calc(var(--mm) * 4) calc(var(--mm) * 7) calc(var(--mm) * 6) rgb(0 0 0 / 0.34));
 }
+/* the flush pull of a sliding sash: a satin-metal plate with a recessed finger groove */
+.wn__scene .wn-pull {
+  position: absolute;
+  z-index: 3;
+  border-radius: calc(var(--mm) * 15);
+  background: linear-gradient(90deg, #7c838a 0%, #e4e8eb 30%, #f6f8f9 48%, #b4bbc1 72%, #6b7279 100%);
+  box-shadow: 0 0 0 calc(var(--mm) * 1.5) rgb(0 0 0 / 0.28), calc(var(--mm) * 4) calc(var(--mm) * 7) calc(var(--mm) * 6) rgb(0 0 0 / 0.3);
+}
+.wn__scene .wn-pull__grip {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: 44%;
+  height: 72%;
+  translate: -50% 0;
+  border-radius: calc(var(--mm) * 7);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.22) 55%, rgb(255 255 255 / 0.45));
+}
 /* the lever of a tilt-and-turn handle turns about its boss */
 .wn__scene .wn-lever {
   transform-origin: 50.4% 39.84%;

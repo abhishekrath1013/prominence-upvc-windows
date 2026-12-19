@@ -99,7 +99,7 @@ const finishes = await Promise.all(
 );
 ---
 
-<section class={`cwd${door ? ' cwd--door' : ''}`} aria-labelledby="cwd-title">
+<section class={`cwd${door ? ' cwd--door' : ''}${offer.length < 2 ? ' cwd--solo' : ''}`} aria-labelledby="cwd-title">
   <div class="cw" data-cw data-cw-scene={scene} data-cw-start={start} data-cw-handle={handle.src} data-cw-plate={handlePlate.src} data-cw-lever={handleLever.src} style={`--unit-w:${place.width.toFixed(1)};--unit-l:${place.left.toFixed(1)};--unit-base:${place.base}`}>
     <header class="cw__head">
       <p class="cw__eyebrow">{eyebrow}</p>
@@ -364,6 +364,11 @@ const finishes = await Promise.all(
   }
 
   /* type: a segmented control with a dark capsule that slides to the choice */
+  /* a page that is about one kind of window or door shows only that one: no type switch to choose from */
+  .cwd--solo .cw__cap--type,
+  .cwd--solo .cw-seg {
+    display: none;
+  }
   .cw__cap--type {
     margin-top: calc(13 * var(--p)) !important;
   }

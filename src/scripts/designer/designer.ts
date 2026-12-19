@@ -122,6 +122,14 @@ function handle(parent: Element, art: Fittings, part: keyof Fittings, x: number,
   return img;
 }
 
+/** a sliding sash's flush pull: a slim satin-metal plate set into the stile with a finger groove, as on a real sliding window (not a casement lever) */
+function pull(parent: Element, x: number, y: number) {
+  const plate = el(parent, "div", "wn-pull");
+  Object.assign(plate.style, { left: mm(x - 15), top: mm(y - 110), width: mm(30), height: mm(220) });
+  el(plate, "span", "wn-pull__grip");
+  return plate;
+}
+
 /** an opening sash: glass, gasket and the uPVC profile around them */
 function sash(parent: Element, paints: Paint[], x: number, y: number, w: number, h: number, s: number) {
   const g = box(parent, "wn-sash", x, y, w, h);
@@ -205,9 +213,9 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
       if (travel[i]) s.classList.add("wn-sash--front", ...(travel[i] > 0 ? ["wn-sash--rightward"] : []));
     });
     if (parted) {
-      handle(shutters[half - 1], art, "handle", sw - f.sash / 2, grip);
-      handle(shutters[half], art, "handle", f.sash / 2, grip);
-    } else handle(shutters[n - 1], art, "handle", f.sash / 2, grip);
+      pull(shutters[half - 1], sw - f.sash / 2, grip);
+      pull(shutters[half], f.sash / 2, grip);
+    } else pull(shutters[n - 1], f.sash / 2, grip);
     return {
       ...base,
       update: (open) => shutters.forEach((s, i) => travel[i] && (s.style.transform = `translateX(${mm(open * travel[i] * run)})`)),
