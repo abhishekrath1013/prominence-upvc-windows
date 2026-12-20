@@ -159,14 +159,19 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
   }
 
   .fr__track {
-    --gutter: clamp(3.5rem, 4.5vw, 5rem); /* room for the arrows */
+    --gutter: clamp(3.25rem, 3.6vw, 4.5rem); /* room for the arrows; the row itself runs edge to edge */
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: max-content;
     margin: 0 auto;
     padding: 0 0 clamp(1.75rem, 5svh, 3.25rem);
-    width: calc(100% - 2 * var(--gutter));
+    width: 100%;
     max-width: 2400px;
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    /* the next screenful fades out in the gutters instead of being cut off by a hard line */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--gutter) * 0.7), #000 calc(100% - var(--gutter) * 0.7), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--gutter) * 0.7), #000 calc(100% - var(--gutter) * 0.7), transparent 100%);
     list-style: none;
     overflow-x: auto;
     overflow-y: hidden;
@@ -363,14 +368,16 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
     // Pages of whole products: each screenful fills the row exactly. A phone shows one product per screen already.
     const phone = matchMedia('(max-width: 640px)');
     let laidOut = '';
+    // the row runs edge to edge; the gutters on either side are padding, so the products sit between the arrows
+    const gutter = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
     const layout = (force = false) => {
-      const room = track.clientWidth;
+      const room = track.clientWidth - 2 * gutter();
       const plinth = root.querySelector<HTMLElement>('[data-fr-card]:not([hidden]) .fr__plinth')?.offsetHeight ?? 0;
       const key = `${room}x${plinth}x${phone.matches}`;
       if (!force && key === laidOut) return;
       laidOut = key;
       items.forEach((it) => {
-        it.style.width = it.style.scrollSnapAlign = '';
+        it.style.width = it.style.scrollSnapAlign = it.style.paddingLeft = it.style.paddingRight = '';
         it.style.removeProperty('--scale');
       });
       const shown = items.filter((it) => !it.hidden);
@@ -400,9 +407,16 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
         while (scale > smallest && total(page, scale) > room) scale -= 0.01;
       });
       pages.forEach((page) => {
-        const spare = Math.max(0, room - total(page, scale)) / page.length;
+        // the gaps stay modest: a screenful with room to spare is centred between the arrows rather than pulled apart
+        const left = Math.max(0, room - total(page, scale));
+        const spare = Math.min(left / page.length, 1.5 * rem);
+        const edge = Math.max(0, left - spare * page.length) / 2;
         page.forEach((it, i) => {
-          it.style.width = `${column(it, scale) + spare}px`;
+          const first = i === 0;
+          const end = i === page.length - 1;
+          it.style.width = `${column(it, scale) + spare + (first ? edge : 0) + (end ? edge : 0)}px`;
+          it.style.paddingLeft = first && edge ? `${edge}px` : '';
+          it.style.paddingRight = end && edge ? `${edge}px` : '';
           it.style.setProperty('--scale', scale.toFixed(2));
           it.style.scrollSnapAlign = i ? 'none' : 'start';
         });
@@ -411,7 +425,7 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
 
     const sync = () => {
       const shown = items.filter((it) => !it.hidden);
-      track.classList.toggle('is-few', shown.reduce((sum, it) => sum + it.offsetWidth, 0) <= track.clientWidth + 2);
+      track.classList.toggle('is-few', shown.reduce((sum, it) => sum + it.offsetWidth, 0) <= track.clientWidth - 2 * gutter() + 2);
       const room = track.scrollWidth - track.clientWidth;
       arrows.forEach((a) => {
         a.hidden = room < 4;
@@ -425,7 +439,7 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
         // move to the left edge of the next (or previous) screenful
         const dir = Number(a.dataset.frStep);
         const base = track.getBoundingClientRect().left - track.scrollLeft;
-        const lefts = items.filter((it) => !it.hidden && it.style.scrollSnapAlign !== 'none').map((it) => it.getBoundingClientRect().left - base);
+        const lefts = items.filter((it) => !it.hidden && it.style.scrollSnapAlign !== 'none').map((it) => it.getBoundingClientRect().left - base - gutter());
         const target = dir > 0 ? lefts.find((l) => l > track.scrollLeft + 4) : [...lefts].reverse().find((l) => l < track.scrollLeft - 4);
         track.scrollTo({ left: target ?? (dir > 0 ? track.scrollWidth : 0), behavior: still ? 'auto' : 'smooth' });
       })
