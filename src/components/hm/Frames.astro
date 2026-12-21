@@ -390,16 +390,29 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
       if (total(shown, 1) <= room) return; // everything fits: left as it is, centred
 
       const smallest = 0.82; // how far a screenful may be drawn down to take one more product
-      const pages: HTMLElement[][] = [];
-      shown.forEach((it) => {
-        const page = pages.at(-1);
-        if (page && total([...page, it], smallest) <= room) page.push(it);
-        else pages.push([it]);
-      });
-      // no product stranded alone on the last screen
-      const last = pages.at(-1)!;
-      const before = pages.at(-2);
-      if (last.length === 1 && before && before.length > 2 && total([before.at(-1)!, ...last], smallest) <= room) last.unshift(before.pop()!);
+      // fill screenfuls in order, none wider than `cap`
+      const pack = (cap: number) => {
+        const out: HTMLElement[][] = [];
+        shown.forEach((it) => {
+          const page = out.at(-1);
+          if (page && total([...page, it], smallest) <= cap) page.push(it);
+          else out.push([it]);
+        });
+        return out;
+      };
+      let pages = pack(room);
+      // Spread the products evenly over those screenfuls instead of packing the first ones full: otherwise the last screen is left
+      // with a couple of products on their own in a wide, empty room. The narrowest cap that still needs no extra screen does it.
+      if (pages.length > 1) {
+        let lo = Math.max(...shown.map((it) => column(it, smallest)));
+        let hi = room;
+        for (let i = 0; i < 24; i++) {
+          const mid = (lo + hi) / 2;
+          if (pack(mid).length <= pages.length) hi = mid;
+          else lo = mid;
+        }
+        pages = pack(hi);
+      }
 
       // every screenful is drawn at the same height: the one the fullest screenful needs, so nothing grows or shrinks as the row moves
       let scale = 1;
@@ -407,9 +420,9 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
         while (scale > smallest && total(page, scale) > room) scale -= 0.01;
       });
       pages.forEach((page) => {
-        // the gaps stay modest: a screenful with room to spare is centred between the arrows rather than pulled apart
+        // a screenful with room to spare opens its gaps up to a point (so a wide screen is not left with empty sides), then is centred between the arrows
         const left = Math.max(0, room - total(page, scale));
-        const spare = Math.min(left / page.length, 1.5 * rem);
+        const spare = Math.min(left / page.length, 5 * rem);
         const edge = Math.max(0, left - spare * page.length) / 2;
         page.forEach((it, i) => {
           const first = i === 0;

@@ -34,7 +34,7 @@ const shot = (n: string) => shots[`../../assets/home/infra/${n}.jpg`];
               </h3>
               <p>{c.text}</p>
             </div>
-            <Image src={shot(c.photo)} alt={c.alt} widths={[420, 640, 927, 1400]} sizes="(max-width: 700px) 90vw, (max-width: 1023px) 45vw, 400px" loading="lazy" />
+            <Image src={shot(c.photo)} alt={c.alt} widths={[420, 640, 927, 1400]} sizes="(max-width: 700px) 90vw, (max-width: 1023px) 45vw, (max-width: 1500px) 400px, 28vw" loading="lazy" />
           </li>
         ))
       }
@@ -52,9 +52,10 @@ const shot = (n: string) => shots[`../../assets/home/infra/${n}.jpg`];
   }
   .hi__inner {
     display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    column-gap: clamp(2rem, 3.6vw, 3.25rem);
-    max-width: 1200px;
+    /* the block grows with the screen (1200px on a laptop up to 1760px on a big monitor) instead of leaving wide empty sides */
+    grid-template-columns: minmax(0, clamp(20rem, 20vw, 28rem)) minmax(0, 1fr);
+    column-gap: clamp(2rem, 3.6vw, 4.5rem);
+    max-width: clamp(1200px, 78vw, 1760px);
     margin-inline: auto;
   }
   .hi__intro {
@@ -108,7 +109,7 @@ const shot = (n: string) => shots[`../../assets/home/infra/${n}.jpg`];
   .hi__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: clamp(1.5rem, 1.6vw, 2.25rem);
     margin: 0;
     padding: 0;
     list-style: none;
