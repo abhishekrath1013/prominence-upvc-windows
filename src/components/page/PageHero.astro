@@ -401,37 +401,6 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     }
   }
 
-  /* ---- wider than 1600px: the hero stays the size it is at 1600px, centred, and the photograph is not scaled up any further ---- */
-  @media (min-width: 1601px) {
-    .ph {
-      --ph-side: calc((100vw - 1600px) / 2 + 5rem);
-    }
-    .ph__backdrop {
-      inset-inline: calc((100% - 1600px) / 2);
-    }
-    .ph--split .ph__backdrop {
-      left: calc(50% - 96px);
-    }
-    .ph--whole {
-      min-height: max(36rem, 837px);
-    }
-    .ph--whole.ph--fit {
-      min-height: calc(631px + 112px);
-    }
-    .ph--fit .ph__sub {
-      max-width: 24rem;
-    }
-    .ph--whole .ph__grid {
-      padding-block: 16px 2rem;
-    }
-    .ph--whole .ph__copy {
-      max-width: 448px;
-    }
-    .ph--whole h1.ph__title {
-      font-size: 3.9rem;
-    }
-  }
-
   /* ---- tablets and phones: the words, then the photograph ---- */
   @media (max-width: 900px) {
     .ph {
