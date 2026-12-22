@@ -50,7 +50,7 @@ interface Props {
 const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, split = false, whole = false, fit = false, facts = [], stats = [] } = Astro.props;
 ---
 
-<section class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${fit ? ' ph--fit' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
+<section style={bg ? `--ph-ar:${bg.width / bg.height}` : undefined} class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${fit ? ' ph--fit' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
   {
     bg && (
       <div class="ph__backdrop" aria-hidden={bgAlt ? undefined : 'true'}>
@@ -133,12 +133,6 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform-origin: 80% 50%;
-    animation: ph-drift 14s ease-out both;
-  }
-  @keyframes ph-drift {
-    from { transform: scale(1.06); }
-    to { transform: scale(1); }
   }
   /* a soft veil of warm light behind the words */
   .ph__wash {
@@ -338,21 +332,20 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
   }
 
   /* ---- a photograph shown whole: its own plain wall carries the words, so they keep narrow and need little veil ---- */
-  @media (min-width: 1151px) {
+  @media (min-width: 1360px) {
+    /* the hero is exactly as tall as the photograph is at the screen's width (--ph-ar is the photograph's own width / height), so at any
+       size nothing is cropped; the 75px is the menu bar, which the photograph starts under */
     .ph--whole {
-      min-height: max(36rem, 52.34vw);
-    }
-    /* a photograph composed across its whole width: the hero is exactly as tall as the photograph, so nothing is cropped */
-    .ph--whole.ph--fit {
-      min-height: calc(39.46vw + 112px);
+      min-height: calc(100vw / var(--ph-ar, 2.53) + 75px);
     }
     /* the words stop before the first product in the photograph */
     .ph--fit .ph__sub {
       max-width: min(33rem, 24vw);
     }
     /* the photograph starts under the menu bar and takes the rest of the hero, as in the design */
+    /* the hero starts behind the 36px contact strip, so 75px puts the photograph right under the menu bar with no band of page colour above it */
     .ph--whole .ph__backdrop {
-      top: 112px;
+      top: 75px;
     }
     .ph--whole .ph__wash {
       background: linear-gradient(90deg, rgb(250 244 236 / 0.45) 0%, rgb(250 244 236 / 0.2) 28%, rgb(250 244 236 / 0) 42%);
@@ -376,8 +369,8 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     }
   }
 
-  /* on a narrower screen that wall is too small for the words, so they sit above the photograph instead */
-  @media (min-width: 901px) and (max-width: 1150px) {
+  /* on a narrower screen that wall is too small for the words, so they sit above the photograph instead and it is shown in full */
+  @media (min-width: 901px) and (max-width: 1359px) {
     .ph--whole {
       min-height: 0;
     }
@@ -393,7 +386,7 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
       z-index: 0;
       order: 2;
       margin-inline: calc(-1 * var(--ph-side));
-      aspect-ratio: 1326 / 584;
+      aspect-ratio: var(--ph-ar, 2.53);
       width: calc(100% + 2 * var(--ph-side));
     }
     .ph--whole .ph__wash {
@@ -428,6 +421,11 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     .ph--veil .ph__wash {
       background: linear-gradient(180deg, #f5ede2 0%, rgb(245 237 226 / 0) 18%);
     }
+    /* a photograph shown whole keeps its own shape on a phone too, so none of it is cut off */
+    .ph--whole .ph__backdrop {
+      aspect-ratio: var(--ph-ar, 2.53);
+      max-height: none;
+    }
     .ph__stats {
       order: 3;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -435,9 +433,4 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ph__bg {
-      animation: none;
-    }
-  }
 </style>
