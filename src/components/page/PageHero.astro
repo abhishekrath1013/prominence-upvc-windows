@@ -41,16 +41,18 @@ interface Props {
   whole?: boolean;
   /** with `whole`: the hero takes the photograph's own shape (2.53 : 1) instead of 1326 x 694, so a photograph that fills its full width is never cropped */
   fit?: boolean;
+  /** with `whole`, on a phone: the picture is a row of products across its full width, so it is shown in full rather than framed on one subject */
+  across?: boolean;
   /** short facts listed under the buttons */
   facts?: string[];
   /** big numbers shown as cards along the bottom of the banner */
   stats?: Stat[];
 }
 
-const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, split = false, whole = false, fit = false, facts = [], stats = [] } = Astro.props;
+const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, split = false, whole = false, fit = false, across = false, facts = [], stats = [] } = Astro.props;
 ---
 
-<section style={bg ? `--ph-ar:${bg.width / bg.height}` : undefined} class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${fit ? ' ph--fit' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
+<section style={bg ? `--ph-ar:${bg.width / bg.height}` : undefined} class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${fit ? ' ph--fit' : ''}${across ? ' ph--across' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
   {
     bg && (
       <div class="ph__backdrop" aria-hidden={bgAlt ? undefined : 'true'}>
@@ -390,7 +392,7 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
       width: calc(100% + 2 * var(--ph-side));
     }
     .ph--whole .ph__wash {
-      background: linear-gradient(180deg, #f5ede2 0%, rgb(245 237 226 / 0) 18%);
+      display: none;
     }
   }
 
@@ -398,7 +400,8 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
   @media (max-width: 900px) {
     .ph {
       min-height: 0;
-      padding-top: calc(108px + 1rem);
+      /* the hero starts behind the 36px contact strip, so only the menu bar (72px) is to be cleared */
+      padding-top: calc(72px + 1.25rem);
     }
     .ph__grid {
       padding-block: 0.5rem 2rem;
@@ -417,14 +420,29 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
       max-height: 70svh;
       width: calc(100% + 2 * var(--ph-side));
     }
+    /* with a photograph, the photograph comes first, right under the menu bar, and the words follow it */
+    .ph--bg {
+      padding-top: 72px;
+    }
+    .ph--bg .ph__backdrop {
+      order: -1;
+    }
+    .ph--bg .ph__grid {
+      padding-block: 1.5rem 2rem;
+    }
+    /* the photograph has a clean edge: no fade or veil over it */
     .ph__wash,
     .ph--veil .ph__wash {
-      background: linear-gradient(180deg, #f5ede2 0%, rgb(245 237 226 / 0) 18%);
+      display: none;
     }
-    /* a photograph shown whole keeps its own shape on a phone too, so none of it is cut off */
+    /* a photograph shown whole is framed on its subject (the window or door), so the subject is never cut off and is large enough to see */
     .ph--whole .ph__backdrop {
-      aspect-ratio: var(--ph-ar, 2.53);
+      aspect-ratio: 3 / 2;
       max-height: none;
+    }
+    /* a row of products across the whole picture has no one subject to frame, so it keeps its own shape */
+    .ph--across .ph__backdrop {
+      aspect-ratio: var(--ph-ar, 2.53);
     }
     .ph__stats {
       order: 3;

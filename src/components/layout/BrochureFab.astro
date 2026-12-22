@@ -26,7 +26,7 @@ const files = [
 ---
 
 <div
-  class="fixed bottom-[88px] right-4 z-[45] flex flex-col items-end gap-3 sm:right-6 lg:bottom-6"
+  class="fixed bottom-[88px] right-4 z-[45] flex flex-col items-end gap-3 transition-[opacity,transform] duration-300 max-lg:data-[away]:pointer-events-none max-lg:data-[away]:translate-y-3 max-lg:data-[away]:opacity-0 sm:right-6 lg:bottom-6"
   data-brochure-fab
 >
   <div
@@ -79,6 +79,27 @@ const files = [
   const root = document.querySelector<HTMLElement>('[data-brochure-fab]');
   const trigger = root?.querySelector<HTMLButtonElement>('[data-fab-trigger]');
   const panel = root?.querySelector<HTMLElement>('[data-fab-panel]');
+
+  /* on a phone or tablet, the first screen is the page itself: the button comes in once the visitor has scrolled past it,
+     so it never sits over a headline, a photograph or a call to action */
+  if (root) {
+    /* it also steps aside while a form or the footer is on screen, so it never covers a field, a submit button or the contact details */
+    const covering = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? covering.add(e.target) : covering.delete(e.target)));
+      away();
+    });
+    document.querySelectorAll('footer, form').forEach((el) => io.observe(el));
+
+    function away() {
+      const early = scrollY < innerHeight * 0.85;
+      const open = !!root!.querySelector('[data-open]');
+      root!.toggleAttribute('data-away', (early || covering.size > 0) && !open);
+    }
+    away();
+    addEventListener('scroll', away, { passive: true });
+    addEventListener('resize', away);
+  }
 
   if (root && trigger && panel) {
     const set = (open: boolean) => {
