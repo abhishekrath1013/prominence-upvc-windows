@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { drawEdge, drawRing, HANDLE, type Finish, type RingPaint } from "./upvc-finish";
+import { drawEdge, drawRing, HANDLE, HANDLE_TILT, type Finish, type RingPaint } from "./upvc-finish";
 
 /* ==========================================================================
    The opening sashes of the designer's window, drawn as solid bodies.
@@ -75,7 +75,7 @@ const PERSP = 3600;
 /** depth of a sash profile */
 const DEPTH = 70;
 /** how far above the middle of the handle its lever turns, as a share of the handle's height */
-export const LEVER_RISE = 0.1016;
+export const LEVER_RISE = 0.018;
 /** how far behind the sash face the glass sits */
 const GLASS = 24;
 const JAMB = 92;
@@ -294,14 +294,15 @@ export function createOpenLeaves(handleSrc: string, plateSrc: string, leverSrc: 
     let lever: THREE.Mesh | undefined;
     if (spec.handle) {
       const { x, y } = spec.handle;
-      const grip = wear(new THREE.PlaneGeometry(HANDLE.w, HANDLE.h), spec.lever ? "plate" : "handle");
+      const size = spec.lever ? HANDLE_TILT : HANDLE;
+      const grip = wear(new THREE.PlaneGeometry(size.w, size.h), spec.lever ? "plate" : "handle");
       grip.position.set(x0 + x, -y, 12);
       grip.renderOrder = 2;
       group.add(grip);
       if (spec.lever) {
         // the lever turns about its own boss, a little above the middle of the plate
-        const rise = HANDLE.h * LEVER_RISE;
-        const plane = new THREE.PlaneGeometry(HANDLE.w, HANDLE.h);
+        const rise = size.h * LEVER_RISE;
+        const plane = new THREE.PlaneGeometry(size.w, size.h);
         plane.translate(0, -rise, 0);
         lever = wear(plane, "lever");
         lever.position.set(x0 + x, -y + rise, 20);

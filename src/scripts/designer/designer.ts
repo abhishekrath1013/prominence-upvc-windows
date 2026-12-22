@@ -13,7 +13,7 @@
    ========================================================================== */
 
 import type { OpenLeaves, SolidSpec, LeafSpec, Widths } from "./open-leaves";
-import { drawRing, HANDLE, type Finish, type Part, type RingPaint } from "./upvc-finish";
+import { drawRing, HANDLE, HANDLE_TILT, PULL, type Finish, type Part, type RingPaint } from "./upvc-finish";
 import { layouts, placeUnit, PROFILE_WIDTH, type Layout, type SceneKey, type TypeKey } from "../../data/windowTypes";
 
 /** viewer distance used for the perspective of opening sashes */
@@ -50,6 +50,7 @@ interface Fittings {
   handle: string;
   plate: string;
   lever: string;
+  pull: string;
 }
 
 /** the profile faces that go with a visible frame width; a door's sash is a heavier section */
@@ -102,8 +103,8 @@ async function coat(src: string, colour: string) {
   const d = pixels.data;
   for (let i = 0; i < d.length; i += 4) {
     const light = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const shade = light / 185; // a little brighter than the frame, so the handle still stands out on it
-    const gleam = Math.max(0, light - 190) * 0.55;
+    const shade = light / 228; // the frame's own colour, with the handle's own light and shade (the photographs are white, about 228 on the flat)
+    const gleam = Math.max(0, light - 232) * 0.9;
     d[i] = r * shade + gleam;
     d[i + 1] = g * shade + gleam;
     d[i + 2] = b * shade + gleam;
@@ -118,16 +119,19 @@ function handle(parent: Element, art: Fittings, part: keyof Fittings, x: number,
   img.dataset.fitting = part; // so that a change of finish can swap it
   img.src = art[part];
   img.alt = "";
-  Object.assign(img.style, { left: mm(x - HANDLE.w / 2), top: mm(y - HANDLE.h / 2), width: mm(HANDLE.w), height: mm(HANDLE.h) });
+  const size = part === "handle" ? HANDLE : HANDLE_TILT;
+  Object.assign(img.style, { left: mm(x - size.w / 2), top: mm(y - size.h / 2), width: mm(size.w), height: mm(size.h) });
   return img;
 }
 
-/** a sliding sash's flush pull: a slim satin-metal plate set into the stile with a finger groove, as on a real sliding window (not a casement lever) */
-function pull(parent: Element, x: number, y: number) {
-  const plate = el(parent, "div", "wn-pull");
-  Object.assign(plate.style, { left: mm(x - 15), top: mm(y - 110), width: mm(30), height: mm(220) });
-  el(plate, "span", "wn-pull__grip");
-  return plate;
+/** a sliding sash's flush pull: a slim plate set into the stile with a recessed finger grip, as on a real sliding window (not a casement lever) */
+function pull(parent: Element, art: Fittings, x: number, y: number) {
+  const img = el(parent, "img", "wn-handle wn-pull");
+  img.dataset.fitting = "pull"; // so that a change of finish can swap it
+  img.src = art.pull;
+  img.alt = "";
+  Object.assign(img.style, { left: mm(x - PULL.w / 2), top: mm(y - PULL.h / 2), width: mm(PULL.w), height: mm(PULL.h) });
+  return img;
 }
 
 /** an opening sash: glass, gasket and the uPVC profile around them */
@@ -213,9 +217,9 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
       if (travel[i]) s.classList.add("wn-sash--front", ...(travel[i] > 0 ? ["wn-sash--rightward"] : []));
     });
     if (parted) {
-      pull(shutters[half - 1], sw - f.sash / 2, grip);
-      pull(shutters[half], f.sash / 2, grip);
-    } else pull(shutters[n - 1], f.sash / 2, grip);
+      pull(shutters[half - 1], art, sw - f.sash / 2, grip);
+      pull(shutters[half], art, f.sash / 2, grip);
+    } else pull(shutters[n - 1], art, f.sash / 2, grip);
     return {
       ...base,
       update: (open) => shutters.forEach((s, i) => travel[i] && (s.style.transform = `translateX(${mm(open * travel[i] * run)})`)),
@@ -340,14 +344,14 @@ export function mountDesigner(root: HTMLElement) {
   const layer = wall.querySelector<HTMLElement>("[data-wn-windows]")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /** the handles as photographed (white), and those in use: they are coated to match the finish */
-  const bare: Fittings = { handle: root.dataset.cwHandle!, plate: root.dataset.cwPlate!, lever: root.dataset.cwLever! };
+  const bare: Fittings = { handle: root.dataset.cwHandle!, plate: root.dataset.cwPlate!, lever: root.dataset.cwLever!, pull: root.dataset.cwPull! };
   let art = bare;
   const coats = new Map<string, Promise<Fittings>>();
   function fittingsIn(f: Finish) {
     let set = coats.get(f.colour);
     if (!set) {
-      set = Promise.all([coat(bare.handle, f.colour), coat(bare.plate, f.colour), coat(bare.lever, f.colour)]).then(
-        ([handle, plate, lever]) => ({ handle, plate, lever })
+      set = Promise.all([coat(bare.handle, f.colour), coat(bare.plate, f.colour), coat(bare.lever, f.colour), coat(bare.pull, f.colour)]).then(
+        ([handle, plate, lever, pull]) => ({ handle, plate, lever, pull })
       );
       coats.set(f.colour, set);
     }

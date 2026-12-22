@@ -88,32 +88,20 @@
   background: linear-gradient(147deg, rgb(255 255 255 / 0.2) 0, rgb(255 255 255 / 0.09) 19%, rgb(255 255 255 / 0.04) 27%, transparent 30%);
 }
 
-/* fittings: the photographed handle, and slim hinge caps in the colour of the profile */
+/* fittings: the photographed handle, set on the frame with a close, soft contact shadow, and slim hinge caps in the colour of the profile */
 .wn__scene .wn-handle {
   max-width: none;
-  filter: drop-shadow(calc(var(--mm) * 4) calc(var(--mm) * 7) calc(var(--mm) * 6) rgb(0 0 0 / 0.34));
+  filter: drop-shadow(calc(var(--mm) * 1.2) calc(var(--mm) * 2.2) calc(var(--mm) * 1.6) rgb(0 0 0 / 0.3));
 }
-/* the flush pull of a sliding sash: a satin-metal plate with a recessed finger groove */
+/* the flush pull of a sliding sash sits in the stile, so its shadow is tighter still */
 .wn__scene .wn-pull {
   position: absolute;
   z-index: 3;
-  border-radius: calc(var(--mm) * 15);
-  background: linear-gradient(90deg, #7c838a 0%, #e4e8eb 30%, #f6f8f9 48%, #b4bbc1 72%, #6b7279 100%);
-  box-shadow: 0 0 0 calc(var(--mm) * 1.5) rgb(0 0 0 / 0.28), calc(var(--mm) * 4) calc(var(--mm) * 7) calc(var(--mm) * 6) rgb(0 0 0 / 0.3);
-}
-.wn__scene .wn-pull__grip {
-  position: absolute;
-  left: 50%;
-  top: 14%;
-  width: 44%;
-  height: 72%;
-  translate: -50% 0;
-  border-radius: calc(var(--mm) * 7);
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.22) 55%, rgb(255 255 255 / 0.45));
+  filter: drop-shadow(calc(var(--mm) * 0.6) calc(var(--mm) * 1.2) calc(var(--mm) * 1) rgb(0 0 0 / 0.26));
 }
 /* the lever of a tilt-and-turn handle turns about its boss */
 .wn__scene .wn-lever {
-  transform-origin: 50.4% 39.84%;
+  transform-origin: 50.29% 48.2%;
 }
 .wn-hinge {
   border-radius: calc(var(--mm) * 6);

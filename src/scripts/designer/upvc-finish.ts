@@ -37,7 +37,11 @@ const PROFILE: Record<Part, { from: number; band: number }> = {
 };
 
 /** the handle's size on the window (mm), in the proportions of its photograph */
-export const HANDLE = { w: 36, h: 200 } as const;
+export const HANDLE = { w: 46, h: 170 } as const;
+/** a tilt-and-turn handle's plate and lever (mm): the plate is long, so a lever turned up still sits on it */
+export const HANDLE_TILT = { w: 40, h: 195 } as const;
+/** the flush pull of a sliding sash (mm), in the proportions of its photograph */
+export const PULL = { w: 34, h: 170 } as const;
 
 /** Paints one mitred ring of profile. The context's units are millimetres, its origin the ring's top left corner. */
 export function paintRing(c: CanvasRenderingContext2D, ring: RingPaint, finish: Finish) {

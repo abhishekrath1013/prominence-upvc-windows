@@ -21,6 +21,7 @@ import sofa from '../../assets/designer/sofa.png';
 import handle from '../../assets/designer/handle.webp';
 import handlePlate from '../../assets/designer/handle-plate.webp';
 import handleLever from '../../assets/designer/handle-lever.webp';
+import handlePull from '../../assets/designer/handle-pull.webp';
 import { resolveImage } from '../../data/images';
 import { types, layouts, layoutLabel, placeUnit, finishIds, START_FINISH, type Layout, type SceneKey, type TypeKey } from '../../data/windowTypes';
 
@@ -100,7 +101,7 @@ const finishes = await Promise.all(
 ---
 
 <section class={`cwd${door ? ' cwd--door' : ''}${offer.length < 2 ? ' cwd--solo' : ''}`} aria-labelledby="cwd-title">
-  <div class="cw" data-cw data-cw-scene={scene} data-cw-start={start} data-cw-handle={handle.src} data-cw-plate={handlePlate.src} data-cw-lever={handleLever.src} style={`--unit-w:${place.width.toFixed(1)};--unit-l:${place.left.toFixed(1)};--unit-base:${place.base}`}>
+  <div class="cw" data-cw data-cw-scene={scene} data-cw-start={start} data-cw-handle={handle.src} data-cw-plate={handlePlate.src} data-cw-lever={handleLever.src} data-cw-pull={handlePull.src} style={`--unit-w:${place.width.toFixed(1)};--unit-l:${place.left.toFixed(1)};--unit-base:${place.base}`}>
     <header class="cw__head">
       <p class="cw__eyebrow">{eyebrow}</p>
       <h2 id="cwd-title">{title}</h2>
