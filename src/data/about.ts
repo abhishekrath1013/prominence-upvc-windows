@@ -16,9 +16,9 @@ import { contact } from './brand';
 
 export const stats = [
   { value: '22,000 MT', label: 'Annual capacity', text: 'Ultra-modern extrusion lines built for scale and precision.' },
-  { value: '25,000', plus: true, unit: 'hrs', label: 'Weather testing', text: 'Validated under extreme UV and tropical thermal cycles.' },
-  { value: '100%', label: 'Lead-free profiles', text: 'Tropical formulation exceeding EN12608-1:2016 standards.' },
-  { value: '2M meters', label: 'Tool warranty', text: 'Dies and calibrators machined from DIN 1.2316 tool steel.' },
+  { value: '25,000', plus: true, unit: 'hrs', label: 'Weather testing', text: 'Validated under extreme UV and severe climatic conditions.' },
+  { value: '100%', label: 'Lead-free profiles', text: 'Developed with advanced tropical formulations using lead-free stabilisation technology.' },
+  { value: '2M meters', label: 'Tool warranty', text: 'Dies and calibrators manufactured from European-grade DIN 1.2316 tool steel.' },
 ];
 
 export const principles = [
