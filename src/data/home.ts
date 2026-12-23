@@ -38,9 +38,10 @@ export const trusted = {
   lead: 'trusted by',
   count: '700+',
   who: 'Fabricators',
+  // the second line of the claim, from the client's change list
+  also: { count: '530+', who: 'Channel Partners' },
   logosLabel: 'Accreditations, certifications and memberships',
   logos: [
-    { file: 'bsi', name: 'BSI, United Kingdom', height: 56 },
     { file: 'skz', name: 'SKZ, Germany', height: 56 },
     { file: 'ift', name: 'ift Rosenheim', height: 66 },
     { file: 'astm', name: 'ASTM International', height: 68 },
@@ -275,9 +276,7 @@ export const craft = {
 /* ---------------------------------- 5 · the 20-year lockup (replaces "21-day") */
 export const warranty = {
   lead: [
-    'Twenty years is a test result, not a slogan. ',
-    'After 25,000 hours of accelerated weathering, colour change measured ΔE 1.6 against a European limit of 5. ',
-    'Tested by independent labs in Germany and the UK.',
+    'Validated through 25,000 hours of accelerated weathering testing at SKZ Germany, with a measured colour change of just ΔE 1.6, well within the European standards-specified limit of ΔE 5.',
   ],
   // The brochure states the warranty is "against colour degradation"; the terms are not published yet.
   // CONFIRM: what is covered, who honours it, transferability, how to claim.
@@ -463,20 +462,6 @@ export const lab = {
       icon: 'sun',
     },
     {
-      title: ['Impact', 'Strength'],
-      big: '3.7×',
-      text: 'The EN 12608 minimum for Charpy impact strength, so profiles resist knocks in fabrication, transport and use.',
-      lab: 'SKZ · BSI',
-      icon: 'hit',
-    },
-    {
-      title: ['Weld', 'Strength'],
-      big: '25.32 MPa',
-      text: 'Individual specimen result against a 20 MPa minimum, so corners stay put.',
-      lab: 'BSI UK',
-      icon: 'weld',
-    },
-    {
       title: ['Lead', 'Free'],
       big: 'Not detected',
       text: 'Calcium-zinc stabilisers instead of lead. Tested against RoHS Directive 2011/65/EU.',
@@ -545,3 +530,19 @@ export const cta = {
     submit: 'Request a callback',
   },
 };
+
+/* ------------------------------------------ the colour options under Windows and Doors */
+// "Colors that captivate", the ten finishes of the laminates brochure, in the order of the client's change list.
+// file: a name in assets/home/finishes
+export const colourOptions = [
+  { file: 'mahogany', name: 'Mahogany' },
+  { file: 'dark-oak', name: 'Dark Oak' },
+  { file: 'woodec-oak-malt', name: 'Woodec Oak Malt' },
+  { file: 'anthracite-grey', name: 'Anthracite Grey' },
+  { file: 'golden-oak', name: 'Golden Oak' },
+  { file: 'black-smooth-2', name: 'Black Smooth 2' },
+  { file: 'anthracite-grey-smooth-2', name: 'Anthracite Grey Smooth 2' },
+  { file: 'walnut', name: 'Walnut' },
+  { file: 'black-texture', name: 'Black Texture' },
+  { file: 'woodec-oak-concrete', name: 'Woodec Oak Concrete' },
+] as const;

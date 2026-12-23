@@ -13,11 +13,12 @@ const logos = trusted.logos.map((l) => {
 });
 ---
 
-<section class="ht" aria-label={`Trusted by ${trusted.count} ${trusted.who}`}>
+<section class="ht" aria-label={`Trusted by ${trusted.count} ${trusted.who} and ${trusted.also.count} ${trusted.also.who}`}>
   <div class="ht__wrap">
     <p class="ht__claim" data-hm="ht-fade">
       <span>{trusted.lead}</span>
       <b>{trusted.count.replace('+', '')}<sup>+</sup> {trusted.who}</b>
+      <b>{trusted.also.count.replace('+', '')}<sup>+</sup> {trusted.also.who}</b>
     </p>
 
     <div class="ht__rail" data-hm="ht-fade">
