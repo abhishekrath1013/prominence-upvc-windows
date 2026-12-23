@@ -4,7 +4,7 @@
 // details are the uPVC site's (src/data/brand.ts, src/data/about.ts).
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import terrace from '../assets/contact/terrace.jpg';
+import studio from '../assets/contact/studio.jpg';
 import { brand, contact } from '../data/brand';
 
 const office = '538/2 Airport Service Road, Alagu Nagar, Civil Aerodrome Post, Coimbatore – 641014';
@@ -46,7 +46,7 @@ const connect = [
     </section>
 
     <div class="ct-photo">
-      <Image src={terrace} alt="A terrace outside a living room with floor-to-ceiling sliding doors" widths={[700, 1000, 1254, 1920]} sizes="100vw" loading="eager" />
+      <Image src={studio} alt="A modern home at dusk with floor-to-ceiling sliding doors opening onto a terrace and pool" widths={[700, 1000, 1254, 1920]} sizes="100vw" loading="eager" />
     </div>
 
     <section class="ct-bottom">
@@ -217,7 +217,7 @@ const connect = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 69%;
+    object-position: 50% 50%;
   }
 
   /* ---- places to visit + callback ---- */

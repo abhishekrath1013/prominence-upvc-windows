@@ -43,16 +43,18 @@ interface Props {
   fit?: boolean;
   /** with `whole`, on a phone: the picture is a row of products across its full width, so it is shown in full rather than framed on one subject */
   across?: boolean;
+  /** one photograph across the whole banner, behind the menu bar too, and the words in white over its darkened left; on a phone the words sit over the photograph's foot */
+  full?: boolean;
   /** short facts listed under the buttons */
   facts?: string[];
   /** big numbers shown as cards along the bottom of the banner */
   stats?: Stat[];
 }
 
-const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, split = false, whole = false, fit = false, across = false, facts = [], stats = [] } = Astro.props;
+const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = '100% 60%', bgAlt = '', veil = false, split = false, whole = false, fit = false, across = false, full = false, facts = [], stats = [] } = Astro.props;
 ---
 
-<section style={bg ? `--ph-ar:${bg.width / bg.height}` : undefined} class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${fit ? ' ph--fit' : ''}${across ? ' ph--across' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
+<section style={bg ? `--ph-ar:${bg.width / bg.height}` : undefined} class={`ph${bg ? ' ph--bg' : ' ph--plain'}${veil ? ' ph--veil' : ''}${split ? ' ph--split' : ''}${whole ? ' ph--whole' : ''}${fit ? ' ph--fit' : ''}${across ? ' ph--across' : ''}${full ? ' ph--full' : ''}${stats.length ? ' ph--stats' : ''}${product ? ' ph--product' : ''}`} aria-labelledby="ph-title">
   {
     bg && (
       <div class="ph__backdrop" aria-hidden={bgAlt ? undefined : 'true'}>
@@ -448,6 +450,87 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
       order: 3;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       padding-top: 1.25rem;
+    }
+  }
+
+  /* ---- full: one photograph across the whole banner (the factory from above), the words in white over its darkened left ---- */
+  .ph--full {
+    min-height: clamp(36rem, 56vw, 50rem);
+    padding-top: calc(108px + 1.5rem);
+    background: #0b2a45;
+    color: #fff;
+  }
+  .ph--full .ph__bg {
+    transform: none;
+  }
+  .ph--full .ph__wash,
+  .ph--full.ph--veil .ph__wash {
+    display: block;
+    background:
+      linear-gradient(90deg, rgb(6 28 52 / 0.84) 0%, rgb(6 28 52 / 0.62) 30%, rgb(6 28 52 / 0.14) 60%, rgb(6 28 52 / 0) 76%),
+      linear-gradient(180deg, rgb(6 28 52 / 0.3) 0%, rgb(6 28 52 / 0) 26%);
+  }
+  .ph--full .crumbs {
+    color: #fff;
+  }
+  .ph--full .crumbs li + li::before {
+    color: rgb(255 255 255 / 0.6);
+  }
+  .ph--full .crumbs a:hover {
+    color: #8fe39a;
+  }
+  .ph--full h1.ph__title,
+  .ph--full .ph__line:last-child:not(:first-child) {
+    color: #fff;
+    text-shadow: 0 2px 28px rgb(4 20 40 / 0.35);
+  }
+  .ph--full .ph__sub {
+    color: rgb(255 255 255 / 0.94);
+    text-shadow: 0 1px 18px rgb(4 20 40 / 0.45);
+  }
+  .ph--full .ph__btn {
+    background: #fff;
+    color: var(--ph-navy);
+  }
+  .ph--full .ph__btn:hover {
+    background: var(--ph-teal);
+    color: #fff;
+  }
+  .ph--full .ph__link {
+    color: #fff;
+    border-bottom-color: rgb(255 255 255 / 0.75);
+  }
+  .ph--full .ph__link:hover {
+    color: #8fe39a;
+    border-bottom-color: #8fe39a;
+  }
+  @media (max-width: 900px) {
+    /* on a phone the photograph stays behind the words, which sit over its lower half under a deeper veil, so every word stays easy to read */
+    .ph.ph--full {
+      min-height: clamp(36rem, 152vw, 48rem);
+      padding-top: calc(72px + 1.5rem);
+      justify-content: flex-end;
+    }
+    .ph.ph--full .ph__backdrop {
+      position: absolute;
+      inset: 0;
+      order: 0;
+      margin: 0;
+      width: auto;
+      max-height: none;
+      aspect-ratio: auto;
+      z-index: -1;
+    }
+    .ph.ph--full .ph__bg {
+      object-position: 66% 62% !important;
+    }
+    .ph.ph--full .ph__grid {
+      flex: none;
+      padding-block: 3rem 2.25rem;
+    }
+    .ph--full .ph__wash,
+    .ph--full.ph--veil .ph__wash {
+      background: linear-gradient(180deg, rgb(6 28 52 / 0.25) 0%, rgb(6 28 52 / 0) 24%, rgb(6 28 52 / 0.7) 60%, rgb(6 28 52 / 0.9) 100%);
     }
   }
 

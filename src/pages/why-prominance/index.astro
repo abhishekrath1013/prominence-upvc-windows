@@ -9,7 +9,7 @@ import { Image, Font } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../../components/hm/Contact.astro';
 import PageHero from '../../components/page/PageHero.astro';
-import heroImg from '../../assets/home/factory/tooling.jpg';
+import heroImg from '../../assets/about/factory-hero.jpg';
 import storyImg from '../../assets/about/story-villa.jpg';
 import { stats, principles, team, built, channels, posts, locations, brands } from '../../data/about';
 import { contact } from '../../data/brand';
@@ -26,7 +26,7 @@ import { contact } from '../../data/brand';
   </Fragment>
 
   <div class="ab">
-    <!-- hero: the words on the plain page, the photograph of people at work inside the factory beside them, no fade between -->
+    <!-- hero: the factory from above fills the whole banner, the words in white over its darkened left -->
     <PageHero
       crumbs={[{ label: 'About us' }]}
       title={['About', 'Prominance']}
@@ -37,9 +37,9 @@ import { contact } from '../../data/brand';
         { label: 'See the factory', href: '/why-prominance/infrastructure/' },
       ]}
       bg={heroImg}
-      bgPos="50% 38%"
-      bgAlt="Two tooling specialists at work on an extrusion die inside the Prominance factory"
-      split
+      bgPos="50% 70%"
+      bgAlt="The Prominance factory campus seen from above, with wind turbines across the plain behind it"
+      full
     />
 
     <!-- social -->
