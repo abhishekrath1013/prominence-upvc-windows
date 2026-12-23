@@ -80,11 +80,11 @@ export const standards = [
 
 // Construction facts used throughout product pages — verified, not per-product marketing copy.
 export const constructionFacts = {
-  wallThickness: '2.3–2.5mm multi-chambered profile walls',
-  steelReinforcement: '1.5mm galvanized steel, hot-dip to 125 GSM',
+  wallThickness: '2.3–2.8mm multi-chambered profile walls',
+  steelReinforcement: '1.2 to 2.5mm galvanized steel',
   joints: 'Fusion-welded corners (not screwed or glued)',
   weatherSeal: 'Dual EPDM (ethylene propylene diene monomer) compression gaskets',
-  glazing: 'Single, double or triple glazing with air-tight sealant and desiccant',
+  glazing: 'Single or double glazing with air-tight sealant and desiccant',
   leadContent: '100% lead-free, Calcium-Zinc based formulation',
   rawMaterial: 'European-sourced raw material',
   locking: 'Multi-point locking (2–3 points)',

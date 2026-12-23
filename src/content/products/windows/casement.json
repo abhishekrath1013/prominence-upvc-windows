@@ -24,11 +24,11 @@
       "tagline": "Built for strength and large openings",
       "description": "Designed for strength with twin gasket sealing and multi-point locks. Supports large fixed glass panels and is well suited to noisy streets.",
       "specs": {
-        "wallThickness": "2.3–2.5mm multi-chambered profile",
-        "steelReinforcement": "1.5mm galvanized steel, hot-dip to 125 GSM",
+        "wallThickness": "2.3–2.8mm multi-chambered profile",
+        "steelReinforcement": "1.2 to 2.5mm galvanized steel",
         "joints": "Fusion-welded corners",
         "weatherSeal": "Dual EPDM compression gaskets",
-        "glazing": "Single, double or triple glazing",
+        "glazing": "Single or double glazing",
         "locking": "Multi-point locking (2–3 points)"
       }
     },
@@ -37,8 +37,8 @@
       "tagline": "Engineered for small-to-medium openings",
       "description": "Engineered for small-to-medium openings in medium-rise buildings, delivering 100% opening capability where Inventa's larger reinforcement isn't required.",
       "specs": {
-        "wallThickness": "2.3–2.5mm multi-chambered profile",
-        "steelReinforcement": "1.5mm galvanized steel, hot-dip to 125 GSM",
+        "wallThickness": "2.3mm multi-chambered profile",
+        "steelReinforcement": "1.2 to 2.5mm galvanized steel",
         "joints": "Fusion-welded corners",
         "weatherSeal": "Dual EPDM compression gaskets",
         "glazing": "Single or double glazing",

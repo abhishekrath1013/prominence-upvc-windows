@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 // Copy and photographs of the About us page (src/pages/why-prominance/index.astro), taken verbatim from the client's
 // page design. Photographs and the four brand logos were lifted from the same file (src/assets/about).
 import visionImg from '../assets/about/vision.jpg';
@@ -6,9 +7,6 @@ import valuesImg from '../assets/about/values.jpg';
 import rawImg from '../assets/about/raw-materials.jpg';
 import batchingImg from '../assets/about/batching.jpg';
 import toolingImg from '../assets/about/tooling.jpg';
-import panoramicImg from '../assets/about/reels/panoramic.jpg';
-import centreImg from '../assets/about/reels/experience-centre.jpg';
-import aluminiumImg from '../assets/about/reels/aluminium-windows.jpg';
 import pws from '../assets/about/brands/pws.webp';
 import homworks from '../assets/about/brands/homworks.webp';
 import uniceil from '../assets/about/brands/uniceil.webp';
@@ -79,13 +77,10 @@ export const channels = [
   { label: 'YouTube', href: contact.social.youtube },
 ];
 
-// The four reels the client chose, each co-posted with @prominance_uniframe. Lengths and dates are the reels' own; the
-// one-line captions are summarised from theirs. `code` is the reel's address on Instagram, used to play it on the page.
-export const posts = [
-  { code: 'DSBlThJgUNv', by: 'ridhi.khosla.jalan', length: '0:56', date: 'Dec 2025', cover: panoramicImg, text: 'Panoramic windows with concealed profiles, in panels up to 20 ft × 20 ft.' },
-  { code: 'DIWOtawy052', by: 'houmeindia', length: '1:07', date: 'Apr 2025', cover: centreImg, text: 'A visit to the experience centre, and what works behind the scenes of a good window.' },
-  { code: 'DCvv4SoxXrV', by: 'sathishkumardsatz', length: '1:05', date: 'Nov 2024', cover: aluminiumImg, text: 'Stronger, stylish, sustainable: Uniframe aluminium windows.' },
-];
+// Instagram reels shown under "Latest from our channels": uPVC product videos only. The three reels that were here
+// (concealed-profile panoramic windows, the experience-centre visit, Uniframe aluminium windows) are aluminium, so they
+// are off. Add each uPVC reel as { code, by, length, date, cover, text } — `code` is the reel's address on Instagram.
+export const posts: { code: string; by: string; length: string; date: string; cover: ImageMetadata; text: string }[] = [];
 
 export const locations = [
   {

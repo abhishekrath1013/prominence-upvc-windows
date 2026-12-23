@@ -6,7 +6,7 @@
 //   The logo goes to the Prominance main site from the home page, and to the uPVC home page from every other page.
 //   tone="dark"     → the same bar in black with white lettering, for a dark page (Contact us)
 import { Image } from 'astro:assets';
-import logo from '../../assets/images/real/brand/logo.png';
+import logo from '../../assets/images/real/brand/logo-upvc.png';
 import { brand } from '../../data/brand';
 
 interface Props {
@@ -34,7 +34,7 @@ const isActive = (href: string) => path.startsWith(href);
     class="pn-nav__logo"
     aria-label={variant === 'home' ? 'Prominance Window Systems — main site' : 'Prominance uPVC windows — home'}
   >
-    <Image src={logo} alt="Prominance Window Systems" width={240} height={48} widths={[260, 520]} sizes="200px" loading="eager" />
+    <Image src={logo} alt="Prominance uPVC Window Systems" width={260} height={41} widths={[260, 520]} sizes="200px" loading="eager" />
   </a>
   <div class="pn-nav__right">
     <a href="/quote/" class="pn-nav__quote">Get a Quote</a>
@@ -130,7 +130,7 @@ const isActive = (href: string) => path.startsWith(href);
     transform-origin: left;
   }
   .pn-nav__logo img {
-    width: 220px;
+    width: 250px;
     height: auto;
   }
   .pn-nav__right {
@@ -165,7 +165,7 @@ const isActive = (href: string) => path.startsWith(href);
       white-space: nowrap;
     }
     .pn-nav__logo img {
-      width: 170px;
+      width: 190px;
     }
   }
   @media (max-width: 800px) {
@@ -181,7 +181,7 @@ const isActive = (href: string) => path.startsWith(href);
       display: none;
     }
     .pn-nav__logo img {
-      width: 178px;
+      width: 190px;
     }
     .pn-nav__burger {
       display: block;

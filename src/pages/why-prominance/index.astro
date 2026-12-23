@@ -56,6 +56,7 @@ import { contact } from '../../data/brand';
             ))}
           </ul>
         </div>
+        {posts.length > 0 && (
         <ul class="ab-social__grid" data-stagger="80">
           {posts.map((p) => (
             <li class="reveal">
@@ -71,6 +72,7 @@ import { contact } from '../../data/brand';
             </li>
           ))}
         </ul>
+        )}
       </div>
     </section>
 

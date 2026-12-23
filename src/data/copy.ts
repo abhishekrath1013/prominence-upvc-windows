@@ -41,7 +41,7 @@ export const certainty = {
   product: {
     label: 'The product',
     title: 'Engineered, not assembled.',
-    body: 'Multi-chambered walls of 2.3–2.5 mm. 1.5 mm galvanised steel reinforcement. Fusion-welded corners. Dual EPDM seals. Multi-point locking. Every detail is specified, none is left to the installer.',
+    body: 'Multi-chambered walls of 2.3–2.8 mm. 1.2 to 2.5 mm galvanised steel reinforcement. Fusion-welded corners. Dual EPDM seals. Multi-point locking. Every detail is specified, none is left to the installer.',
   },
   trust: {
     label: 'The proof',

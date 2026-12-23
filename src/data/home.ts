@@ -27,7 +27,7 @@ export const hero = {
   proof: [
     { icon: 'weather', value: '25k', sup: '+', unit: 'hrs', label: 'Weatherability Testing' },
     { icon: 'leaf', value: '100%', label: 'Lead Free Profiles' },
-    { icon: 'thickness', value: '2.3 – 2.5', unit: 'mm', label: 'Profile wall thickness' }, // CONFIRM: from the existing site, not the brochure
+    { icon: 'thickness', value: '2.3 – 2.8', unit: 'mm', label: 'Profile wall thickness' },
   ],
 };
 /* ------------------------------------------------------ 1b · trusted by (strip under the hero) */
@@ -83,8 +83,7 @@ export const comfort = {
       alt: 'A cream sofa beside a white uPVC window on a sunny day',
       title: ['Comfort in', 'Every Season.'],
       text: 'Multi-chamber construction and tested thermal conductivity keep interiors comfortable.',
-      // CONFIRM: the only test is the material's thermal conductivity (0.137 W/mK, CIPET), not a window U-value.
-      proof: 'Multi-chamber design with tested thermal conductivity of 0.137 W/mK.',
+      proof: 'Multi-chamber design with tested thermal transmittance value of 1.6 & 1.7 W/m²K.',
     },
     {
       photo: 'skies',

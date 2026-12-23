@@ -10,12 +10,12 @@
   "idealFor": ["Balconies and tight spaces", "Kitchens and utility areas", "Large window openings"],
   "benefits": [
     { "title": "Space saving", "description": "No swing radius needed — ideal where furniture or walkways sit close to the window.", "photo": { "image": "showcase:windows-sliding/benefit-1", "alt": "A bed set close beside floor-to-ceiling sliding glazing" } },
-    { "title": "Smooth, easy operation", "description": "SS 304 friction stays and co-extruded gaskets keep the sash gliding smoothly for years.", "photo": { "image": "showcase:windows-sliding/benefit-2", "alt": "Armchairs on a covered balcony beside sliding glass panels" } },
+    { "title": "Smooth, easy operation", "description": "SS 304 hardware and EPDM gaskets ensure smooth sash operation, enhanced durability, and reliable performance for years.", "photo": { "image": "showcase:windows-sliding/benefit-2", "alt": "Armchairs on a covered balcony beside white-framed sliding glass panels" } },
     { "title": "Up to 66% opening", "description": "Wide ventilation area for a window style that stays flush and unobtrusive.", "photo": { "image": "showcase:windows-sliding/benefit-3", "alt": "A dining table next to wide sliding glazing high above the city" } }
   ],
   "gallery": [
-    { "image": "showcase:windows-sliding/view-1", "alt": "A sofa in a living room with tall glazing around a corner balcony", "caption": "A corner that keeps its floor space" },
-    { "image": "showcase:windows-sliding/view-2", "alt": "A penthouse lounge wrapped in tall dark-framed glazing under a blue sky", "caption": "Wide openings, uninterrupted sky" }
+    { "image": "showcase:windows-sliding/view-1", "alt": "A sofa in a living room with tall white-framed glazing around a corner balcony", "caption": "A corner that keeps its floor space" },
+    { "image": "showcase:windows-sliding/view-2", "alt": "A lounge wrapped in tall white-framed glazing under a blue sky", "caption": "Wide openings, uninterrupted sky" }
   ],
   "designOptions": "2-track or 3-track configurations with multiple shutter counts depending on opening width.",
   "series": [
@@ -24,11 +24,11 @@
       "tagline": "Reinforced for larger openings",
       "description": "Offers up to 66% opening with a space-saving design that minimises air leakage, with reinforcement that supports larger window sizes.",
       "specs": {
-        "wallThickness": "2.3–2.5mm multi-chambered profile",
-        "steelReinforcement": "1.5mm galvanized steel, hot-dip to 125 GSM",
+        "wallThickness": "2.3–2.8mm multi-chambered profile",
+        "steelReinforcement": "1.2 to 2.5mm galvanized steel",
         "joints": "Fusion-welded corners",
         "weatherSeal": "Dual EPDM compression gaskets",
-        "glazing": "Single, double or triple glazing",
+        "glazing": "Single or double glazing",
         "openingPercent": "Up to 66%"
       }
     },
@@ -37,8 +37,8 @@
       "tagline": "Simple and space-efficient",
       "description": "Designed for constrained spaces, balancing simplicity with visual uniformity across the rest of the product line.",
       "specs": {
-        "wallThickness": "2.3–2.5mm multi-chambered profile",
-        "steelReinforcement": "1.5mm galvanized steel, hot-dip to 125 GSM",
+        "wallThickness": "2.3mm multi-chambered profile",
+        "steelReinforcement": "1.2 to 2.5mm galvanized steel",
         "joints": "Fusion-welded corners",
         "weatherSeal": "Dual EPDM compression gaskets",
         "glazing": "Single or double glazing"

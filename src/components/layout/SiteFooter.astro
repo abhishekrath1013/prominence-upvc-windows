@@ -2,7 +2,7 @@
 // Footer — identical to the Uniframe (aluminium) footer: Prominance lock-up, Explore links, corporate head office, social row.
 // Only the data differs: uPVC logo, address and contacts from src/data/brand.ts.
 import { Image } from "astro:assets";
-import logo from "../../assets/images/real/brand/logo.png";
+import logo from "../../assets/images/real/brand/logo-upvc.png";
 import { brand, contact } from "../../data/brand";
 const year = new Date().getFullYear();
 
@@ -26,7 +26,7 @@ const social = [
   <div class="uff__grid">
     <div class="uff__brand">
       <a href={brand.mainSite} aria-label="Prominance Window Systems — main site">
-        <Image src={logo} alt="Prominance Window Systems" width={240} height={48} widths={[260, 520]} sizes="201px" loading="lazy" />
+        <Image src={logo} alt="Prominance uPVC Window Systems" width={260} height={41} widths={[260, 520]} sizes="201px" loading="lazy" />
       </a>
       <p class="uff__tag">Aesthetic outlook.<br />Robust soul.</p>
       <p class="uff__sub">Lead-free uPVC windows and doors,<br />engineered for Indian homes.</p>

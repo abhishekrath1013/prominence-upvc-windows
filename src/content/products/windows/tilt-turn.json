@@ -10,7 +10,7 @@
   "idealFor": ["Upper-floor apartments", "Rooms needing secure background ventilation", "Windows that are hard to reach from outside"],
   "benefits": [
     { "title": "100% opening capability", "description": "The turn mode opens the sash fully on its side hinge.", "photo": { "image": "showcase:windows-tilt-turn/benefit-1", "alt": "A person swinging a white window fully open into the room", "pos": "50% 28%" } },
-    { "title": "Secure tilt ventilation", "description": "Tilt mode allows airflow while keeping the window in a locked, restricted-opening position.", "photo": { "image": "showcase:windows-tilt-turn/benefit-2", "alt": "A white window tilted inward at the top against a bright sky" } },
+    { "title": "Secure tilt ventilation", "description": "Tilt mode allows airflow while keeping the window in a locked, restricted-opening position.", "photo": { "image": "showcase:windows-tilt-turn/benefit-2", "alt": "A white uPVC tilt and turn window tilted inward at the top, with trees and sky beyond" } },
     { "title": "Easy to clean", "description": "Fully turns inward so outer glass can be cleaned without external access.", "photo": { "image": "showcase:windows-tilt-turn/benefit-3", "alt": "A person opening an inward-turning window from inside an apartment", "pos": "40% 50%" } }
   ],
   "gallery": [
@@ -24,11 +24,11 @@
       "tagline": "Z-sash dual function",
       "description": "Features a Z-sash configuration enabling 100% opening in turn mode, plus a secure tilt mode for controlled privacy and ventilation.",
       "specs": {
-        "wallThickness": "2.3–2.5mm multi-chambered profile",
-        "steelReinforcement": "1.5mm galvanized steel, hot-dip to 125 GSM",
+        "wallThickness": "2.3–2.8mm multi-chambered profile",
+        "steelReinforcement": "1.2 to 2.5mm galvanized steel",
         "joints": "Fusion-welded corners",
         "weatherSeal": "Dual EPDM compression gaskets",
-        "glazing": "Single, double or triple glazing",
+        "glazing": "Single or double glazing",
         "openingPercent": "100% (turn mode)"
       }
     }
