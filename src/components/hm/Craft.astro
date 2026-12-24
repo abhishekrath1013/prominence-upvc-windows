@@ -14,7 +14,7 @@ const slides = [
   { src: hall, alt: craft.alt, pos: '50% 50%' },
   { src: controls, alt: 'The control panel of an extrusion line', pos: '50% 45%' },
   { src: tooling, alt: 'The tooling team checking an extrusion die', pos: '50% 30%' },
-  { src: mixing, alt: 'The blending and batching plant: silos, weighing and sieving', pos: '50% 50%' },
+  { src: mixing, alt: 'The blending and batching plant: silos, weighing and sieving', pos: '50% 50%', whole: true },
   { src: measuring, alt: 'A profile section being checked on a measuring projector', pos: '50% 55%' },
 ];
 ---
@@ -42,7 +42,8 @@ const slides = [
     <div class="hp__slides">
       {
         slides.map((sl, i) => (
-          <figure class={`hp__slide${i === 0 ? ' is-on' : ''}`} style={`--pos:${sl.pos}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <figure class={`hp__slide${i === 0 ? ' is-on' : ''}${sl.whole ? ' hp__slide--whole' : ''}`} style={`--pos:${sl.pos}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+            {sl.whole && <Image src={sl.src} alt="" class="hp__fill" widths={[400, 800]} sizes="100vw" quality={40} loading="lazy" decoding="async" aria-hidden="true" />}
             <Image src={sl.src} alt={sl.alt} widths={[1200, 1800, 2400, 3200, 3840]} sizes="100vw" quality={85} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           </figure>
         ))
@@ -137,6 +138,16 @@ const slides = [
     max-width: none;
     object-fit: cover;
     object-position: var(--pos, 50% 50%);
+  }
+  /* a photograph that is not as wide as the frame is shown whole, centred, over a soft blurred copy of itself */
+  .hp__slide--whole img {
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  .hp__slide--whole img.hp__fill {
+    object-fit: cover;
+    filter: blur(26px) brightness(0.92);
+    transform: scale(1.12);
   }
   @media (prefers-reduced-motion: reduce) {
     .hp__slide { transition: none; }

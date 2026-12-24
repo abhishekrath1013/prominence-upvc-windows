@@ -10,7 +10,7 @@
   "idealFor": ["Upper-floor apartments", "Rooms needing secure background ventilation", "Windows that are hard to reach from outside"],
   "benefits": [
     { "title": "100% opening capability", "description": "The turn mode opens the sash fully on its side hinge.", "photo": { "image": "showcase:windows-tilt-turn/benefit-1", "alt": "A person swinging a white window fully open into the room", "pos": "50% 28%" } },
-    { "title": "Secure tilt ventilation", "description": "Tilt mode allows airflow while keeping the window in a locked, restricted-opening position.", "photo": { "image": "showcase:windows-tilt-turn/benefit-2", "alt": "A white uPVC tilt and turn window tilted inward at the top, with trees and sky beyond" } },
+    { "title": "Secure tilt ventilation", "description": "Tilt mode allows airflow while keeping the window in a locked, restricted-opening position.", "photo": { "image": "showcase:windows-tilt-turn/benefit-2", "alt": "A white uPVC tilt and turn window in tilt mode, leaning in at the top for ventilation while the bottom stays closed, with trees and sky beyond" } },
     { "title": "Easy to clean", "description": "Fully turns inward so outer glass can be cleaned without external access.", "photo": { "image": "showcase:windows-tilt-turn/benefit-3", "alt": "A person opening an inward-turning window from inside an apartment", "pos": "40% 50%" } }
   ],
   "gallery": [
