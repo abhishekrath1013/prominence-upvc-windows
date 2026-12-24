@@ -33,7 +33,7 @@ export const why = {
     {
       title: 'Twin gasket sealing',
       description: 'The gasket sealing coupled with multi-point locking ensures tight closure with no gaps for proper sealing, thermal and acoustic performance.',
-      photo: { image: 'showcase:windows-casement/gasket', alt: 'Close-up of the closing edge of a white casement sash showing its two black rubber gaskets side by side' },
+      photo: { image: 'showcase:windows-casement/strength', alt: 'A cut-away corner of a white uPVC casement profile, showing its multi-chambered section and the black gasket seating the glass' },
     },
     {
       title: 'Built for strength',

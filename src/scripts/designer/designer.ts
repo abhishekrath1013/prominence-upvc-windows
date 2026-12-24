@@ -216,10 +216,12 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
       s.style.zIndex = String(1 + Math.abs(travel[i]));
       if (travel[i]) s.classList.add("wn-sash--front", ...(travel[i] > 0 ? ["wn-sash--rightward"] : []));
     });
+    /* the pull sits on the outer stile of each shutter that moves, the one nearest the frame (where it is gripped and where the
+       lock hooks in), not on the meeting stiles in the middle of the unit */
     if (parted) {
-      pull(shutters[half - 1], art, sw - f.sash / 2, grip);
-      pull(shutters[half], art, f.sash / 2, grip);
-    } else pull(shutters[n - 1], art, f.sash / 2, grip);
+      pull(shutters[half - 1], art, f.sash / 2, grip);
+      pull(shutters[half], art, sw - f.sash / 2, grip);
+    } else pull(shutters[n - 1], art, sw - f.sash / 2, grip);
     return {
       ...base,
       update: (open) => shutters.forEach((s, i) => travel[i] && (s.style.transform = `translateX(${mm(open * travel[i] * run)})`)),
