@@ -83,10 +83,9 @@ function ring(parent: Element, paints: Paint[], kind: Part, x: number, y: number
   paints.push((finish, scale) => drawRing(canvas, shape, finish, scale));
 }
 
-/** A handle photograph (white) recoated in a frame's colour, keeping its own light and shade. A white frame keeps it as it is. */
+/** A handle photograph (white) recoated in a frame's colour, keeping its own light and shade. A white frame gets it in the white of the profile, so the fitting reads as part of the frame and not a cream add-on. */
 async function coat(src: string, colour: string) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
-  if (Math.min(r, g, b) > 200) return src;
   const img = new Image();
   img.src = src;
   try {

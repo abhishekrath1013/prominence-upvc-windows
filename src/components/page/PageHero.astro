@@ -455,13 +455,17 @@ const { crumbs, product = false, title, titleLabel, sub, ctas = [], bg, bgPos = 
 
   /* ---- full: one photograph across the whole banner (the factory from above), the words in white over its darkened left ---- */
   .ph--full {
-    min-height: clamp(36rem, 56vw, 50rem);
+    min-height: clamp(30rem, 42vw, 72rem);
     padding-top: calc(108px + 1.5rem);
     background: #0b2a45;
     color: #fff;
   }
   .ph--full .ph__bg {
     transform: none;
+  }
+  /* the words sit on the left, centred in the banner below the header, with no empty sky above them */
+  .ph--full .ph__grid {
+    padding-block: 2rem;
   }
   .ph--full .ph__wash,
   .ph--full.ph--veil .ph__wash {

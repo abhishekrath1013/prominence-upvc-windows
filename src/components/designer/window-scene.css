@@ -91,7 +91,7 @@
 /* fittings: the photographed handle, set on the frame with a close, soft contact shadow, and slim hinge caps in the colour of the profile */
 .wn__scene .wn-handle {
   max-width: none;
-  filter: drop-shadow(calc(var(--mm) * 1.2) calc(var(--mm) * 2.2) calc(var(--mm) * 1.6) rgb(0 0 0 / 0.3));
+  filter: drop-shadow(calc(var(--mm) * 0.5) calc(var(--mm) * 1) calc(var(--mm) * 0.7) rgb(0 0 0 / 0.36)) drop-shadow(calc(var(--mm) * 1.4) calc(var(--mm) * 2.6) calc(var(--mm) * 2.4) rgb(0 0 0 / 0.16));
 }
 /* the flush pull of a sliding sash sits in the stile, so its shadow is tighter still */
 .wn__scene .wn-pull {

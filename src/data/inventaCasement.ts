@@ -38,7 +38,7 @@ export const why = {
     {
       title: 'Built for strength',
       description: 'Thicker mullion profiles with reinforcements provide sturdiness against heavy wind load. External strengthening bars support large-size windows.',
-      photo: { image: 'showcase:windows-casement/strength', alt: 'A cut-away of a thick white uPVC profile with a galvanised steel reinforcement bar inside its chamber' },
+      photo: { image: 'showcase:windows-casement/wind-load', alt: 'A two-panel casement window with a slim dark frame holding firm in a living room while a storm bends the trees and rain lashes the glass outside' },
     },
     {
       title: 'More view. More light.',
