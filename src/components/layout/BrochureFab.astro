@@ -75,6 +75,23 @@ const files = [
   </button>
 </div>
 
+<style is:global>
+  /* the box that holds the button and its (hidden) panel is as wide as the panel, so it must not catch clicks of its own:
+     only the button and the open panel do. Otherwise it sat over whatever was beneath it, e.g. the 07 / 08 buttons of the component list. */
+  [data-brochure-fab] {
+    pointer-events: none;
+  }
+  [data-brochure-fab] [data-fab-trigger],
+  [data-brochure-fab] [data-fab-panel][data-open] {
+    pointer-events: auto;
+  }
+  @media (max-width: 1023px) {
+    [data-brochure-fab][data-away] * {
+      pointer-events: none !important;
+    }
+  }
+</style>
+
 <script>
   const root = document.querySelector<HTMLElement>('[data-brochure-fab]');
   const trigger = root?.querySelector<HTMLButtonElement>('[data-fab-trigger]');

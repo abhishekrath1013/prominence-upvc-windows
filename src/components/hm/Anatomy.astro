@@ -403,6 +403,12 @@ const pins = [
     padding: clamp(92px, 11svh, 124px) clamp(1.25rem, 5vw, 5rem) clamp(24px, 4svh, 44px) clamp(1rem, 3vw, 3.5rem);
     border-left: 1px solid rgb(11 43 64 / 0.1);
   }
+  /* on a screen tall enough, the foot is left clear for the floating download button */
+  @media (min-width: 1024px) and (min-height: 700px) {
+    .cx__panel-in {
+      padding-bottom: clamp(92px, 12svh, 112px);
+    }
+  }
   /* the headline stays on screen once the panel has opened */
   .cx__phead {
     margin: 0 0 clamp(1rem, 2.6svh, 1.75rem);
