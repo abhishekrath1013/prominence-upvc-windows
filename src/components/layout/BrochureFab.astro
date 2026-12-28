@@ -90,6 +90,15 @@ const files = [
       pointer-events: none !important;
     }
   }
+  /* while the component list ("Every Component Has a Purpose") is on screen the button steps aside, at every screen size:
+     it would otherwise sit over the numbers or the text at its foot */
+  [data-brochure-fab][data-over] {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  [data-brochure-fab][data-over] * {
+    pointer-events: none !important;
+  }
 </style>
 
 <script>
@@ -107,6 +116,11 @@ const files = [
       away();
     });
     document.querySelectorAll('footer, form').forEach((el) => io.observe(el));
+    // the component list has its numbers at the foot of the screen, exactly where this button sits
+    const over = new IntersectionObserver((entries) => {
+      entries.forEach((e) => root.toggleAttribute('data-over', e.isIntersecting));
+    });
+    document.querySelectorAll('[data-cx]').forEach((el) => over.observe(el));
 
     function away() {
       const early = scrollY < innerHeight * 0.85;
