@@ -4,13 +4,13 @@
   "title": "Sliding uPVC Doors",
   "shortName": "Sliding",
   "heroImage": "studio:slide-garden-door",
-  "banner": {"image": "hero:sliding-door", "alt": "Dark-framed uPVC sliding doors in three panels, looking out to a terrace at dusk", "pos": "100% 50%"},
+  "banner": {"image": "hero:sliding-door", "alt": "White-framed uPVC sliding doors in three panels, looking out to a terrace at dusk", "pos": "100% 50%"},
   "whatIsIt": "A multi-track door system where large glass panels slide horizontally, built for maximum daylight and airflow across wide openings.",
   "whyChooseIt": "Handles expansive, wall-sized openings that a hinged door can't — ideal when you want a room to open straight onto a balcony or garden.",
   "idealFor": ["Living rooms opening to balconies", "Floor-to-ceiling openings", "Spaces connecting indoors and outdoors"],
   "benefits": [
     { "title": "Maximum natural light", "description": "Large glass panels flood interiors with daylight.", "photo": { "image": "showcase:doors-sliding/benefit-1", "alt": "A sunlit room with a sliding patio door and full-length curtains" } },
-    { "title": "Flexible configurations", "description": "Available in 3-track 3-shutter or 3-track 6-shutter layouts.", "photo": { "image": "showcase:doors-sliding/benefit-2", "alt": "Dark-framed sliding doors turning the corner of a brick apartment balcony" } },
+    { "title": "Flexible configurations", "description": "Available in 3-track 3-shutter or 3-track 6-shutter layouts.", "photo": { "image": "showcase:doors-sliding/benefit-2", "alt": "White uPVC sliding doors turning the corner of a brick apartment balcony" } },
     { "title": "Built for big openings", "description": "Supports floor-to-ceiling installations with wind-load resistance for larger sizes.", "photo": { "image": "showcase:doors-sliding/benefit-3", "alt": "Floor-to-ceiling glazed doors across the end of a modern kitchen" } }
   ],
   "gallery": [

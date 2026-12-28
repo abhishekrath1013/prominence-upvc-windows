@@ -4,7 +4,7 @@
   "title": "Casement uPVC Doors",
   "shortName": "Casement",
   "heroImage": "studio:step-glass-door",
-  "banner": {"image": "hero:casement-door", "alt": "A slim dark uPVC casement door with a lever handle, in a plaster wall", "pos": "100% 50%"},
+  "banner": {"image": "hero:casement-door", "alt": "A slim white uPVC casement door with a lever handle, in a plaster wall", "pos": "100% 50%"},
   "whatIsIt": "A side-hinged door for interior and exterior openings, including balcony doors, built for weatherproofing and dust resistance.",
   "whyChooseIt": "The most weather-tight door style, with international hardware compatibility and a firm wall attachment that resists deflection over time.",
   "idealFor": ["Balcony access doors", "Main entry doors", "Utility and service doors"],
@@ -17,7 +17,7 @@
     { "image": "showcase:doors-casement/view-1", "alt": "Tall white doors open to a sunny balcony with a deck chair", "caption": "Out to the morning sun" },
     { "image": "showcase:doors-casement/view-2", "alt": "A kitchen and dining table facing tall doors that open to a balcony", "caption": "Dinner with the doors open" }
   ],
-  "designOptions": "Compatible with toughened or laminated glass; maximum width of 1200mm per leaf.",
+  "designOptions": "Compatible with toughened or laminated glass; maximum width of 1000mm per leaf.",
   "series": [
     {
       "series": "Inventa",
@@ -29,7 +29,7 @@
         "joints": "Fusion-welded corners",
         "weatherSeal": "Dual EPDM compression gaskets",
         "glazing": "Toughened or laminated glass",
-        "maxLeafWidth": "1200mm per leaf"
+        "maxLeafWidth": "1000mm per leaf"
       }
     }
   ],

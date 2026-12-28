@@ -220,38 +220,23 @@ export const frameList = [
 
 /* ------------------------------------------------------ 3b · laminate finishes */
 // Heading, line and button are from the client's design. file: a name in assets/home/finishes.
-// The seven marked "brochure" carry the laminates brochure's names and samples. The other sixteen are the samples on
-// prominance.com's laminates page, which prints no names, so theirs only describe what the sample looks like.
-// CONFIRM: the official list. The client's mockup shows names such as "Woodec Oak Malt" and "Black Smooth 2".
+// The ten finishes are the client's "Colors that captivate" list (MIW 23.12 change list); the same ten drive the colour page.
 export const finishes = {
   title: ['uPVC', 'Laminate Finishes'],
   sub: 'Explore our premium colour options and bring your windows to life.',
   cta: { label: 'Explore', href: '/colours/' },
   listLabel: 'Laminate finishes',
   list: [
-    { file: 'dark-oak', name: 'Dark Oak' }, // brochure
-    { file: 'light-oak', name: 'Light Oak' },
-    { file: 'anthracite-grey', name: 'Anthracite Grey' }, // brochure
-    { file: 'golden-oak', name: 'Golden Oak' }, // brochure
-    { file: 'fx-black', name: 'FX Black' }, // brochure
-    { file: 'silver-brush', name: 'Silver Brush' }, // brochure
-    { file: 'walnut', name: 'Walnut' }, // brochure
-    { file: 'white-oak', name: 'White Oak' },
-    { file: 'mahogany', name: 'Mahogany' }, // brochure
-    { file: 'slate-grey', name: 'Slate Grey' },
-    { file: 'cherry', name: 'Cherry' },
-    { file: 'grey-oak', name: 'Grey Oak' },
-    { file: 'wine-red', name: 'Wine Red' },
-    { file: 'teak', name: 'Teak' },
-    { file: 'pebble-grey', name: 'Pebble Grey' },
-    { file: 'amber-oak', name: 'Amber Oak' },
-    { file: 'royal-blue', name: 'Royal Blue' },
-    { file: 'smoked-grey', name: 'Smoked Grey' },
-    { file: 'sandstone', name: 'Sandstone' },
-    { file: 'chestnut', name: 'Chestnut' },
-    { file: 'brushed-graphite', name: 'Brushed Graphite' },
-    { file: 'olive-brown', name: 'Olive Brown' },
-    { file: 'taupe-grey', name: 'Taupe Grey' },
+    { file: 'mahogany', name: 'Mahogany' },
+    { file: 'dark-oak', name: 'Dark Oak' },
+    { file: 'woodec-oak-malt', name: 'Woodec Oak Malt' },
+    { file: 'anthracite-grey', name: 'Anthracite Grey' },
+    { file: 'golden-oak', name: 'Golden Oak' },
+    { file: 'black-smooth-2', name: 'Black Smooth 2' },
+    { file: 'anthracite-grey-smooth-2', name: 'Anthracite Grey Smooth 2' },
+    { file: 'walnut', name: 'Walnut' },
+    { file: 'black-texture', name: 'Black Texture' },
+    { file: 'woodec-oak-concrete', name: 'Woodec Oak Concrete' },
   ],
 };
 
@@ -328,21 +313,12 @@ export const anatomy = {
     'True performance comes from the details working together. From profile construction and reinforcement to sealing, glazing and locking, every component contributes to the reliability of a Prominance window.',
   hint: 'Select a component',
   quote:
-    'A Prominance uPVC window is more than its frame: dust arresters, a drainage cap, steel reinforcement, glass packers, wool pile, sealants, an erection cap, an anti rattle stopper, a bump stopper, frame and sash raiser blocks and a touch bead spacer each do a job, and the window suffers when one is missing.',
+    'A Prominance uPVC window is more than its frame: a drainage cap, steel reinforcement, glass packers, wool pile, sealants, an erection cap and frame and sash raiser blocks each do a job, and the window suffers when one is missing.',
 };
 
-// "Key points before selecting windows": twelve parts, each with what it is for (blurb) and what happens without it (detail).
+// "Key points before selecting windows": eight parts, each with what it is for (blurb) and what happens without it (detail).
 // Wording follows the client's key-points sheet, with typos tidied.
 export const components = [
-  {
-    key: 'dust-arrester',
-    name: 'Dust Arrester',
-    kicker: 'Dust & insect seal',
-    blurb: 'Conceals the gap between sash and frame, preventing dust particles and insects from the environment from entering.',
-    detail: 'Without a Dust Arrester there is a risk of dust and insects entering the house.',
-    image: 'dust-arrester',
-    alt: 'A dust arrester: a flat grooved strip that closes the gap between sash and frame',
-  },
   {
     key: 'drainage-cap',
     name: 'Drainage Cap',
@@ -398,24 +374,6 @@ export const components = [
     alt: 'A round erection cap with an EPDM O-ring that closes the reinforcement chamber',
   },
   {
-    key: 'anti-rattle-stopper',
-    name: 'Anti Rattle Stopper',
-    kicker: 'Security & noise',
-    blurb: 'Works as an anti-theft piece and limits the sash from rattling.',
-    detail: 'Without it there is a risk of theft, because the sash is easy to remove, and the sash can rattle and make noise.',
-    image: 'anti-rattle-stopper',
-    alt: 'An anti rattle stopper: a small plastic bracket fixed to the sash',
-  },
-  {
-    key: 'bump-stopper',
-    name: 'Bump Stopper',
-    kicker: 'Sash control',
-    blurb: 'Restricts the sash travel over the wrong side.',
-    detail: 'Without a bump stopper the sash moves uncontrolled, and the sash handles knock into each other.',
-    image: 'bump-stopper',
-    alt: 'A bump stopper: a rounded stop with a rubber face that limits how far the sash travels',
-  },
-  {
     key: 'frame-raiser-block',
     name: 'Frame Raiser Block',
     kicker: 'Anti-sag support',
@@ -433,15 +391,6 @@ export const components = [
     image: 'sash-raiser-block',
     alt: 'A sash raiser block: a plastic block with two screw holes fixed to the sash',
   },
-  {
-    key: 'touch-bead-spacer',
-    name: 'Touch Bead Spacer',
-    kicker: 'Alignment',
-    blurb: 'Maintains the overlap between sash and frame equally all over the window.',
-    detail: 'Without a touch bead spacer the sash and frame misalign, making the window hard to lock.',
-    image: 'touch-bead-spacer',
-    alt: 'A touch bead spacer: a small white plastic spacer',
-  },
 ] as const;
 
 /* -------------------------------------------- 7 · tested to the limit (new copy) */
@@ -456,8 +405,8 @@ export const lab = {
     {
       title: ['Colour', 'Stability'],
       big: 'ΔE 1.6',
-      text: 'After 25,000 hours of accelerated weathering. The EN 12608 limit is 5.',
-      lab: 'SKZ Germany · BSI UK',
+      text: 'After 25,000 hours of accelerated weathering at 50 GJ/m² of irradiance. The EN 12608 limit is 5.',
+      lab: 'SKZ Germany',
       icon: 'sun',
     },
     {
@@ -534,14 +483,14 @@ export const cta = {
 // "Colors that captivate", the ten finishes of the laminates brochure, in the order of the client's change list.
 // file: a name in assets/home/finishes
 export const colourOptions = [
-  { file: 'mahogany', name: 'Mahogany' },
-  { file: 'dark-oak', name: 'Dark Oak' },
-  { file: 'woodec-oak-malt', name: 'Woodec Oak Malt' },
-  { file: 'anthracite-grey', name: 'Anthracite Grey' },
-  { file: 'golden-oak', name: 'Golden Oak' },
-  { file: 'black-smooth-2', name: 'Black Smooth 2' },
-  { file: 'anthracite-grey-smooth-2', name: 'Anthracite Grey Smooth 2' },
-  { file: 'walnut', name: 'Walnut' },
-  { file: 'black-texture', name: 'Black Texture' },
-  { file: 'woodec-oak-concrete', name: 'Woodec Oak Concrete' },
+  { file: 'mahogany', name: 'Mahogany', kind: 'wood', text: 'A deep shade of the original colour. Authentic in appearance, its parallel gradients and speckles conjure up a sense of comfort.' },
+  { file: 'dark-oak', name: 'Dark Oak', kind: 'wood', text: 'The quintessential colour of the woods — an earthy brown that slips seamlessly into a modern piece or a rustic one.' },
+  { file: 'woodec-oak-malt', name: 'Woodec Oak Malt', kind: 'wood', text: 'A light, malted oak grain — soft and natural, bright enough for airy rooms.' },
+  { file: 'anthracite-grey', name: 'Anthracite Grey', kind: 'contemporary', text: 'A metallic-toned grey with a uniform finish — stern, sleek and ideal for modern or minimalist structures.' },
+  { file: 'golden-oak', name: 'Golden Oak', kind: 'wood', text: 'These oak finishes shimmer out from the rest and elevate the ambience into something regal, with a radiant yellow-brown tone.' },
+  { file: 'black-smooth-2', name: 'Black Smooth 2', kind: 'contemporary', text: 'A smooth, deep black — bold, clean-lined and highly endurable.' },
+  { file: 'anthracite-grey-smooth-2', name: 'Anthracite Grey Smooth 2', kind: 'contemporary', text: 'A smooth, uniform anthracite — a sleek, contemporary frame.' },
+  { file: 'walnut', name: 'Walnut', kind: 'wood', text: 'Rugged and bare, walnut brings the lines of nature closer to home — a perfect companion for an object that wants to stand apart.' },
+  { file: 'black-texture', name: 'Black Texture', kind: 'contemporary', text: 'A deep black with a fine texture that softens the look of the frame.' },
+  { file: 'woodec-oak-concrete', name: 'Woodec Oak Concrete', kind: 'wood', text: 'An oak grain with a cool, concrete-grey cast — natural texture with a modern tone.' },
 ] as const;

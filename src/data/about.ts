@@ -55,7 +55,7 @@ export const built = [
     title: "World's best raw materials",
     text: 'Sourced from Europe, processed with a PLC/SCADA auto weighing and batching system.',
     image: rawImg,
-    alt: 'White multi-chambered uPVC profile sections',
+    alt: 'A Prominance uPVC window profile corner cut open, showing the multi-chambered section and the steel reinforcement',
   },
   {
     title: 'Weighing & batching',

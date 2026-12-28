@@ -1,6 +1,6 @@
 ---
 // "Every Component Has a Purpose." — the aluminium "Inside the frame" section, redrawn in 2D.
-// Idle: a front-elevation drawing of the window stands centred, numbered pins on it, the six components listed on the right.
+// Idle: a front-elevation drawing of the window stands centred, numbered pins on it, the components listed on the right.
 // The panel opens by itself when the section scrolls into view (the drawing slides left) and moves to the next component
 // every four seconds, holding while the pointer or keyboard focus is on a component. It shows the close-up of the part, what
 // it is for, and what happens without it. Every description is also plain text in the page.
@@ -22,18 +22,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 // on the part of the window where the component is fitted, never on open glass or off the frame. Useful edges: outer frame
 // 3.1-96.9 across, glass 9.7-45.2 and 54.9-90 across and 7.1-87.8 down, bottom sash rail 90, bottom frame rail 93.3
 const pins = [
-  { x: 6.6, y: 27 }, // dust arrester: between sash and frame
   { x: 24, y: 93.3 }, // drainage cap: outer face of the bottom frame rail
   { x: 6.6, y: 55 }, // reinforcement: inside the profile
   { x: 18, y: 88.4 }, // glass packer: under the glass, in the bottom of the sash
   { x: 93.4, y: 40 }, // wool pile: around the sash
   { x: 96.6, y: 72 }, // sealant: where the frame meets the wall
   { x: 28, y: 4.6 }, // erection cap: top rail
-  { x: 47.5, y: 64 }, // anti rattle stopper: sash stile
-  { x: 52.6, y: 20 }, // bump stopper: where the two sashes meet
   { x: 59, y: 93.3 }, // frame raiser block: bottom frame rail, handle side
   { x: 65, y: 90 }, // sash raiser block: bottom sash rail, bearing on the frame block
-  { x: 72, y: 2.6 }, // touch bead spacer: sash and frame overlap
 ];
 ---
 

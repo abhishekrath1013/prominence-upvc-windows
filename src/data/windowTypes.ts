@@ -18,7 +18,7 @@ export const types: Record<TypeKey, { label: string; system: Record<SceneKey, st
  *   L  casement sash hinged on the left      R  hinged on the right
  *   T  tilt-and-turn sash hinged right       t  hinged left
  *   S  sliding shutter or folding leaf
- * `w` is the whole unit's width in mm; casement sashes stay within the published limits (850 mm windows, 1200 mm doors).
+ * `w` is the whole unit's width in mm; casement sashes stay within the published limits (850 mm windows, 1000 mm doors).
  */
 export interface Layout {
   panels: string;

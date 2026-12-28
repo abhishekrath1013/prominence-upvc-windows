@@ -68,7 +68,7 @@ export const productPages: Record<string, ProductPage> = {
       title: ['Closed tight.', 'Open wide.'],
       paragraphs: [
         'Inventa Casement uPVC Doors are side-hinged doors for interior and exterior openings, balcony doors included, built to keep out dust and driving rain.',
-        'A firm wall attachment resists deflection over years of use. International hardware fits, and toughened or laminated glass can be chosen, with leaves up to 1200 mm wide.',
+        'A firm wall attachment resists deflection over years of use. International hardware fits, and toughened or laminated glass can be chosen, with leaves up to 1000 mm wide.',
       ],
       image: casementDoor,
       alt: 'A pair of white uPVC casement doors, one leaf standing open onto a garden',

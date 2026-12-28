@@ -1,55 +1,61 @@
 ---
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
-import { resolveImage } from '../../data/images';
-import roomImg from '../../assets/images/stock/open-living-dining-windows.jpg';
+// Colour page preview: a two-sash window drawn on a canvas, its frame cut from the real laminate sample of the chosen finish
+// (grain running along every bar, mitred corners), over a view of the outdoors.
+import { Image, getImage } from 'astro:assets';
+import { colourOptions } from '../../data/home';
+import view from '../../assets/designer/view.jpg';
 
-const colours = (await getCollection('colours')).sort((a, b) => a.data.order - b.data.order);
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/finishes/*.jpg', { eager: true });
+const sample = (name: string) => files[`../../assets/home/finishes/${name}.jpg`].default;
+const viewUrl = (await getImage({ src: view, width: 1200, format: 'jpg', quality: 80 })).src;
+
+const standard = { file: '', name: 'Classic White', kind: 'classic', text: 'The standard uPVC profile finish — clean, bright and the easiest to match with any interior.' };
+const all = await Promise.all(
+  [standard, ...colourOptions].map(async (c) => ({ ...c, tex: c.file ? (await getImage({ src: sample(c.file), format: 'jpg', quality: 90 })).src : '' }))
+);
 const categories: { key: string; label: string }[] = [
-  { key: 'base', label: 'Classic' },
+  { key: 'classic', label: 'Classic' },
   { key: 'wood', label: 'Wood Finishes' },
   { key: 'contemporary', label: 'Contemporary' },
 ];
 ---
 
-<div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center" data-colour-selector>
+<div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center" data-colour-selector data-view={viewUrl}>
   <div class="relative overflow-hidden rounded-xl bg-neutral-900 shadow-[var(--shadow-pop)]">
-    <Image src={roomImg} alt="Living room with large windows" class="aspect-[4/3] w-full object-cover" widths={[600, 900, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" />
-    <div
-      class="pointer-events-none absolute inset-x-[8%] top-[8%] h-[55%] rounded-lg border-[10px] shadow-[0_0_0_2px_rgba(255,255,255,0.4)] transition-all duration-300"
-      style="border-color: #f7f6f3"
-      data-frame-overlay
-    ></div>
+    <canvas class="block aspect-[4/3] w-full" width="1200" height="900" role="img" aria-label="A uPVC window drawn in the selected finish" data-colour-canvas></canvas>
     <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-neutral-950/80 to-transparent p-6">
       <span class="text-sm font-semibold text-white/70">Frame finish</span>
-      <span class="text-lg font-bold text-white" data-colour-name>Classic White</span>
+      <span class="text-lg font-bold text-white" data-colour-label>Classic White</span>
     </div>
   </div>
 
   <div class="flex flex-col gap-6">
     {categories.map((cat) => {
-      const items = colours.filter((c) => c.data.category === cat.key);
+      const items = all.filter((c) => c.kind === cat.key);
       if (items.length === 0) return null;
       return (
         <div class="flex flex-col gap-3">
           <span class="text-xs font-bold uppercase tracking-wide text-ink-muted">{cat.label}</span>
-          <div class="flex flex-wrap gap-3">
+          <div class="flex flex-wrap gap-x-3 gap-y-4">
             {items.map((c) => (
               <button
                 type="button"
-                class="group flex flex-col items-center gap-2"
+                class="group flex w-[4.75rem] flex-col items-center gap-2"
                 data-colour-swatch
-                data-colour-name={c.data.name}
-                data-colour-hex={c.data.swatchHex ?? ''}
-                aria-label={c.data.name}
+                data-colour-name={c.name}
+                data-colour-text={c.text}
+                data-colour-tex={c.tex}
+                aria-label={c.name}
+                aria-pressed="false"
               >
-                <span class="h-12 w-12 overflow-hidden rounded-full border-2 border-transparent shadow-[var(--shadow-card)] transition-all duration-150 group-hover:scale-110 group-data-[active]:border-primary-700 group-data-[active]:ring-2 group-data-[active]:ring-primary-200">
-                  {c.data.image ? (
-                    <Image src={resolveImage(c.data.image)} alt="" class="h-full w-full object-cover" width={48} height={48} />
+                <span class="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-[var(--shadow-card)] ring-1 ring-black/10 transition-all duration-150 group-hover:scale-110 group-aria-pressed:ring-2 group-aria-pressed:ring-primary-700">
+                  {c.file ? (
+                    <Image src={sample(c.file)} alt="" class="h-full w-full object-cover" width={48} height={48} densities={[1, 2]} />
                   ) : (
-                    <span class="block h-full w-full" style={`background-color:${c.data.swatchHex}`}></span>
+                    <span class="block h-full w-full" style="background:#f4f4f1"></span>
                   )}
                 </span>
+                <span class="text-center text-[11px] font-semibold leading-tight text-ink-muted group-aria-pressed:text-ink">{c.name}</span>
               </button>
             ))}
           </div>
@@ -58,7 +64,7 @@ const categories: { key: string; label: string }[] = [
     })}
 
     <p class="max-w-sm text-sm leading-relaxed text-ink-muted" data-colour-description>
-      The standard uPVC profile finish — clean, bright and the easiest to match with any interior.
+      {standard.text}
     </p>
   </div>
 </div>
@@ -66,33 +72,189 @@ const categories: { key: string; label: string }[] = [
 <script>
   function setupColourSelector() {
     const root = document.querySelector<HTMLElement>('[data-colour-selector]');
-    if (!root) return;
-    const swatches = root.querySelectorAll<HTMLButtonElement>('[data-colour-swatch]');
-    const overlay = root.querySelector<HTMLElement>('[data-frame-overlay]');
-    const nameEl = root.querySelector<HTMLElement>('[data-colour-name]');
+    const found = root?.querySelector<HTMLCanvasElement>('[data-colour-canvas]');
+    const context = found?.getContext('2d');
+    if (!root || !found || !context) return;
+    const canvas: HTMLCanvasElement = found;
+    const ctx: CanvasRenderingContext2D = context;
 
-    swatches.forEach((swatch) => {
-      swatch.addEventListener('click', () => {
-        swatches.forEach((s) => s.removeAttribute('data-active'));
-        swatch.setAttribute('data-active', '');
-        const name = swatch.dataset.colourName ?? '';
-        const hex = swatch.dataset.colourHex;
-        if (nameEl) nameEl.textContent = name;
-        if (!overlay) return;
+    const swatches = [...root.querySelectorAll<HTMLButtonElement>('[data-colour-swatch]')];
+    const label = root.querySelector<HTMLElement>('[data-colour-label]');
+    const desc = root.querySelector<HTMLElement>('[data-colour-description]');
+    const W = canvas.width;
+    const H = canvas.height;
 
-        if (hex) {
-          overlay.style.borderColor = hex;
-          overlay.style.borderImage = 'none';
-        } else {
-          const img = swatch.querySelector('img');
-          if (img) {
-            overlay.style.borderImage = `url(${img.src}) 30 fill / 10px / 0 round`;
-          }
-        }
-      });
+    const outdoors = new Image();
+    outdoors.src = root.dataset.view ?? '';
+    const outdoorsReady = new Promise<void>((res) => {
+      outdoors.onload = () => res();
+      outdoors.onerror = () => res();
     });
 
-    if (swatches[0]) swatches[0].setAttribute('data-active', '');
+    const textures = new Map<string, HTMLImageElement>();
+    const load = (src: string) =>
+      new Promise<HTMLImageElement>((res) => {
+        const hit = textures.get(src);
+        if (hit) return res(hit);
+        const img = new Image();
+        img.onload = () => {
+          textures.set(src, img);
+          res(img);
+        };
+        img.onerror = () => res(img);
+        img.src = src;
+      });
+
+    type Rect = [number, number, number, number];
+    const shade = (path: Path2D, light: string, dark: string, x0: number, y0: number, x1: number, y1: number) => {
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, light);
+      g.addColorStop(1, dark);
+      ctx.fillStyle = g;
+      ctx.fill(path);
+    };
+
+    // one frame (four mitred bars) around a rectangle; `fill` paints a bar, `vertical` says which way its grain runs
+    function frame([x0, y0, x1, y1]: Rect, t: number, paint: (path: Path2D, vertical: boolean, rect: Rect) => void) {
+      const bars: [Path2D, boolean, Rect][] = [
+        [poly([x0, y0], [x1, y0], [x1 - t, y0 + t], [x0 + t, y0 + t]), false, [x0, y0, x1, y0 + t]],
+        [poly([x0, y1], [x1, y1], [x1 - t, y1 - t], [x0 + t, y1 - t]), false, [x0, y1 - t, x1, y1]],
+        [poly([x0, y0], [x0 + t, y0 + t], [x0 + t, y1 - t], [x0, y1]), true, [x0, y0, x0 + t, y1]],
+        [poly([x1, y0], [x1 - t, y0 + t], [x1 - t, y1 - t], [x1, y1]), true, [x1 - t, y0, x1, y1]],
+      ];
+      for (const [path, vertical, rect] of bars) {
+        paint(path, vertical, rect);
+        // a soft bevel: light on the top and left, shadow on the bottom and right
+        shade(path, 'rgba(255,255,255,0.12)', 'rgba(0,0,0,0.14)', rect[0], rect[1], rect[2], rect[3]);
+        ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke(path);
+      }
+    }
+    function poly(...pts: [number, number][]) {
+      const p = new Path2D();
+      pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
+      p.closePath();
+      return p;
+    }
+
+    async function draw(file: string, name: string) {
+      await outdoorsReady;
+      const tex = file ? await load(file) : null;
+      ctx.clearRect(0, 0, W, H);
+
+      // wall
+      const wall = ctx.createLinearGradient(0, 0, W, H);
+      wall.addColorStop(0, '#ece4d8');
+      wall.addColorStop(1, '#d9cfc0');
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, W, H);
+
+      const frameRect: Rect = [190, 90, 1010, 720];
+      const T = 50; // outer frame
+      const S = 36; // sash
+      const [fx0, fy0, fx1, fy1] = frameRect;
+      const inner: Rect = [fx0 + T, fy0 + T, fx1 - T, fy1 - T];
+      const mid = (inner[0] + inner[2]) / 2;
+
+      // the view through the glass
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(...([inner[0], inner[1], inner[2] - inner[0], inner[3] - inner[1]] as Rect));
+      ctx.clip();
+      if (outdoors.naturalWidth) {
+        const r = Math.max((inner[2] - inner[0]) / outdoors.naturalWidth, (inner[3] - inner[1]) / outdoors.naturalHeight);
+        const w = outdoors.naturalWidth * r;
+        const h = outdoors.naturalHeight * r;
+        ctx.drawImage(outdoors, (inner[0] + inner[2]) / 2 - w / 2, (inner[1] + inner[3]) / 2 - h / 2, w, h);
+      } else {
+        ctx.fillStyle = '#cfe0e8';
+        ctx.fillRect(inner[0], inner[1], inner[2] - inner[0], inner[3] - inner[1]);
+      }
+      const sheen = ctx.createLinearGradient(inner[0], inner[1], inner[2], inner[3]);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.22)');
+      sheen.addColorStop(0.45, 'rgba(255,255,255,0)');
+      sheen.addColorStop(1, 'rgba(255,255,255,0.08)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(inner[0], inner[1], inner[2] - inner[0], inner[3] - inner[1]);
+      ctx.restore();
+
+      // how a bar is painted: the sample, laid along the bar; or flat white
+      const paint = (path: Path2D, vertical: boolean, rect: Rect) => {
+        ctx.save();
+        if (tex && tex.naturalWidth) {
+          const pat = ctx.createPattern(tex, 'repeat')!;
+          // the sample is laid along the bar: turned a quarter so its grain runs down an upright one
+          pat.setTransform(vertical ? new DOMMatrix().translate(rect[0], rect[1]).rotate(90).scale(1.4) : new DOMMatrix().scale(1.4));
+          ctx.fillStyle = pat;
+          ctx.fill(path);
+        } else {
+          ctx.fillStyle = '#f4f4f1';
+          ctx.fill(path);
+        }
+        ctx.restore();
+      };
+
+      // the frame throws a little shadow on the wall
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.28)';
+      ctx.shadowBlur = 26;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(fx0, fy0, fx1 - fx0, fy1 - fy0);
+      ctx.restore();
+      // …then the glass again over that dark block
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(inner[0], inner[1], inner[2] - inner[0], inner[3] - inner[1]);
+      ctx.clip();
+      if (outdoors.naturalWidth) {
+        const r = Math.max((inner[2] - inner[0]) / outdoors.naturalWidth, (inner[3] - inner[1]) / outdoors.naturalHeight);
+        const w = outdoors.naturalWidth * r;
+        const h = outdoors.naturalHeight * r;
+        ctx.drawImage(outdoors, (inner[0] + inner[2]) / 2 - w / 2, (inner[1] + inner[3]) / 2 - h / 2, w, h);
+      }
+      ctx.fillStyle = sheen;
+      ctx.fillRect(inner[0], inner[1], inner[2] - inner[0], inner[3] - inner[1]);
+      ctx.restore();
+
+      frame(frameRect, T, paint);
+      // two sashes meeting in the middle
+      const lap = 10;
+      frame([inner[0] + 2, inner[1] + 2, mid + lap, inner[3] - 2], S, paint);
+      frame([mid - lap, inner[1] + 2, inner[2] - 2, inner[3] - 2], S, paint);
+
+      // handle on the meeting stile
+      ctx.save();
+      ctx.fillStyle = '#2b2d30';
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.roundRect(mid - 6, (inner[1] + inner[3]) / 2 - 46, 12, 92, 5);
+      ctx.fill();
+      ctx.restore();
+
+      // sill
+      const sill = ctx.createLinearGradient(0, fy1, 0, fy1 + 30);
+      sill.addColorStop(0, '#f2ede4');
+      sill.addColorStop(1, '#d4cbbb');
+      ctx.fillStyle = sill;
+      ctx.fillRect(fx0 - 24, fy1, fx1 - fx0 + 48, 28);
+
+      canvas.setAttribute('aria-label', `A uPVC window in ${name}`);
+    }
+
+    const pick = (swatch: HTMLButtonElement) => {
+      swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === swatch)));
+      const name = swatch.dataset.colourName ?? '';
+      if (label) label.textContent = name;
+      if (desc) desc.textContent = swatch.dataset.colourText ?? '';
+      const src = swatch.dataset.colourTex ?? '';
+      draw(src, name);
+    };
+
+    swatches.forEach((s) => s.addEventListener('click', () => pick(s)));
+    if (swatches[0]) pick(swatches[0]);
   }
   setupColourSelector();
 </script>
