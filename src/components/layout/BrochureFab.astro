@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import coverMain from '../../assets/images/brochure/photos/cover-brochure.jpg';
 import coverLam from '../../assets/images/brochure/photos/cover-laminates.jpg';
+import coverProfile from '../../assets/images/brochure/photos/cover-profile-data.jpg';
 
 const files = [
   {
@@ -20,6 +21,15 @@ const files = [
     name: 'Prominance-Laminates-Brochure.pdf',
     size: '1.4 MB',
     cover: coverLam,
+    landscape: false,
+  },
+  {
+    title: 'Profile Data Leaflet',
+    desc: 'Section drawings & part numbers',
+    href: '/downloads/Prominance-Profile-Data-Leaflet.pdf',
+    name: 'Prominance-Profile-Data-Leaflet.pdf',
+    size: '1.1 MB',
+    cover: coverProfile,
     landscape: false,
   },
 ];

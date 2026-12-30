@@ -47,6 +47,10 @@ const { title, system, summary, caption, rows, note } = Astro.props;
         </tbody>
       </table>
       <p class="sz__note">{note}</p>
+      <a class="sz__leaflet" href="/downloads/Prominance-Profile-Data-Leaflet.pdf" download="Prominance-Profile-Data-Leaflet.pdf">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3-3-3M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Profile data leaflet · section drawings (PDF)
+      </a>
     </div>
   </div>
 </section>
@@ -131,6 +135,26 @@ const { title, system, summary, caption, rows, note } = Astro.props;
     margin-top: 0.9rem;
     font-size: 0.8rem;
     color: rgb(255 255 255 / 0.5);
+  }
+  .sz__leaflet {
+    margin-top: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .sz__leaflet:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #0b2f46;
   }
   @media (max-width: 860px) {
     .sz__wrap {
