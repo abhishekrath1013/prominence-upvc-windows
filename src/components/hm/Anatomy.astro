@@ -25,7 +25,6 @@ const pins = [
   { x: 24, y: 93.3 }, // drainage cap: outer face of the bottom frame rail
   { x: 6.6, y: 55 }, // reinforcement: inside the profile
   { x: 18, y: 88.4 }, // glass packer: under the glass, in the bottom of the sash
-  null, // wool pile: runs all around the sash, so it has no single place on the drawing and no pin
   { x: 96.6, y: 72 }, // sealant: where the frame meets the wall
   { x: 28, y: 4.6 }, // erection cap: top rail
   { x: 59, y: 93.3 }, // frame raiser block: bottom frame rail, handle side
@@ -43,8 +42,8 @@ const pins = [
       <span class="cx__shadow" aria-hidden="true"></span>
 
       {
-        components.map((c, i) => pins[i] && (
-          <button type="button" class="cx__pin" data-cx-pick={i} disabled aria-label={`View ${c.name}`} style={`left:${pins[i]!.x}%;top:${pins[i]!.y}%`}>
+        components.map((c, i) => (
+          <button type="button" class="cx__pin" data-cx-pick={i} disabled aria-label={`View ${c.name}`} style={`left:${pins[i].x}%;top:${pins[i].y}%`}>
           </button>
         ))
       }

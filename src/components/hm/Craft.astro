@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import hall from '../../assets/home/factory/hall.jpg';
 import controls from '../../assets/home/factory/controls.jpg';
 import tooling from '../../assets/home/factory/tooling.jpg';
-import mixing from '../../assets/home/factory/mixing.jpg';
+import mixing from '../../assets/home/infra/blending-wide.jpg';
 import measuring from '../../assets/home/factory/measuring.jpg';
 import { craft } from '../../data/home';
 
@@ -14,7 +14,7 @@ const slides = [
   { src: hall, alt: craft.alt, pos: '50% 50%' },
   { src: controls, alt: 'The control panel of an extrusion line', pos: '50% 45%' },
   { src: tooling, alt: 'The tooling team checking an extrusion die', pos: '50% 30%' },
-  { src: mixing, alt: 'The blending and batching plant: silos, weighing and sieving', pos: '50% 50%', whole: true },
+  { src: mixing, alt: 'The blending and batching plant: silos, weighing and sieving', pos: '50% 50%' },
   { src: measuring, alt: 'A profile section being checked on a measuring projector', pos: '50% 55%' },
 ];
 ---
@@ -42,8 +42,7 @@ const slides = [
     <div class="hp__slides">
       {
         slides.map((sl, i) => (
-          <figure class={`hp__slide${i === 0 ? ' is-on' : ''}${sl.whole ? ' hp__slide--whole' : ''}`} style={`--pos:${sl.pos}`} aria-hidden={i === 0 ? 'false' : 'true'}>
-            {sl.whole && <Image src={sl.src} alt="" class="hp__fill" widths={[400, 800]} sizes="100vw" quality={40} loading="lazy" decoding="async" aria-hidden="true" />}
+          <figure class={`hp__slide${i === 0 ? ' is-on' : ''}`} style={`--pos:${sl.pos}`} aria-hidden={i === 0 ? 'false' : 'true'}>
             <Image src={sl.src} alt={sl.alt} widths={[1200, 1800, 2400, 3200, 3840]} sizes="100vw" quality={85} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           </figure>
         ))

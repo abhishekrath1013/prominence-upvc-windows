@@ -54,8 +54,8 @@ export const sizing = {
   summary: 'Built for strength, thermal and acoustic performance, with the flexibility to create large openings.',
   caption: 'Sizing possibilities',
   rows: [
-    { label: 'Window size', min: [600, 1950], max: [1000, 2400] },
-    { label: 'Sash size', min: [600, 1950], max: [1000, 2400] },
+    { label: 'Overall size', min: [450, 600], max: [850, 1800] },
+    { label: 'Sash size', min: [400, 550], max: [850, 1750] },
   ],
   note: 'All dimensions are in mm, as per hardware limitations',
 };

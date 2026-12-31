@@ -264,7 +264,7 @@ export const warranty = {
   ],
   // The brochure states the warranty is "against colour degradation"; the terms are not published yet.
   // CONFIRM: what is covered, who honours it, transferability, how to claim.
-  small: '20-year warranty against colour degradation on profiles and laminates.',
+  small: '20 years warranty against discolouration and colour degradation.',
   way: 'The Prominance way.',
 };
 
@@ -297,7 +297,7 @@ export const infra = {
       text: 'Imported extruders, advanced calibration and purified chilled water deliver consistent profiles with accurate dimensions.',
     },
     {
-      photo: 'lab',
+      photo: 'rnd',
       alt: 'Quality lab and research',
       title: ['Tested rigorously.', 'Developed in-house.'],
       text: 'European and Japanese lab equipment supports EN 12608 testing, backed by in-house R&D, 3D printing and prototyping.',
@@ -313,10 +313,10 @@ export const anatomy = {
     'True performance comes from the details working together. From profile construction and reinforcement to sealing, glazing and locking, every component contributes to the reliability of a Prominance window.',
   hint: 'Select a component',
   quote:
-    'A Prominance uPVC window is more than its frame: a drainage cap, steel reinforcement, glass packers, wool pile, sealants, an erection cap and frame and sash raiser blocks each do a job, and the window suffers when one is missing.',
+    'A Prominance uPVC window is more than its frame: a drainage cap, steel reinforcement, glass packers, sealants, an erection cap and frame and sash raiser blocks each do a job, and the window suffers when one is missing.',
 };
 
-// "Key points before selecting windows": eight parts, each with what it is for (blurb) and what happens without it (detail).
+// "Key points before selecting windows": seven parts, each with what it is for (blurb) and what happens without it (detail).
 // Wording follows the client's key-points sheet, with typos tidied.
 export const components = [
   {
@@ -347,22 +347,13 @@ export const components = [
     alt: 'A glass packer: a flat plastic plate that sits under the glass in the sash',
   },
   {
-    key: 'wool-pile',
-    name: 'Wool Pile',
-    kicker: 'Dust & insect seal',
-    blurb: 'Used all around the sash as a concealer between sash and frame, preventing dust and insects from entering the house.',
-    detail: 'Without wool pile there is a risk of dust and insect invasion into the house.',
-    image: 'wool-pile',
-    alt: 'A strip of wool pile, the brush seal that runs around the sash',
-  },
-  {
     key: 'sealant',
     name: 'Internal and External Sealant',
     kicker: 'Wall sealing',
-    blurb: 'Two grades of sealant conceal the gap between the window and the wall: UV-resistant on the outside, paintable on the inside.',
+    blurb: 'Sealants conceal the gap between the window and the wall: UV-resistant on the outside, paintable on the inside, with a structural silicone for glazing.',
     detail: 'Without UV resistance the outer sealant cracks in extreme climate, and rainwater leaks through the walls.',
     image: 'sealant',
-    alt: 'Two cartridges of sealant, one for the outside and one for the inside of the window',
+    alt: 'Three sealant cartridges: Wacker VS paintable, Wacker GN glazing neutral and Dowsil 995 structural silicone',
   },
   {
     key: 'erection-cap',
