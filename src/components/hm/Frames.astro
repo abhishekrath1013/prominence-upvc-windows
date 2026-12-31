@@ -276,6 +276,21 @@ const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.ind
     color: #14304f;
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, gap 0.4s var(--ease-smooth);
   }
+  /* the whole card is the link: the picture, the name, the words and the button all open the product page */
+  .fr__item { position: relative; }
+  .fr__words { position: static; }
+  .fr__more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .fr__item:hover .fr__more {
+    gap: 1rem;
+    background: #14304f;
+    border-color: #14304f;
+    color: #fff;
+  }
   .fr__more:hover {
     gap: 1rem;
     background: #14304f;

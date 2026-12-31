@@ -150,8 +150,8 @@ export const frameList = [
     group: 'door',
     text: 'Smooth folding operation, secure locking and expansive glass panels.',
     href: '/doors/slide-fold/',
-    alt: 'A white uPVC slide-and-fold door with four leaves partly folded',
-    foot: 0.0055,
+    alt: 'A white uPVC slide-and-fold door in the 4-3-1 scheme: three leaves folded and slid aside, and one leaf open at 90° as a casement with a black lever handle',
+    foot: 0.0041,
   },
   {
     image: 'low-threshold',
@@ -316,11 +316,25 @@ export const anatomy = {
     'A Prominance uPVC window is more than its frame: a drainage cap, steel reinforcement, glass packers, sealants, an erection cap and frame and sash raiser blocks each do a job, and the window suffers when one is missing.',
 };
 
-// "Key points before selecting windows": seven parts, each with what it is for (blurb) and what happens without it (detail).
+// "Key points before selecting windows": each part with what it is for (blurb) and what happens without it (detail).
+// types: the window the part is shown on. A casement window has seven of them; a sliding window has those seven and four more
+// (dust arrester, anti rattle stopper, bump stopper, touch bead spacer).
 // Wording follows the client's key-points sheet, with typos tidied.
+export type WindowType = 'casement' | 'sliding';
 export const components = [
   {
+    key: 'dust-arrester',
+    types: ['sliding'] as WindowType[],
+    name: 'Dust Arrester',
+    kicker: 'Dust & insect seal',
+    blurb: 'Conceals the gap between sash and frame, preventing dust particles and insects from the environment from entering.',
+    detail: 'Without a Dust Arrester there is a risk of dust and insects entering the house.',
+    image: 'dust-arrester',
+    alt: 'A dust arrester: a flat grooved strip that closes the gap between sash and frame',
+  },
+  {
     key: 'drainage-cap',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Drainage Cap',
     kicker: 'Water drainage',
     blurb: 'When heavy rain falls, this cap directs the water outside through a drainage hole.',
@@ -330,6 +344,7 @@ export const components = [
   },
   {
     key: 'reinforcement',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Reinforcement',
     kicker: 'Structure',
     blurb: 'Acts as the skeleton of the window, giving structural stability and resistance to wind loads such as hurricanes.',
@@ -339,6 +354,7 @@ export const components = [
   },
   {
     key: 'glass-packer',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Glass Packer',
     kicker: 'Glazing',
     blurb: 'Aligns the glass inside the sash and balances the glass weight for proper operation.',
@@ -348,15 +364,17 @@ export const components = [
   },
   {
     key: 'sealant',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Internal and External Sealant',
     kicker: 'Wall sealing',
     blurb: 'Sealants conceal the gap between the window and the wall: UV-resistant on the outside, paintable on the inside, with a structural silicone for glazing.',
     detail: 'Without UV resistance the outer sealant cracks in extreme climate, and rainwater leaks through the walls.',
     image: 'sealant',
-    alt: 'Three sealant cartridges: Wacker VS paintable, Wacker GN glazing neutral and Dowsil 995 structural silicone',
+    alt: 'Two cartridges of Dowsil 995 structural silicone sealant',
   },
   {
     key: 'erection-cap',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Erection Cap with EPDM O-Ring',
     kicker: 'Corrosion protection',
     blurb: 'Prevents water from entering the reinforcement chamber and seeping through.',
@@ -365,7 +383,28 @@ export const components = [
     alt: 'A round erection cap with an EPDM O-ring that closes the reinforcement chamber',
   },
   {
+    key: 'anti-rattle-stopper',
+    types: ['sliding'] as WindowType[],
+    name: 'Anti Rattle Stopper',
+    kicker: 'Security & noise',
+    blurb: 'Works as an anti-theft piece and limits the sash from rattling.',
+    detail: 'Without it there is a risk of theft, because the sash is easy to remove, and the sash can rattle and make noise.',
+    image: 'anti-rattle-stopper',
+    alt: 'An anti rattle stopper: a small plastic bracket fixed to the sash',
+  },
+  {
+    key: 'bump-stopper',
+    types: ['sliding'] as WindowType[],
+    name: 'Bump Stopper',
+    kicker: 'Sash control',
+    blurb: 'Restricts the sash travel over the wrong side.',
+    detail: 'Without a bump stopper the sash moves uncontrolled, and the sash handles knock into each other.',
+    image: 'bump-stopper',
+    alt: 'A bump stopper: a rounded stop with a rubber face that limits how far the sash travels',
+  },
+  {
     key: 'frame-raiser-block',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Frame Raiser Block',
     kicker: 'Anti-sag support',
     blurb: 'Attached to the frame to restrict the sash from sagging.',
@@ -375,12 +414,23 @@ export const components = [
   },
   {
     key: 'sash-raiser-block',
+    types: ['casement', 'sliding'] as WindowType[],
     name: 'Sash Raiser Block',
     kicker: 'Anti-sag support',
     blurb: 'Attached to the sash, it takes support from the frame raiser block to stop the sash from sagging.',
     detail: 'Without a sash raiser block the sash tends to sag and will not close or function properly.',
     image: 'sash-raiser-block',
     alt: 'A sash raiser block: a plastic block with two screw holes fixed to the sash',
+  },
+  {
+    key: 'touch-bead-spacer',
+    types: ['sliding'] as WindowType[],
+    name: 'Touch Bead Spacer',
+    kicker: 'Alignment',
+    blurb: 'Maintains the overlap between sash and frame equally all over the window.',
+    detail: 'Without a touch bead spacer the sash and frame misalign, making the window hard to lock.',
+    image: 'touch-bead-spacer',
+    alt: 'A touch bead spacer: a small white plastic spacer',
   },
 ] as const;
 

@@ -6,6 +6,7 @@
 // it is for, and what happens without it. Every description is also plain text in the page.
 import { Image } from 'astro:assets';
 import windowImg from '../../assets/home/window-full.png';
+import windowSliding from '../../assets/home/window-sliding.png';
 import drainageCap from '../../assets/home/drainage-cap.png';
 import { anatomy, components } from '../../data/home';
 
@@ -18,32 +19,63 @@ const partKey = (n: string) => `../../assets/home/parts/${n}.webp`;
 const isCut = (n: string) => n in cutouts || partKey(n) in parts;
 const img = (n: string) => cutouts[n] ?? parts[partKey(n)] ?? imgs[`../../assets/images/real/diagrams/${n}.jpg`];
 const pad = (n: number) => String(n).padStart(2, '0');
-// pin positions as % of the full-window photograph (1400px square), one per component in the order of the list. Each dot sits
-// on the part of the window where the component is fitted, never on open glass or off the frame. Useful edges: outer frame
-// 3.1-96.9 across, glass 9.7-45.2 and 54.9-90 across and 7.1-87.8 down, bottom sash rail 90, bottom frame rail 93.3
-const pins = [
-  { x: 24, y: 93.3 }, // drainage cap: outer face of the bottom frame rail
-  { x: 6.6, y: 55 }, // reinforcement: inside the profile
-  { x: 18, y: 88.4 }, // glass packer: under the glass, in the bottom of the sash
-  { x: 96.6, y: 72 }, // sealant: where the frame meets the wall
-  { x: 28, y: 4.6 }, // erection cap: top rail
-  { x: 59, y: 93.3 }, // frame raiser block: bottom frame rail, handle side
-  { x: 65, y: 90 }, // sash raiser block: bottom sash rail, bearing on the frame block
+// pin positions as % of the full-window photograph (1400px square), keyed by part. Each dot sits on the part of the window where
+// the component is fitted, never on open glass or off the frame.
+// casement: outer frame 3.1-96.9 across, glass 9.7-45.2 and 54.9-90 across and 7.1-87.8 down, bottom sash rail 90, bottom frame rail 93.3
+const casementPins: Record<string, { x: number; y: number }> = {
+  'drainage-cap': { x: 24, y: 93.3 }, // outer face of the bottom frame rail
+  reinforcement: { x: 6.6, y: 55 }, // inside the profile
+  'glass-packer': { x: 18, y: 88.4 }, // under the glass, in the bottom of the sash
+  sealant: { x: 96.6, y: 72 }, // where the frame meets the wall
+  'erection-cap': { x: 28, y: 4.6 }, // top rail
+  'frame-raiser-block': { x: 59, y: 93.3 }, // bottom frame rail, handle side
+  'sash-raiser-block': { x: 65, y: 90 }, // bottom sash rail, bearing on the frame block
+};
+// sliding: outer frame 4-96 across, glass 10.7-47.8 and 53.3-89.6 across and 9.4-85.2 down, meeting stile 47.8-53.3, bottom track 86-88, sill from 91
+const slidingPins: Record<string, { x: number; y: number }> = {
+  'dust-arrester': { x: 50.5, y: 24 }, // between the two sashes, down the meeting stile
+  'drainage-cap': { x: 24, y: 89.2 }, // outer face of the bottom frame rail
+  reinforcement: { x: 6.9, y: 66 }, // inside the profile, under the latch
+  'glass-packer': { x: 30, y: 86.5 }, // under the glass, in the bottom of the sash
+  sealant: { x: 96.2, y: 70 }, // where the frame meets the wall
+  'erection-cap': { x: 30, y: 4.2 }, // top rail
+  'anti-rattle-stopper': { x: 49, y: 62 }, // sash stile at the interlock
+  'bump-stopper': { x: 52.2, y: 14 }, // where the two sashes meet
+  'frame-raiser-block': { x: 68, y: 89.2 }, // bottom frame rail
+  'sash-raiser-block': { x: 72.5, y: 86.5 }, // bottom sash rail, bearing on the frame block
+  'touch-bead-spacer': { x: 74, y: 4.2 }, // top rail, sash and frame overlap
+};
+const only = (c: { types: readonly string[] }) => (c.types.length === 1 ? c.types[0] : undefined);
+// numbers on the list as first drawn (the casement window); the script renumbers when the window type changes
+const casementNo = new Map<string, number>(components.filter((c) => c.types.includes('casement')).map((c, k) => [c.key, k + 1]));
+const total = components.filter((c) => c.types.includes('casement')).length;
+const types = [
+  { key: 'casement', label: 'Casement window' },
+  { key: 'sliding', label: 'Sliding window' },
 ];
 ---
 
-<section class="cx" id="components" data-cx data-state="idle" aria-labelledby="cx-title">
+<section class="cx" id="components" data-cx data-state="idle" data-type="casement" aria-labelledby="cx-title">
   <div class="cx__bg" aria-hidden="true"></div>
 
   <!-- the drawing: centred while idle, left half once opened -->
   <figure class="cx__fig" data-cx-fig>
     <div class="cx__draw">
-      <Image src={windowImg} alt="Front view of a complete Prominance uPVC casement window: frame, sashes, glazing, handles, hinges and sill" class="cx__window" widths={[600, 900, 1200]} sizes="(max-width: 1023px) 80vw, 40vw" loading="lazy" />
+      <Image src={windowImg} alt="Front view of a complete Prominance uPVC casement window: frame, sashes, glazing, handles, hinges and sill" class="cx__window cx__window--casement" widths={[600, 900, 1200]} sizes="(max-width: 1023px) 80vw, 40vw" loading="lazy" />
+      <Image src={windowSliding} alt="Front view of a complete Prominance uPVC sliding window: frame, two sliding sashes, glazing, latch handles and sill" class="cx__window cx__window--sliding" widths={[600, 900, 1200]} sizes="(max-width: 1023px) 80vw, 40vw" loading="lazy" />
       <span class="cx__shadow" aria-hidden="true"></span>
 
       {
         components.map((c, i) => (
-          <button type="button" class="cx__pin" data-cx-pick={i} disabled aria-label={`View ${c.name}`} style={`left:${pins[i].x}%;top:${pins[i].y}%`}>
+          <button
+            type="button"
+            class="cx__pin"
+            data-cx-pick={i}
+            data-only={only(c)}
+            disabled
+            aria-label={`View ${c.name}`}
+            style={`--sx:${slidingPins[c.key].x}%;--sy:${slidingPins[c.key].y}%;${casementPins[c.key] ? `--cx:${casementPins[c.key].x}%;--cy:${casementPins[c.key].y}%` : ''}`}
+          >
           </button>
         ))
       }
@@ -57,14 +89,17 @@ const pins = [
         <p class="cx__eyebrow">{anatomy.eyebrow}</p>
         <h2 id="cx-title" class="cx__title">{anatomy.title}</h2>
         <p class="cx__lede">{anatomy.intro}</p>
+        <div class="cx__switch" role="group" aria-label="Window type">
+          {types.map((t) => <button type="button" data-cx-type={t.key} aria-pressed={t.key === 'casement' ? 'true' : 'false'} disabled>{t.label}</button>)}
+        </div>
       </div>
 
       <ol class="cx__index">
         {
           components.map((c, i) => (
-            <li>
+            <li data-only={only(c)}>
               <button type="button" data-cx-pick={i} disabled aria-label={`View ${c.name}`}>
-                <span>{pad(i + 1)}</span>
+                <span data-cx-no>{casementNo.has(c.key) ? pad(casementNo.get(c.key)!) : ''}</span>
                 {c.name}
               </button>
             </li>
@@ -91,8 +126,11 @@ const pins = [
           <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M18 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1"></path></svg>
           <span>Full window</span>
         </button>
+        <div class="cx__switch cx__switch--bar" role="group" aria-label="Window type">
+          {types.map((t) => <button type="button" data-cx-type={t.key} aria-pressed={t.key === 'casement' ? 'true' : 'false'} disabled>{t.label}</button>)}
+        </div>
         <div class="cx__pager">
-          <p><b data-cx-count>01</b> / {pad(components.length)}</p>
+          <p><b data-cx-count>01</b> / <span data-cx-total>{pad(total)}</span></p>
           <button type="button" class="cx__ico" data-cx-prev aria-label="Previous component">
             <svg width="16" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M18 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.2"></path></svg>
           </button>
@@ -105,7 +143,7 @@ const pins = [
       <div class="cx__items">
         {
           components.map((c, i) => (
-            <article class={`cx__item${i === 0 ? ' is-on' : ''}`} data-cx-item={i}>
+            <article class={`cx__item${i === 0 ? ' is-on' : ''}`} data-cx-item={i} data-only={only(c)}>
               <div class="cx__itemtext">
                 <p class="cx__kicker">{c.kicker}</p>
                 <h3 class="cx__name">{c.name}</h3>
@@ -123,8 +161,8 @@ const pins = [
       <nav class="cx__chips" aria-label="Components">
         {
           components.map((c, i) => (
-            <button type="button" class="cx__chip" data-cx-chip={i} aria-label={c.name} title={c.name} aria-current={i === 0 ? 'true' : 'false'}>
-              {pad(i + 1)}
+            <button type="button" class="cx__chip" data-cx-chip={i} data-only={only(c)} aria-label={c.name} title={c.name} aria-current={i === 0 ? 'true' : 'false'}>
+              {casementNo.has(c.key) ? pad(casementNo.get(c.key)!) : ''}
             </button>
           ))
         }
@@ -187,6 +225,27 @@ const pins = [
     object-fit: contain;
     filter: drop-shadow(0 30px 30px rgb(13 31 45 / 0.22));
   }
+  /* the second drawing (sliding) lies over the first and fades in when the window type changes */
+  .cx__window--casement,
+  .cx__window--sliding {
+    transition: opacity 0.55s ease;
+  }
+  .cx__window--sliding {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+  }
+  .cx[data-type='sliding'] .cx__window--sliding {
+    opacity: 1;
+  }
+  .cx[data-type='sliding'] .cx__window--casement {
+    opacity: 0;
+  }
+  /* parts that only a sliding window has */
+  .cx[data-type='casement'] [data-only='sliding'] {
+    display: none;
+  }
   .cx__shadow {
     position: absolute;
     left: 6%;
@@ -206,7 +265,13 @@ const pins = [
     border-radius: 999px;
     background: var(--color-brand-blue);
     box-shadow: 0 0 0 3px rgb(255 255 255 / 0.9), 0 5px 12px -4px rgb(7 110 161 / 0.7);
-    transition: transform 0.4s var(--cx-ease), background-color 0.3s ease, opacity 0.4s ease;
+    left: var(--cx);
+    top: var(--cy);
+    transition: transform 0.4s var(--cx-ease), background-color 0.3s ease, opacity 0.4s ease, left 0.6s var(--cx-ease), top 0.6s var(--cx-ease);
+  }
+  .cx[data-type='sliding'] .cx__pin {
+    left: var(--sx);
+    top: var(--sy);
   }
   /* the dot is small, so give it a larger touch target */
   .cx__pin::before {
@@ -336,6 +401,41 @@ const pins = [
     font-weight: 600;
     font-size: 0.95rem;
     color: var(--color-brand-blue);
+  }
+  /* the choice of window: casement or sliding */
+  .cx__switch {
+    display: inline-flex;
+    margin-top: 1.5rem;
+    padding: 0.25rem;
+    border: 1px solid rgb(11 43 64 / 0.14);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.75);
+    pointer-events: auto;
+  }
+  .cx__switch--bar {
+    margin-top: 0;
+  }
+  .cx__switch button {
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(11 43 64 / 0.62);
+    cursor: pointer;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  .cx__switch button:hover {
+    color: var(--color-brand-blue);
+  }
+  .cx__switch button[aria-pressed='true'] {
+    background: var(--color-brand-navy);
+    color: #fff;
+  }
+  .cx__switch button:disabled {
+    cursor: progress;
   }
   .cx__cta {
     grid-column: 1 / -1;
@@ -647,6 +747,9 @@ const pins = [
     .cx__index {
       display: none;
     }
+    .cx__switch--bar {
+      display: none;
+    }
     .cx__cta {
       justify-self: auto;
       text-align: left;
@@ -707,8 +810,20 @@ const pins = [
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-cx-item]'));
     const chips = Array.from(root.querySelectorAll<HTMLElement>('[data-cx-chip]'));
     const pins = Array.from(root.querySelectorAll<HTMLButtonElement>('.cx__pin'));
+    const nos = Array.from(root.querySelectorAll<HTMLElement>('[data-cx-no]'));
+    const switches = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cx-type]'));
     const count = root.querySelector<HTMLElement>('[data-cx-count]');
-    const n = components.length;
+    const totalEl = root.querySelector<HTMLElement>('[data-cx-total]');
+    const pad = (k: number) => String(k).padStart(2, '0');
+    // the parts shown for the window on screen, as positions in the full list: seven for a casement window, eleven for a sliding one
+    let type = 'casement';
+    let order: number[] = [];
+    let n = 0;
+    const list = () => {
+      order = components.map((c, j) => (c.types.includes(type as never) ? j : -1)).filter((j) => j >= 0);
+      n = order.length;
+    };
+    list();
     let i = 0;
     const DWELL = 4000;
     const panel = root.querySelector<HTMLElement>('.cx__panel');
@@ -727,15 +842,36 @@ const pins = [
     };
     const show = (k: number) => {
       i = (k + n) % n;
-      items.forEach((el, j) => el.classList.toggle('is-on', j === i));
-      chips.forEach((c, j) => c.setAttribute('aria-current', String(j === i)));
-      pins.forEach((p) => p.classList.toggle('is-on', Number(p.dataset.cxPick) === i));
-      if (count) count.textContent = String(i + 1).padStart(2, '0');
+      const g = order[i];
+      items.forEach((el, j) => el.classList.toggle('is-on', j === g));
+      chips.forEach((c, j) => c.setAttribute('aria-current', String(j === g)));
+      pins.forEach((p) => p.classList.toggle('is-on', Number(p.dataset.cxPick) === g));
+      if (count) count.textContent = pad(i + 1);
       schedule();
     };
-    const openAt = (k: number) => {
+    // numbers follow the window on screen: 01-07 for a casement window, 01-11 for a sliding one
+    const number = () => {
+      order.forEach((g, k) => {
+        if (nos[g]) nos[g].textContent = pad(k + 1);
+        if (chips[g]) chips[g].textContent = pad(k + 1);
+      });
+      if (totalEl) totalEl.textContent = pad(n);
+    };
+    const setType = (t: string) => {
+      if (t === type) return;
+      const keep = order[i];
+      type = t;
+      root.dataset.type = t;
+      switches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cxType === t)));
+      list();
+      number();
+      const at = order.indexOf(keep);
+      show(at >= 0 ? at : 0);
+    };
+    const openAt = (g: number) => {
       root.dataset.state = 'open';
-      show(k);
+      const at = order.indexOf(g);
+      show(at >= 0 ? at : 0);
     };
     const close = () => {
       root.dataset.state = 'idle';
@@ -745,12 +881,13 @@ const pins = [
 
     // the buttons are rendered disabled for crawlers/no-JS; enable them once this script runs
     root.querySelectorAll<HTMLButtonElement>('button[disabled]').forEach((b) => (b.disabled = false));
-    root.querySelector('[data-cx-open]')?.addEventListener('click', () => openAt(0));
+    root.querySelector('[data-cx-open]')?.addEventListener('click', () => openAt(order[0]));
     root.querySelectorAll<HTMLElement>('[data-cx-pick]').forEach((b) => b.addEventListener('click', () => openAt(Number(b.dataset.cxPick))));
     root.querySelector('[data-cx-close]')?.addEventListener('click', close);
     root.querySelector('[data-cx-prev]')?.addEventListener('click', () => show(i - 1));
     root.querySelector('[data-cx-next]')?.addEventListener('click', () => show(i + 1));
-    chips.forEach((c, j) => c.addEventListener('click', () => show(j)));
+    chips.forEach((c, g) => c.addEventListener('click', () => show(order.indexOf(g))));
+    switches.forEach((b) => b.addEventListener('click', () => setType(b.dataset.cxType || 'casement')));
     document.addEventListener('keydown', (e) => {
       if (!inView || root.dataset.state !== 'open') return;
       if (e.key === 'ArrowRight') show(i + 1);
@@ -769,6 +906,7 @@ const pins = [
     });
     document.addEventListener('visibilitychange', schedule);
 
+    number();
     show(0);
     // on phones the panel sits under the drawing, so it is opened up front to avoid the page jumping mid-scroll
     if (matchMedia('(max-width: 1023px)').matches) root.dataset.state = 'open';
@@ -776,7 +914,7 @@ const pins = [
     new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
-        if (inView && root.dataset.state !== 'open') openAt(i);
+        if (inView && root.dataset.state !== 'open') openAt(order[i]);
         else schedule();
       },
       { rootMargin: '-40% 0px -40% 0px' }

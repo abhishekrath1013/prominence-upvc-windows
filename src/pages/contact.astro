@@ -9,6 +9,20 @@ import { brand, contact } from '../data/brand';
 
 const office = '538/2 Airport Service Road, Alagu Nagar, Civil Aerodrome Post, Coimbatore – 641014';
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${brand.legalName}, ${office}`)}`;
+// the experience centres: the group's addresses as listed on the Homworks site (House of Prominance)
+const centres = [
+  { city: 'Coimbatore', area: 'House of Prominance Experience Centre', address: 'Avinashi Road, Opp. KMCH Hospital, Coimbatore – 641014' },
+  { city: 'Chennai', area: 'Kovilambakkam', address: 'Plot No. 492, 200 Feet Radial Road, Indirajit Avenue, Kovilambakkam, Chennai – 600117' },
+  { city: 'Chennai', area: 'Anna Nagar', address: 'No. 266, Green Tower, 2nd & 3rd Floor, AD-71, 4th Avenue, AD Block, Anna Nagar, Chennai – 600040' },
+  { city: 'Bengaluru', area: 'Banashankari', address: '3775 (New PID No. 6), 13th Cross, 30th Main, Banashankari 2nd Stage, Bengaluru – 560070' },
+  { city: 'Hyderabad', area: 'Shamshabad', address: 'ABC Spacerry, Opp. Mayfair Convention Center, Shamshabad, Hyderabad, Telangana – 501218' },
+  { city: 'Erode', area: 'Perundurai Road', address: '108/1, Perundurai Road, Near Ambal Autos, Kumalan Kuttai, Erode – 638011' },
+  { city: 'Guwahati', area: 'Lalmati', address: 'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati, Near ADEE Tower, Guwahati, Assam – 781029' },
+  { city: 'New Delhi', area: 'M.G. Road', address: '150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48, New Delhi – 110030' },
+];
+const soon = ['Bengaluru 2.0', 'Gurgaon'];
+const mapsTo = (c: { city: string; area: string; address: string }) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Prominance ${c.area}, ${c.address}`)}`;
 const connect = [
   { label: 'Instagram', href: contact.social.instagram },
   { label: 'LinkedIn', href: contact.social.linkedin },
@@ -48,6 +62,34 @@ const connect = [
     <div class="ct-photo">
       <Image src={studio} alt="A modern home at dusk with floor-to-ceiling sliding doors opening onto a terrace and pool" widths={[700, 1000, 1254, 1920]} sizes="100vw" loading="eager" />
     </div>
+
+    <section class="ct-centres" id="experience-centres" aria-labelledby="ct-centres-title">
+      <div class="ct-centres__head">
+        <span class="ct-pill">Experience Centres</span>
+        <h2 id="ct-centres-title">See, touch and try <span>our windows and doors.</span></h2>
+        <p>Visit an experience centre to hold the profiles, feel the laminate finishes and try the hardware before you decide.</p>
+      </div>
+      <ul class="ct-centres__list">
+        {
+          centres.map((c) => (
+            <li>
+              <p class="ct-centres__area">{c.area}</p>
+              <h3>{c.city}</h3>
+              <address>{c.address}</address>
+              <a href={mapsTo(c)} target="_blank" rel="noopener noreferrer" aria-label={`Get directions to the ${c.city} ${c.area} experience centre`}>Get directions</a>
+            </li>
+          ))
+        }
+        {
+          soon.map((n) => (
+            <li class="is-soon">
+              <p class="ct-centres__area">Coming soon</p>
+              <h3>{n}</h3>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
     <section class="ct-bottom">
       <div class="ct-visit">
@@ -471,5 +513,93 @@ const connect = [
     .ct-form__grid {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+  /* ---------- experience centres ---------- */
+  .ct-centres {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(48px, 7vw, 96px) clamp(1.25rem, 5vw, 5rem) clamp(48px, 7vw, 96px);
+  }
+  .ct-centres__head {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 44rem;
+  }
+  .ct-centres__head h2 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .ct-centres__head h2 span {
+    color: var(--green);
+  }
+  .ct-centres__head p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .ct-centres__list {
+    list-style: none;
+    margin: clamp(1.8rem, 3vw, 2.6rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+  }
+  .ct-centres__list li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem 1.4rem 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.4s var(--ease-smooth);
+  }
+  .ct-centres__list li:not(.is-soon):hover {
+    border-color: rgb(7 110 161 / 0.4);
+    box-shadow: 0 18px 40px -24px rgb(7 110 161 / 0.45);
+    transform: translateY(-2px);
+  }
+  .ct-centres__area {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .ct-centres__list h3 {
+    margin: 0.45rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .ct-centres__list address {
+    margin: 0.55rem 0 1.1rem;
+    font-style: normal;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .ct-centres__list a {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+  .ct-centres__list .is-soon {
+    border-style: dashed;
+    background: #f6f9fc;
+    justify-content: center;
+  }
+  .ct-centres__list .is-soon .ct-centres__area {
+    color: var(--muted);
   }
 </style>
