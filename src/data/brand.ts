@@ -25,7 +25,7 @@ export const contact = {
   social: {
     facebook: 'https://www.facebook.com/prominancewindows',
     twitter: 'https://twitter.com/prominancewin',
-    instagram: 'https://www.instagram.com/prominancewindows',
+    instagram: 'https://www.instagram.com/prominanceupvc',
     youtube: 'https://www.youtube.com/prominancewindows',
     linkedin: 'https://www.linkedin.com/company/prominance-windows',
   },
