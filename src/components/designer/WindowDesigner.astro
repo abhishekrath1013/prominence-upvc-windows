@@ -34,7 +34,7 @@ interface Props {
   offer?: TypeKey[];
   start?: TypeKey;
 }
-const { eyebrow, title, system, scene = 'window', offer = ['sliding', 'casement', 'fold', 'fixed'], start = 'casement' } = Astro.props;
+const { eyebrow, title, system, scene = 'window', offer = ['sliding', 'casement', 'fixed'], start = 'casement' } = Astro.props;
 const door = scene === 'door';
 const unit = door ? 'door' : 'window';
 const view = door ? viewDoor : viewWindow;
@@ -63,10 +63,6 @@ function drawing(type: TypeKey, l: Layout) {
     if (type === 'tilt' && kind !== 'F') {
       way = kind === 'T' ? 1 : -1;
       d += `<path class="faint" d="M${f(x + 0.8)} 30.6 ${f(mid)} 5.4 ${f(x + p - 0.8)} 30.6"/>`;
-    }
-    if (type === 'fold') {
-      const [a, b] = i % 2 ? [x + p - 1, x + 1] : [x + 1, x + p - 1];
-      d += `<path class="faint" d="M${f(a)} 5.6 ${f(b)} 18 ${f(a)} 30.4"/>`;
     }
     if (way) {
       const len = Math.min(p * 0.62, 8);

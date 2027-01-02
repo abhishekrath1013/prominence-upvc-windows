@@ -18,7 +18,7 @@ export const hero = {
   // is what people see.
   seoH1: 'Built to outlast the weather: lead-free uPVC windows and doors made in India',
   directAnswer:
-    'Prominance makes uPVC windows and doors in Coimbatore, India. Every profile is lead-free, extruded in our own factory from European-sourced raw materials, and independently tested by SKZ Germany and BSI UK to EN 12608. Choose casement, sliding, tilt-and-turn or slide-and-fold, in the Optima or Inventa series.',
+    'Prominance makes uPVC windows and doors in Coimbatore, India. Every profile is lead-free, extruded in our own factory from European-sourced raw materials, and independently tested by SKZ Germany and BSI UK to EN 12608. Choose casement, sliding or tilt-and-turn, in the Optima or Inventa series.',
   // doc: "SUB-HEADLINE"
   sub: 'Lead-free, German-tested uPVC windows and doors, extruded in our own factory and proven for 25,000+ hours of simulated sun and rain before they reach your wall.',
   cta: { label: 'Explore products', href: '/products/' },
@@ -143,15 +143,6 @@ export const frameList = [
     href: '/doors/casement/',
     alt: 'A pair of white uPVC hinged casement doors',
     foot: 0,
-  },
-  {
-    image: 'slide-fold',
-    name: 'Slide & Fold Doors',
-    group: 'door',
-    text: 'Smooth folding operation, secure locking and expansive glass panels.',
-    href: '/doors/slide-fold/',
-    alt: 'A white uPVC slide-and-fold door in the 4-3-1 scheme: three leaves folded and slid aside, and one leaf open at 90° as a casement with a black lever handle',
-    foot: 0.0041,
   },
   {
     image: 'low-threshold',

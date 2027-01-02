@@ -36,11 +36,5 @@ photography when it is available. Each file is used in one place only.
 | doors-sliding/benefit-3.jpg | 34814398 |
 | doors-sliding/view-1.jpg | 41349608 |
 | doors-sliding/view-2.jpg | 433127186 |
-| doors-slide-fold/hero.jpg | 43279221 |
-| doors-slide-fold/benefit-1.jpg | 38113042 |
-| doors-slide-fold/benefit-2.jpg | 28332720 |
-| doors-slide-fold/benefit-3.jpg | 43279068 |
-| doors-slide-fold/view-1.jpg | 47171021 |
-| doors-slide-fold/view-2.jpg | 43135269 |
 | products/hero.jpg | generated with Magnific, 2026-12-16 |
 | products/cards/*.jpg | generated with Magnific, 2026-12-16 |

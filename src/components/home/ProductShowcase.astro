@@ -12,7 +12,7 @@ interface Props {
 const { category, hideViewAll = false } = Astro.props;
 
 const all = await getCollection('products', (p) => p.data.category === category);
-const order = category === 'window' ? ['casement', 'sliding', 'tilt-turn'] : ['casement', 'sliding', 'slide-fold'];
+const order = category === 'window' ? ['casement', 'sliding', 'tilt-turn'] : ['casement', 'sliding'];
 const products = order.map((style) => all.find((p) => p.data.style === style)!).filter(Boolean);
 
 const basePath = category === 'window' ? '/windows' : '/doors';
@@ -26,7 +26,7 @@ const copy =
     : {
         eyebrow: 'Doors',
         heading: 'Doors that open your home outward.',
-        description: 'From weatherproof entries to full walls that fold away.',
+        description: 'From weatherproof entries to wide, light-filled openings.',
       };
 ---
 
@@ -39,7 +39,7 @@ const copy =
       )}
     </div>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class:list={['grid grid-cols-1 gap-6 sm:grid-cols-2', products.length > 2 ? 'lg:grid-cols-3' : 'lg:grid-cols-2 lg:max-w-[calc(66.67%_-_0.5rem)]']}>
       {products.map((p, i) => (
         <a
           href={`${basePath}/${p.data.style}/`}

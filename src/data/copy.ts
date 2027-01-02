@@ -96,7 +96,7 @@ export const systems = {
   },
   doors: {
     title: 'Doors',
-    line: 'Casement, sliding and slide & fold.',
+    line: 'Casement and sliding.',
     href: '/doors/',
   },
   finishes: {

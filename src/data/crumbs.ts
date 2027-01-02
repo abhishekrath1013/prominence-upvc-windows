@@ -14,7 +14,6 @@ const names: Record<string, string> = {
   casement: 'Casement',
   sliding: 'Sliding',
   'tilt-turn': 'Tilt & Turn',
-  'slide-fold': 'Slide & Fold',
   'why-prominance': 'About us',
   infrastructure: 'Infrastructure',
   'quality-standards': 'Quality Standards',

@@ -1,7 +1,8 @@
 ---
 // Every product page, in the order of the client's Inventa casement page: banner → overview beside the unit → why choose
-// it → a closer look → specifications → the designer → who it is for → closing. Profile drawings and sizing tables are
-// only on the casement window page, the one product the client has supplied them for.
+// it → a closer look → specifications → the designer → profile drawings → who it is for → closing. The section details,
+// glass possibilities and sizing tables are only on the casement window page, the one product the client has supplied them
+// for; the profile drawings of the other systems are cut from the client's profile data leaflet (assets/inventa/<group>/).
 import { getEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import PageHero from '../components/page/PageHero.astro';
@@ -11,6 +12,7 @@ import ProductGallery from '../components/product/ProductGallery.astro';
 import SeriesToggle from '../components/product/SeriesToggle.astro';
 import WindowDesigner from '../components/designer/WindowDesigner.astro';
 import Audiences from '../components/product/inventa/Audiences.astro';
+import Drawings from '../components/product/inventa/Drawings.astro';
 import FinalCTA from '../components/home/FinalCTA.astro';
 import SeriesBar from '../components/product/SeriesBar.astro';
 import SeriesBand from '../components/product/SeriesBand.astro';
@@ -41,6 +43,14 @@ const kind = category === 'window' ? 'Windows' : 'Doors';
 /** "Sliding", "Tilt & Turn": the name as it reads inside a sentence */
 const name = p.shortName.toLowerCase();
 const eyebrow = `Inventa ${name} system`;
+/** the folder of profile drawings for this product, and how many fit on a row */
+const drawingGroups: Record<string, { group: string; columns: number }> = {
+  'windows/sliding': { group: 'sliding-windows', columns: 6 },
+  'windows/tilt-turn': { group: 'tilt-turn', columns: 5 },
+  'doors/casement': { group: 'casement-doors', columns: 6 },
+  'doors/sliding': { group: 'sliding-doors', columns: 6 },
+};
+const drawings = drawingGroups[id];
 
 const productSchema = {
   '@context': 'https://schema.org',
@@ -78,6 +88,7 @@ const productSchema = {
   <ProductGallery heading="A closer look" items={p.gallery} />
   <SeriesToggle series={p.series} designOptions={p.designOptions} only={twoSeries ? 'Inventa' : undefined} />
   <WindowDesigner eyebrow={eyebrow} title={`${p.shortName} uPVC ${kind.slice(0, -1)} Designs`} system="Inventa" {...page.designer} />
+  {drawings && <Drawings set="profiles" group={drawings.group} eyebrow={eyebrow} title={`${p.shortName} uPVC ${kind} Profile Drawings`} columns={drawings.columns} />}
   <Audiences items={audiences} label={`Who Inventa ${name} ${kind.toLowerCase()} are for`} />
   {twoSeries && (
     <>

@@ -7,7 +7,6 @@ import slidingWindow from '../assets/images/showcase/windows-sliding/overview.jp
 import tiltTurn from '../assets/images/showcase/windows-tilt-turn/overview.jpg';
 // the door pages show real door photographs (the cut-outs of the home page row are window-shaped)
 import casementDoor from '../assets/images/showcase/doors-casement/overview.jpg';
-import slideFoldDoor from '../assets/images/showcase/doors-slide-fold/overview.jpg';
 import slidingDoor from '../assets/images/showcase/doors-sliding/overview.jpg';
 
 export interface ProductPage {
@@ -77,23 +76,6 @@ export const productPages: Record<string, ProductPage> = {
     why: { heading: 'Why choose Inventa casement doors', lead: 'The most weather-tight door style in the range, built to stay true.' },
     designer: { scene: 'door', start: 'casement', offer: ['casement'] },
     closing: closing('Inventa casement doors', 'casement door system'),
-  },
-  'doors/slide-fold': {
-    series: 'Inventa Series',
-    hero: ['Inventa Slide & Fold', 'uPVC Doors'],
-    overview: {
-      title: ['Fold the wall.', 'Keep the view.'],
-      paragraphs: [
-        'Inventa Slide & Fold uPVC Doors fold and slide their leaves back concertina-style, opening the entire width of the wall so that indoors and outdoors become one space.',
-        'Sealing stays comparable to a casement system across the folding joints, and the doors stand up to heavy wind and rain. Every installation starts with a structural analysis.',
-      ],
-      image: slideFoldDoor,
-      alt: 'A white uPVC slide and fold door with four full-height glazed leaves folded part open',
-      photo: true,
-    },
-    why: { heading: 'Why choose Inventa slide & fold', lead: 'A full 100% opening, with the weather performance of a casement.' },
-    designer: { scene: 'door', start: 'fold', offer: ['fold'] },
-    closing: closing('Inventa slide and fold doors', 'slide and fold door system'),
   },
   'doors/sliding': {
     series: 'Inventa Series',

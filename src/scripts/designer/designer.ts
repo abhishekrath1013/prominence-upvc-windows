@@ -6,7 +6,7 @@
    – the profiles and glass are layered DOM, drawn to proportion in millimetres;
      styling lives in window-scene.css
    – profiles are painted on canvases from photographs of each finish (upvc-finish.ts)
-   – while a casement, tilt-and-turn or slide-and-fold unit is open, its sashes
+   – while a casement or tilt-and-turn unit is open, its sashes
      are drawn as solid bodies (open-leaves.ts), fetched only when the visitor
      first shows interest in opening
    – the same designer draws a window or, in a taller opening, a door
@@ -18,9 +18,8 @@ import { layouts, placeUnit, PROFILE_WIDTH, type Layout, type SceneKey, type Typ
 
 /** viewer distance used for the perspective of opening sashes */
 const PERSP = 3600;
-/** how far a casement sash swings open, and a folding leaf turns (degrees) */
+/** how far a casement sash swings open (degrees) */
 const SWING = 58;
-const FOLD = 74;
 /** how far a tilt-and-turn sash leans in from its bottom edge, and swings into the room (degrees) */
 const TILT = 13;
 const TURN_IN = 32;
@@ -282,21 +281,20 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
   }
 
   outer();
-  const folding = type === "fold";
-  const cells = folding ? panels.map((kind, i) => ({ kind, x: f.frame + (i * iw) / n, w: iw / n })) : divide();
+  const cells = divide();
   for (const c of cells) if (c.kind === "F") light(c.x, c.w);
   const persp = perspective(group, W, H);
   const opening = cells.filter((c) => c.kind !== "F");
   const leaves: LeafSpec[] = [];
   const flat: HTMLElement[] = [];
   opening.forEach((c, i) => {
-    const hinge = folding || c.kind === "L" ? "left" : "right";
+    const hinge = c.kind === "L" ? "left" : "right";
     const s = sash(persp, paints, c.x, f.frame, c.w, ih, f.sash);
     s.style.transformOrigin = hinge === "left" ? "0 50%" : "100% 50%";
-    /* a casement sash has its handle on the stile away from the hinges; a folding set has one, on its leading leaf */
-    const at = !folding || i === opening.length - 1 ? { x: folding || hinge === "left" ? c.w - f.sash / 2 : f.sash / 2, y: grip } : undefined;
-    if (at) handle(s, art, "handle", at.x, at.y);
-    const hinges = folding ? [] : hingesAt;
+    /* a casement sash has its handle on the stile away from the hinges */
+    const at = { x: hinge === "left" ? c.w - f.sash / 2 : f.sash / 2, y: grip };
+    handle(s, art, "handle", at.x, at.y);
+    const hinges = hingesAt;
     for (const top of hinges) box(s, "wn-hinge", hinge === "left" ? -6 : c.w - 12, top, 18, 90);
     flat.push(s);
     leaves.push({ w: c.w, h: ih, y: f.frame, s: even(f.sash), hinge, handle: at, hinges });
@@ -306,30 +304,15 @@ function build(layer: Element, type: TypeKey, layout: Layout, art: Fittings, sce
     host: persp,
     w: W,
     h: H,
-    jambs: folding
-      ? [{ x0: f.frame, x1: f.frame + iw, y0: f.frame, y1: f.frame + ih }]
-      : opening.map((c) => ({ x0: c.x, x1: c.x + c.w, y0: f.frame, y1: f.frame + ih })),
+    jambs: opening.map((c) => ({ x0: c.x, x1: c.x + c.w, y0: f.frame, y1: f.frame + ih })),
     flat,
     leaves,
-    pose: folding
-      ? (open) => {
-          const a = rad(open * FOLD);
-          const w = iw / n;
-          // the leaves have thickness: leave room for it, so the folded stack sits side by side
-          let x = f.frame + DEPTH * Math.sin(a);
-          return leaves.map((_, i) => {
-            if (i) x += w * Math.cos(a) + (i % 2 ? 8 : 2 * DEPTH + 6) * Math.sin(a);
-            return { x, z: i % 2 ? -w * Math.sin(a) : 0, turn: i % 2 ? -a : a };
-          });
-        }
-      : /* a sash swinging outwards turns on its outer corner: the hinged edge moves in a little, so it stays inside the frame */
-        (open) => {
-          const a = rad(open * SWING);
-          const clear = DEPTH * Math.sin(a);
-          return opening.map((c, i) =>
-            leaves[i].hinge === "left" ? { x: c.x + clear, z: 0, turn: a } : { x: c.x + c.w - clear, z: 0, turn: -a }
-          );
-        },
+    /* a sash swinging outwards turns on its outer corner: the hinged edge moves in a little, so it stays inside the frame */
+    pose: (open) => {
+      const a = rad(open * SWING);
+      const clear = DEPTH * Math.sin(a);
+      return opening.map((c, i) => (leaves[i].hinge === "left" ? { x: c.x + clear, z: 0, turn: a } : { x: c.x + c.w - clear, z: 0, turn: -a }));
+    },
   };
 
   return {

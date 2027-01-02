@@ -9,7 +9,7 @@ const renders = import.meta.glob('../../assets/home/range/*.webp', { eager: true
 const render = (n: string) => renders[`../../assets/home/range/${n}.webp`];
 const sizes = '(max-width: 640px) 70vw, (max-width: 859px) 40vw, 360px';
 // the order of the row: the two widest windows are the third screenful at a laptop width, the narrow frames close it
-const order = ['slide-fold', 'inventa-sliding', 'door-sliding', 'casement-windows', 'low-threshold', 'door-casement', 'inventa-casement', 'optima-sliding', 'optima-casement', 'tilt-turn'];
+const order = ['inventa-sliding', 'door-sliding', 'casement-windows', 'low-threshold', 'door-casement', 'inventa-casement', 'optima-sliding', 'optima-casement', 'tilt-turn'];
 const ordered = [...frameList].sort((a, b) => order.indexOf(a.image) - order.indexOf(b.image));
 ---
 

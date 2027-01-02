@@ -7,25 +7,28 @@ import type { ImageMetadata } from 'astro';
 
 interface Props {
   set: 'profiles' | 'sections' | 'glass';
+  /** the folder of assets/inventa/ that holds the set: none for the casement window, the client's own drawings */
+  group?: string;
   eyebrow: string;
   title: string;
   /** how many drawings to a row on a wide screen */
   columns: number;
   tinted?: boolean;
 }
-const { set, eyebrow, title, columns, tinted = false } = Astro.props;
+const { set, group, eyebrow, title, columns, tinted = false } = Astro.props;
 
-const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/inventa/{profiles,sections,glass}/*.png', { eager: true });
+const folder = group ? group + '/' : '';
+const files = import.meta.glob<{ default: ImageMetadata }>(['/src/assets/inventa/*/*.png', '/src/assets/inventa/*/*/*.png'], { eager: true });
 const drawings = await Promise.all(
   Object.keys(files)
-    .filter((path) => path.includes(`/inventa/${set}/`))
+    .filter((path) => path.includes('/inventa/' + folder + set + '/'))
     .sort()
     .map(async (path, i) => {
       const image = files[path].default;
       return { image, full: (await getImage({ src: image })).src, number: String(i + 1).padStart(2, '0') };
     })
 );
-const id = `dr-${set}`;
+const id = `dr-${group ?? 'casement'}-${set}`;
 ---
 
 <section class:list={['dr', { 'dr--tinted': tinted }]} aria-labelledby={id} data-dr>

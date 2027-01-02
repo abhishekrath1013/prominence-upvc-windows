@@ -29,7 +29,7 @@ const products = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/products' }),
   schema: z.object({
     category: z.enum(['window', 'door']),
-    style: z.enum(['casement', 'sliding', 'tilt-turn', 'slide-fold']),
+    style: z.enum(['casement', 'sliding', 'tilt-turn']),
     title: z.string(),
     shortName: z.string(),
     heroImage: z.string(),

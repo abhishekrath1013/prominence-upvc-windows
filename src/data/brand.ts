@@ -117,7 +117,7 @@ export const legacyRedirects: Record<string, string> = {
   '/upvc-doors/': '/doors/',
   '/upvc-doors/upvc-door-inventa-casement-style-system/': '/doors/casement/',
   '/upvc-doors/inventa-sliding-door-system/': '/doors/sliding/',
-  '/upvc-doors/inventa-slide-and-fold-door-system/': '/doors/slide-fold/',
+  '/upvc-doors/inventa-slide-and-fold-door-system/': '/doors/',
   '/about-prominance/': '/why-prominance/',
   '/about-prominance/why-choose-prominance-upvc/': '/why-prominance/',
   '/about-prominance/prominance-infrastructure-upvc-window-profiles/': '/why-prominance/infrastructure/',

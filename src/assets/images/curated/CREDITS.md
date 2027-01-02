@@ -19,5 +19,4 @@ Source image for each file: `https://images.unsplash.com/photo-<id>`
 | tilt-turn.jpg | 1631816591249-ba33dde81a23 |
 | door-casement.jpg | 1778731525567-a65ec40a4bb5 |
 | door-sliding.jpg | 1652400095202-4569b8489d00 |
-| slide-fold.jpg | 1758998202918-d921125a700f |
 | low-threshold.jpg | 1758565811272-e79917ca0adc |
