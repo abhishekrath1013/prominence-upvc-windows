@@ -70,7 +70,7 @@ import mark from '../../assets/prominance-a-mark.png';
     opacity: 0;
   }
 
-  @media (hover: none), (pointer: coarse) {
+  @media not (any-pointer: fine) {
     .uf-cursor {
       display: none;
     }
@@ -78,42 +78,95 @@ import mark from '../../assets/prominance-a-mark.png';
 </style>
 
 <script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
   const cursor = document.querySelector<HTMLElement>('[data-uf-cursor]');
+  // Any mouse or trackpad counts (a touch laptop can report a coarse primary pointer); phones and tablets do not.
+  const hasMouse = window.matchMedia('(any-pointer: fine)').matches;
+  // Reduced motion keeps the cursor but drops the easing and the size animation, so it follows the pointer 1:1.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!reduceMotion && isFinePointer && cursor) {
-    document.documentElement.classList.add('uf-custom-cursor');
+  if (hasMouse && cursor) {
+    const html = document.documentElement;
+    const KEY = 'uf-cursor-pos';
     cursor.style.backgroundImage = `url("${cursor.dataset.src}")`;
+    if (reduceMotion) cursor.style.transition = 'opacity 120ms ease';
 
     const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const target = { x: pos.x, y: pos.y };
     let tiltDeg = -22; // tilts left like a native arrow
+    let live = false;
 
     // Elements that enlarge the cursor: anything marked data-cursor-hover, plus links and controls.
     const hoverSel =
       '[data-cursor-hover], a[href], button, summary, label, [role="button"], [role="tab"], [role="radio"]';
     const nativeSel = 'input, textarea, select, dialog, [contenteditable="true"]';
 
-    window.addEventListener('mousemove', (e) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-      cursor.classList.add('is-visible');
+    // The browser's own arrow is hidden only once the custom one is on screen, so the pointer is never missing:
+    // a page that has just loaded (or been reached by a link) has no mouse event until the mouse moves.
+    function show(x: number, y: number, jump: boolean) {
+      target.x = x;
+      target.y = y;
+      if (jump || !live) {
+        pos.x = x;
+        pos.y = y;
+      }
+      live = true;
+      html.classList.add('uf-custom-cursor');
+      cursor!.classList.add('is-visible');
+    }
+    function hide() {
+      live = false;
+      cursor!.classList.remove('is-visible');
+      html.classList.remove('uf-custom-cursor');
+      try {
+        sessionStorage.removeItem(KEY);
+      } catch {}
+    }
+    let saved = 0;
+    function remember(x: number, y: number) {
+      const now = Date.now();
+      if (now - saved < 120) return;
+      saved = now;
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify({ x, y, t: now }));
+      } catch {}
+    }
 
-      const t = e.target as Element | null;
-      const hovering = !!t?.closest(hoverSel);
-      cursor.classList.toggle('is-hovering', hovering);
-      cursor.classList.toggle('is-native', !!t?.closest(nativeSel));
-      tiltDeg = hovering ? -14 : -22;
-    });
+    // Arriving from another page of the site: pick the pointer up where it was, so there is no gap waiting for a move.
+    try {
+      const last = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (last && Date.now() - last.t < 30000 && last.x >= 0 && last.y >= 0 && last.x <= window.innerWidth && last.y <= window.innerHeight) {
+        show(last.x, last.y, true);
+      }
+    } catch {}
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        show(e.clientX, e.clientY, false);
+        remember(e.clientX, e.clientY);
+
+        const t = e.target as Element | null;
+        const hovering = !!t?.closest?.(hoverSel);
+        cursor.classList.toggle('is-hovering', hovering);
+        cursor.classList.toggle('is-native', !!t?.closest?.(nativeSel));
+        tiltDeg = hovering ? -14 : -22;
+      },
+      { passive: true },
+    );
 
     (function tick() {
-      pos.x += (target.x - pos.x) * 0.18; // lower = floatier
-      pos.y += (target.y - pos.y) * 0.18;
+      const k = reduceMotion ? 1 : 0.18; // lower = floatier
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
       cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${tiltDeg}deg)`;
       requestAnimationFrame(tick);
     })();
 
-    document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+    // The pointer left the window: show the browser's own arrow again until it comes back.
+    document.documentElement.addEventListener('mouseleave', hide);
+    // Coming back to a page from the back/forward cache keeps the old state: start clean and wait for the pointer.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) hide();
+    });
   }
 </script>
