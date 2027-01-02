@@ -64,7 +64,19 @@ export function placeUnit(scene: SceneKey, l: Layout) {
   return { width, left: Math.min(p.centre - width / 2, p.right - width), base: p.base, h: p.h };
 }
 
-/** finishes shown, as ids of the colours collection, dark to light and then the warm ones */
-export const finishIds = ['walnut', 'slate-grey', 'mahogany', 'classic-white', 'sandstone', 'light-oak'];
+/** finishes shown, as ids of the colours collection: white, then the client's ten laminate finishes in their order */
+export const finishIds = [
+  'classic-white',
+  'mahogany',
+  'dark-oak',
+  'woodec-oak-malt',
+  'anthracite-grey',
+  'golden-oak',
+  'black-smooth-2',
+  'anthracite-grey-smooth-2',
+  'walnut',
+  'black-texture',
+  'woodec-oak-concrete',
+];
 
 export const START_FINISH = 'classic-white';

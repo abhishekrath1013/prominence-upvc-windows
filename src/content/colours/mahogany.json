@@ -1,7 +1,6 @@
 {
   "name": "Mahogany",
   "category": "wood",
-  "image": "colours/swatch-02",
-  "description": "A rich, reddish-brown wood finish — a traditional look without the maintenance of real timber.",
-  "order": 3
+  "description": "A deep shade of the original colour. Authentic in appearance, its parallel gradients and speckles conjure up a sense of comfort.",
+  "order": 2
 }

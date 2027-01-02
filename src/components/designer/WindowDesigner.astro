@@ -22,7 +22,6 @@ import handle from '../../assets/designer/handle.webp';
 import handlePlate from '../../assets/designer/handle-plate.webp';
 import handleLever from '../../assets/designer/handle-lever.webp';
 import handlePull from '../../assets/designer/handle-pull.webp';
-import { resolveImage } from '../../data/images';
 import { types, layouts, layoutLabel, placeUnit, finishIds, START_FINISH, type Layout, type SceneKey, type TypeKey } from '../../data/windowTypes';
 
 interface Props {
@@ -82,12 +81,18 @@ function drawing(type: TypeKey, l: Layout) {
 const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/designer/profiles/*.webp', { eager: true });
 const average: Record<string, string> = {
   'classic-white': '#e7e8e8',
-  'light-oak': '#b68454',
-  mahogany: '#69463c',
-  walnut: '#5a443e',
-  sandstone: '#a58966',
-  'slate-grey': '#575c60',
+  mahogany: '#33150d',
+  'dark-oak': '#301d0c',
+  'woodec-oak-malt': '#8e7554',
+  'anthracite-grey': '#2d343a',
+  'golden-oak': '#7a480e',
+  'black-smooth-2': '#1e1e1f',
+  'anthracite-grey-smooth-2': '#2b3238',
+  walnut: '#4a2d12',
+  'black-texture': '#2b2c2d',
+  'woodec-oak-concrete': '#7a7c7b',
 };
+const swatchFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/finishes/*.jpg', { eager: true });
 const colours = await getCollection('colours');
 const finishes = await Promise.all(
   finishIds.map(async (id) => {
@@ -98,7 +103,9 @@ const finishes = await Promise.all(
       colour: average[id],
       chip: c.data.swatchHex ?? average[id],
       photo: (await getImage({ src: photos[`../../assets/designer/profiles/${id}.webp`].default, format: 'webp', quality: 90 })).src,
-      swatch: c.data.image ? (await getImage({ src: resolveImage(c.data.image), format: 'webp' })).src : undefined,
+      swatch: swatchFiles[`../../assets/home/finishes/${id}.jpg`]
+        ? (await getImage({ src: swatchFiles[`../../assets/home/finishes/${id}.jpg`].default, format: 'webp', width: 96 })).src
+        : undefined,
     };
   })
 );
@@ -427,14 +434,15 @@ const finishes = await Promise.all(
   }
   .cw-swatches {
     display: flex;
-    gap: calc(20 * var(--p));
+    justify-content: space-between;
+    gap: calc(4 * var(--p));
     margin-top: calc(11 * var(--p));
-    padding-left: calc(3 * var(--p));
+    padding-inline: calc(3 * var(--p));
   }
   .cw-swatch {
     flex: none;
-    width: calc(32 * var(--p));
-    height: calc(32 * var(--p));
+    width: calc(29 * var(--p));
+    height: calc(29 * var(--p));
     padding: 0;
     border-radius: 50%;
     cursor: pointer;

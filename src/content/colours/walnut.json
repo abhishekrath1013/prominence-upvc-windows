@@ -1,7 +1,6 @@
 {
   "name": "Walnut",
   "category": "wood",
-  "image": "colours/swatch-08",
-  "description": "A deep, dark wood grain for a bold, contemporary frame that still reads as natural timber.",
-  "order": 4
+  "description": "Rugged and bare, walnut brings the lines of nature closer to home — a perfect companion for an object that wants to stand apart.",
+  "order": 9
 }
